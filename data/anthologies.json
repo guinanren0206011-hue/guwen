@@ -2,29 +2,80 @@
   {
     "id": "anth_guwenguanzhi",
     "title": "古文观止",
-    "subtitle": "清·吴楚材、吴调侯编选（十二卷本示例）",
+    "subtitle": "清·吴楚材、吴调侯编选（十二卷本）",
     "volumes": [
+      {
+        "id": "vol_01",
+        "title": "卷一·周文",
+        "workIds": [
+          "w_v01_08",
+          "w_v01_17"
+        ]
+      },
+      {
+        "id": "vol_02",
+        "title": "卷二·周文",
+        "workIds": [
+          "w_v02_02"
+        ]
+      },
+      {
+        "id": "vol_03",
+        "title": "卷三·周文",
+        "workIds": [
+          "w_v03_02"
+        ]
+      },
+      {
+        "id": "vol_04",
+        "title": "卷四·秦文",
+        "workIds": [
+          "w_v04_04",
+          "w_v04_15"
+        ]
+      },
+      {
+        "id": "vol_05",
+        "title": "卷五·汉文",
+        "workIds": [
+          "w_v05_02"
+        ]
+      },
       {
         "id": "vol_06",
         "title": "卷六·汉文",
         "workIds": [
-          "w_guoqinlun"
+          "w_guoqinlun",
+          "w_v06_15"
         ]
       },
       {
         "id": "vol_07",
         "title": "卷七·六朝唐文",
         "workIds": [
+          "w_v07_01",
           "w_lantingjixu",
+          "w_v07_04",
+          "w_v07_11",
           "w_loushiming",
-          "w_efanggongfu"
+          "w_efanggongfu",
+          "w_v07_19"
+        ]
+      },
+      {
+        "id": "vol_08",
+        "title": "卷八·唐文",
+        "workIds": [
+          "w_v08_01",
+          "w_v08_17"
         ]
       },
       {
         "id": "vol_09",
         "title": "卷九·唐宋文",
         "workIds": [
-          "w_shidexishan",
+          "w_v09_04",
+          "w_v09_10",
           "w_yueyanglouji"
         ]
       },
@@ -32,8 +83,9 @@
         "id": "vol_10",
         "title": "卷十·宋文",
         "workIds": [
+          "w_lingguanzhuanxu",
           "w_zuiwengtingji",
-          "w_lingguanzhuanxu"
+          "w_v10_08"
         ]
       },
       {
@@ -41,7 +93,17 @@
         "title": "卷十一·宋文",
         "workIds": [
           "w_qianchibifu",
-          "w_liuguolun"
+          "w_liuguolun",
+          "w_v11_15",
+          "w_v11_20"
+        ]
+      },
+      {
+        "id": "vol_12",
+        "title": "卷十二·明文",
+        "workIds": [
+          "w_v12_04",
+          "w_v12_14"
         ]
       }
     ]

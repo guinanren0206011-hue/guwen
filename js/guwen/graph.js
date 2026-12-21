@@ -478,7 +478,174 @@
 
     const rawNodes = Array.isArray(editionGraph && editionGraph.nodes) ? editionGraph.nodes : [];
     const rawEdges = Array.isArray(editionGraph && editionGraph.edges) ? editionGraph.edges : [];
-    const count = rawNodes.length;
+    const validNodes = rawNodes.filter((n) => n && n.work);
+    const count = validNodes.length;
+    const useTwoRows = count >= 7;
+
+    const layoutNodes = [];
+    const nodeMap = Object.create(null);
+    const placeBadges = [];
+    let spinePath = '';
+
+    if (useTwoRows) {
+      const topCount = Math.ceil(count / 2);
+      const botCount = count - topCount;
+      const maxPerRow = Math.max(topCount, botCount, 1);
+
+      const maxCardW = Math.floor((width - 48) / maxPerRow - 18);
+      const cardW = Math.max(76, Math.min(116, maxCardW));
+      const cardH = Math.max(36, Math.min(44, Math.round(height * 0.14)));
+
+      const row1Y = round1(height * 0.30);
+      const row2Y = round1(height * 0.72);
+      const equalRows = topCount === botCount;
+      const staggerShift = equalRows ? Math.min(20, Math.round(width * 0.025)) : 0;
+
+      const r1Left = Math.max(cardW / 2 + 22, width * 0.115);
+      const r1Right = width - r1Left - staggerShift;
+      const r2Margin = botCount < topCount ? Math.max(cardW / 2 + 22, width * 0.22) : r1Left + staggerShift;
+      const r2Left = Math.min(r2Margin, width / 2 - (botCount > 1 ? (cardW + 14) * (botCount - 1) / 2 : 0));
+      const r2Right = equalRows ? width - r1Left : width - Math.max(cardW / 2 + 22, r2Left);
+
+      validNodes.forEach((n, idx) => {
+        const isRow1 = idx < topCount;
+        const row = isRow1 ? 1 : 2;
+        const rowIdx = isRow1 ? idx : idx - topCount;
+        const rowLen = isRow1 ? topCount : botCount;
+        const t = rowLen > 1 ? rowIdx / (rowLen - 1) : 0.5;
+        const leftX = isRow1 ? r1Left : r2Left;
+        const rightX = isRow1 ? r1Right : r2Right;
+        const x = round1(leftX + (rightX - leftX) * t);
+        const gentleArch = Math.min(8, height * 0.026) * Math.sin(Math.PI * t);
+        const y = round1((isRow1 ? row1Y - gentleArch : row2Y + gentleArch * 0.5));
+        const w = n.work;
+        const orderNum = Number.isInteger(n.order) ? n.order : idx + 1;
+        const orderNumeral = CN_NUMERALS[orderNum - 1] || String(orderNum);
+
+        const item = {
+          id: n.id,
+          idx,
+          row,
+          rowIdx,
+          order: orderNum,
+          orderNumeral,
+          x,
+          y,
+          width: round1(cardW),
+          height: round1(cardH),
+          title: w.title || '',
+          shortTitle: formatShortTitle(w.title, cardW >= 96 ? 7 : 6),
+          author: w.author || '',
+          dynastyLabel: getDynastyLabel(w.dynastyId, taxonomyMaps),
+          subtitle: `${getDynastyLabel(w.dynastyId, taxonomyMaps)} · ${w.author || ''}`,
+          placeBadge: null,
+          work: w
+        };
+        layoutNodes.push(item);
+        nodeMap[item.id] = item;
+      });
+
+      resolveNodeOverlaps(layoutNodes, width, height, 8);
+
+      for (const item of layoutNodes) {
+        const w = item.work;
+        if (Array.isArray(w.placeIds) && w.placeIds.length > 0) {
+          const pid = w.placeIds[0];
+          const badgeLabel = getPlaceShortName(pid, placesById);
+          const badgeH = 16;
+          const badgeW = 60;
+          const badgeY = round1(Math.min(height - badgeH / 2 - 4, item.y + item.height / 2 + 12));
+          item.placeBadge = {
+            nodeId: item.id,
+            placeId: pid,
+            label: badgeLabel,
+            x: round1(Math.max(badgeW / 2 + 4, Math.min(width - badgeW / 2 - 4, item.x))),
+            y: badgeY,
+            width: badgeW,
+            height: badgeH
+          };
+          placeBadges.push(item.placeBadge);
+        }
+      }
+
+      const row1Nodes = layoutNodes.filter((n) => n.row === 1);
+      const row2Nodes = layoutNodes.filter((n) => n.row === 2);
+      const seg1 = row1Nodes.map((n, i) => `${i === 0 ? 'M' : 'L'} ${n.x} ${n.y}`).join(' ');
+      const seg2 = row2Nodes.map((n, i) => `${i === 0 ? 'M' : 'L'} ${n.x} ${n.y}`).join(' ');
+      spinePath = seg1 && seg2 ? `${seg1} ${seg2}` : seg1 || seg2;
+
+      const pairGroups = groupEdgesByPair(rawEdges);
+      const layoutEdges = [];
+
+      for (const group of pairGroups.values()) {
+        group.forEach((rel, gIdx) => {
+          const pFrom = nodeMap[rel.fromWorkId];
+          const pTo = nodeMap[rel.toWorkId];
+          if (!pFrom || !pTo) return;
+
+          let startX;
+          let startY;
+          let endX;
+          let endY;
+          let cpx;
+          let cpy;
+
+          if (pFrom.row === pTo.row) {
+            const isRow1 = pFrom.row === 1;
+            const dirSign = isRow1 ? -1 : 1;
+            const span = Math.abs(pTo.rowIdx - pFrom.rowIdx);
+            const fromBottomOffset = !isRow1 && pFrom.placeBadge ? 23 : 3;
+            const toBottomOffset = !isRow1 && pTo.placeBadge ? 25 : 5;
+            startY = round1(pFrom.y + dirSign * (pFrom.height / 2 + (isRow1 ? 3 : fromBottomOffset)));
+            endY = round1(pTo.y + dirSign * (pTo.height / 2 + (isRow1 ? 5 : toBottomOffset)));
+            const lateralShift = group.length > 1 ? (gIdx - (group.length - 1) / 2) * 12 : 0;
+            startX = round1(pFrom.x + (pTo.x > pFrom.x ? 10 : -10) + lateralShift * 0.4);
+            endX = round1(pTo.x + (pTo.x > pFrom.x ? -10 : 10) + lateralShift * 0.4);
+            const arcHeight = 24 + span * 15 + gIdx * 16;
+            cpx = round1((startX + endX) / 2 + lateralShift * 0.35);
+            cpy = round1(Math.max(12, Math.min(height - 12, (startY + endY) / 2 + dirSign * arcHeight)));
+          } else {
+            const fromTop = pFrom.row === 1;
+            const fromPad = fromTop && pFrom.placeBadge ? 23 : 3;
+            const toPad = !fromTop && pTo.placeBadge ? 25 : 5;
+            startY = round1(pFrom.y + (fromTop ? pFrom.height / 2 + fromPad : -(pFrom.height / 2 + 3)));
+            endY = round1(pTo.y + (fromTop ? -(pTo.height / 2 + 5) : pTo.height / 2 + toPad));
+            const lateralShift = group.length > 1 ? (gIdx - (group.length - 1) / 2) * 16 : 0;
+            startX = round1(pFrom.x + lateralShift * 0.35);
+            endX = round1(pTo.x + lateralShift * 0.35);
+            const bendX = group.length > 1 ? (gIdx - (group.length - 1) / 2) * 28 : (pFrom.x === pTo.x ? 18 : 0);
+            cpx = round1(Math.max(12, Math.min(width - 12, (startX + endX) / 2 + bendX)));
+            cpy = round1((startY + endY) / 2);
+          }
+
+          const meta = getRelationMeta(rel.kind, taxonomyMaps);
+          layoutEdges.push({
+            key: edgeKey(rel),
+            fromWorkId: rel.fromWorkId,
+            toWorkId: rel.toWorkId,
+            kind: rel.kind,
+            kindLabel: meta.label,
+            color: meta.color,
+            evidence: rel.evidence || '',
+            start: { x: startX, y: startY },
+            control: { x: cpx, y: cpy },
+            end: { x: endX, y: endY },
+            path: `M ${startX} ${startY} Q ${cpx} ${cpy} ${endX} ${endY}`
+          });
+        });
+      }
+
+      return {
+        mode: 'edition',
+        width,
+        height,
+        edition: (editionGraph && editionGraph.edition) || null,
+        spinePath,
+        placeBadges,
+        nodes: layoutNodes,
+        edges: layoutEdges
+      };
+    }
 
     const maxCardW = count > 0 ? Math.floor((width - 36) / count - 14) : 118;
     const cardW = Math.max(76, Math.min(118, maxCardW));
@@ -489,12 +656,7 @@
     const baseY = height * 0.54;
     const archLift = Math.min(32, height * 0.105);
 
-    const layoutNodes = [];
-    const nodeMap = Object.create(null);
-    const placeBadges = [];
-
-    rawNodes.forEach((n, idx) => {
-      if (!n || !n.work) return;
+    validNodes.forEach((n, idx) => {
       const t = count > 1 ? idx / (count - 1) : 0.5;
       const x = round1(leftPad + (rightPad - leftPad) * t);
       const y = round1(baseY - archLift * Math.sin(Math.PI * t));
@@ -539,7 +701,7 @@
       nodeMap[item.id] = item;
     });
 
-    const spinePath = layoutNodes
+    spinePath = layoutNodes
       .map((n, idx) => `${idx === 0 ? 'M' : 'L'} ${n.x} ${n.y}`)
       .join(' ');
 
@@ -594,6 +756,354 @@
       height,
       edition: (editionGraph && editionGraph.edition) || null,
       spinePath,
+      placeBadges,
+      nodes: layoutNodes,
+      edges: layoutEdges
+    };
+  }
+
+  function buildFocusedConstellationLayout(egoData, taxonomyMaps, options) {
+    const opts = options && typeof options === 'object' ? options : {};
+    const width = Number.isFinite(opts.width) && opts.width > 0 ? opts.width : 760;
+    const height = Number.isFinite(opts.height) && opts.height > 0 ? opts.height : 330;
+    const maxNodes = Number.isInteger(opts.maxNodes) && opts.maxNodes > 0 ? opts.maxNodes : 11;
+    const placesById =
+      opts.placesById ||
+      (taxonomyMaps && taxonomyMaps.placesById) ||
+      (egoData && egoData.placesById) ||
+      null;
+
+    const rawNodes = Array.isArray(egoData && egoData.nodes) ? egoData.nodes : [];
+    const rawEdges = Array.isArray(egoData && egoData.edges) ? egoData.edges : [];
+    const validNodes = rawNodes.filter((n) => n && n.id && n.work);
+    const centerId = (egoData && egoData.centerId) || (validNodes[0] && validNodes[0].id) || null;
+
+    const sortByYearThenId = (a, b) => {
+      const ya = a.work && Number.isFinite(a.work.yearApprox) ? a.work.yearApprox : 0;
+      const yb = b.work && Number.isFinite(b.work.yearApprox) ? b.work.yearApprox : 0;
+      return ya - yb || String(a.id).localeCompare(String(b.id));
+    };
+
+    const centerNode = validNodes.find((n) => n.id === centerId) || validNodes[0] || null;
+    const effectiveCenterId = centerNode ? centerNode.id : null;
+    const allHop1 = validNodes
+      .filter((n) => n.id !== effectiveCenterId && n.hop === 1)
+      .slice()
+      .sort(sortByYearThenId);
+    const allHop2 = validNodes
+      .filter((n) => n.id !== effectiveCenterId && n.hop !== 1)
+      .slice()
+      .sort(sortByYearThenId);
+
+    const remainingBudget = Math.max(0, maxNodes - (centerNode ? 1 : 0));
+    const hop1 = allHop1.slice(0, remainingBudget);
+    const hop2 = allHop2.slice(0, Math.max(0, remainingBudget - hop1.length));
+
+    const keptIds = new Set();
+    if (centerNode) keptIds.add(centerNode.id);
+    hop1.forEach((n) => keptIds.add(n.id));
+    hop2.forEach((n) => keptIds.add(n.id));
+
+    const keptEdges = rawEdges.filter(
+      (rel) => rel && keptIds.has(rel.fromWorkId) && keptIds.has(rel.toWorkId)
+    );
+
+    const cx = round1(width / 2);
+    const cy = round1(height * 0.51);
+    const useFiveCols = hop2.length > 0 || hop1.length > 6;
+
+    const centerW = useFiveCols
+      ? Math.max(82, Math.min(122, Math.floor(width * 0.16)))
+      : Math.max(92, Math.min(130, Math.floor(width * 0.17)));
+    const centerH = Math.max(40, Math.min(48, Math.round(height * 0.145)));
+
+    const hop1W = useFiveCols
+      ? Math.max(76, Math.min(110, Math.floor(width * 0.145)))
+      : Math.max(84, Math.min(118, Math.floor(width * 0.155)));
+    const hop2W = Math.max(72, Math.min(104, Math.floor(width * 0.136)));
+
+    const outerLeftX = round1(Math.max(hop2W / 2 + 10, width * 0.095));
+    const outerRightX = round1(width - outerLeftX);
+    const innerLeftX = useFiveCols ? round1(width * 0.295) : round1(width * 0.21);
+    const innerRightX = round1(width - innerLeftX);
+
+    const left1Count = Math.ceil(hop1.length / 2);
+    let innerLeftNodes = hop1.slice(0, left1Count);
+    let innerRightNodes = hop1.slice(left1Count);
+    let outerLeftNodes = [];
+    let outerRightNodes = [];
+
+    if (hop2.length === 0 && hop1.length > 6) {
+      // Spill extra hop-1 nodes smoothly into outer columns to prevent crowding
+      outerLeftNodes = innerLeftNodes.slice(3);
+      innerLeftNodes = innerLeftNodes.slice(0, 3);
+      outerRightNodes = innerRightNodes.slice(3);
+      innerRightNodes = innerRightNodes.slice(0, 3);
+    } else if (hop2.length > 0) {
+      const sideByHop1 = new Map();
+      innerLeftNodes.forEach((n) => sideByHop1.set(n.id, 'L'));
+      innerRightNodes.forEach((n) => sideByHop1.set(n.id, 'R'));
+
+      const scored = hop2.map((node) => {
+        let lScore = 0;
+        let rScore = 0;
+        for (const rel of keptEdges) {
+          const other = rel.fromWorkId === node.id ? rel.toWorkId : rel.toWorkId === node.id ? rel.fromWorkId : null;
+          if (!other) continue;
+          const s = sideByHop1.get(other);
+          if (s === 'L') lScore += 1;
+          else if (s === 'R') rScore += 1;
+        }
+        return { node, lScore, rScore, diff: lScore - rScore };
+      });
+
+      const neutral = [];
+      for (const entry of scored) {
+        if (entry.diff > 0) outerLeftNodes.push(entry);
+        else if (entry.diff < 0) outerRightNodes.push(entry);
+        else neutral.push(entry);
+      }
+      for (const entry of neutral) {
+        if (outerLeftNodes.length <= outerRightNodes.length) outerLeftNodes.push(entry);
+        else outerRightNodes.push(entry);
+      }
+
+      // Balance if one outer flank exceeds 4 nodes while the other has spare capacity
+      while (outerLeftNodes.length - outerRightNodes.length > 1 && outerLeftNodes.length > 4) {
+        outerLeftNodes.sort((a, b) => a.diff - b.diff || sortByYearThenId(a.node, b.node));
+        outerRightNodes.push(outerLeftNodes.shift());
+      }
+      while (outerRightNodes.length - outerLeftNodes.length > 1 && outerRightNodes.length > 4) {
+        outerRightNodes.sort((a, b) => b.diff - a.diff || sortByYearThenId(a.node, b.node));
+        outerLeftNodes.push(outerRightNodes.shift());
+      }
+
+      outerLeftNodes = outerLeftNodes.map((e) => e.node);
+      outerRightNodes = outerRightNodes.map((e) => e.node);
+    }
+
+    const layoutNodes = [];
+    const nodeMap = Object.create(null);
+    const placeBadges = [];
+
+    if (centerNode) {
+      const w = centerNode.work;
+      const item = {
+        id: centerNode.id,
+        hop: 0,
+        isCenter: true,
+        col: 2,
+        x: cx,
+        y: cy,
+        width: round1(centerW),
+        height: round1(centerH),
+        title: w.title || '',
+        shortTitle: formatShortTitle(w.title, 7),
+        author: w.author || '',
+        dynastyLabel: getDynastyLabel(w.dynastyId, taxonomyMaps),
+        subtitle: `${getDynastyLabel(w.dynastyId, taxonomyMaps)} · ${w.author || ''}`,
+        placeBadge: null,
+        work: w
+      };
+      layoutNodes.push(item);
+      nodeMap[item.id] = item;
+    }
+
+    function placeColumn(colNodes, baseX, cardWidth, colIndex, sideSign) {
+      const count = colNodes.length;
+      if (count === 0) return;
+
+      const cardH = count >= 5 ? 34 : count === 4 ? 36 : count === 3 ? 40 : 42;
+      const topY = count >= 4 ? 46 : count === 3 ? 60 : 104;
+      const botY = count >= 4 ? height - 42 : count === 3 ? height - 54 : height - 96;
+      const midY = (topY + botY) / 2;
+
+      colNodes.forEach((node, idx) => {
+        const y = count === 1
+          ? round1(midY)
+          : round1(topY + ((botY - topY) * idx) / (count - 1));
+        const arcOffset = count >= 3
+          ? sideSign * (Math.sin((Math.PI * idx) / (count - 1)) * 6 - 2)
+          : 0;
+        const x = round1(
+          Math.max(cardWidth / 2 + 8, Math.min(width - cardWidth / 2 - 8, baseX + arcOffset))
+        );
+        const w = node.work || {};
+        const item = {
+          id: node.id,
+          hop: node.hop === 1 ? 1 : 2,
+          isCenter: false,
+          col: colIndex,
+          x,
+          y,
+          width: round1(cardWidth),
+          height: round1(cardH),
+          title: w.title || '',
+          shortTitle: formatShortTitle(w.title, cardWidth >= 100 ? 6 : 5),
+          author: w.author || '',
+          dynastyLabel: getDynastyLabel(w.dynastyId, taxonomyMaps),
+          subtitle: `${getDynastyLabel(w.dynastyId, taxonomyMaps)} · ${w.author || ''}`,
+          placeBadge: null,
+          work: w
+        };
+        layoutNodes.push(item);
+        nodeMap[item.id] = item;
+      });
+    }
+
+    placeColumn(innerLeftNodes, innerLeftX, hop1W, 1, -1);
+    placeColumn(innerRightNodes, innerRightX, hop1W, 3, 1);
+
+    const sortOuterByNeighborY = (list) =>
+      list.slice().sort((a, b) => {
+        const avgY = (node) => {
+          const ys = [];
+          for (const rel of keptEdges) {
+            const other = rel.fromWorkId === node.id ? rel.toWorkId : rel.toWorkId === node.id ? rel.fromWorkId : null;
+            if (other && nodeMap[other]) ys.push(nodeMap[other].y);
+          }
+          if (ys.length === 0) return cy;
+          return ys.reduce((s, v) => s + v, 0) / ys.length;
+        };
+        return avgY(a) - avgY(b) || sortByYearThenId(a, b);
+      });
+
+    placeColumn(sortOuterByNeighborY(outerLeftNodes), outerLeftX, hop2W, 0, -1);
+    placeColumn(sortOuterByNeighborY(outerRightNodes), outerRightX, hop2W, 4, 1);
+
+    resolveNodeOverlaps(layoutNodes, width, height, 6);
+
+    for (const item of layoutNodes) {
+      const w = item.work;
+      if (w && Array.isArray(w.placeIds) && w.placeIds.length > 0) {
+        const pid = w.placeIds[0];
+        const badgeLabel = getPlaceShortName(pid, placesById);
+        const badgeW = 56;
+        const badgeH = 15;
+        const badgeX = round1(Math.max(badgeW / 2 + 4, Math.min(width - badgeW / 2 - 4, item.x)));
+        const badgeY = round1(Math.min(height - badgeH / 2 - 3, item.y + item.height / 2 + 10));
+        item.placeBadge = {
+          nodeId: item.id,
+          placeId: pid,
+          label: badgeLabel,
+          x: badgeX,
+          y: badgeY,
+          width: badgeW,
+          height: badgeH
+        };
+        placeBadges.push(item.placeBadge);
+      }
+    }
+
+    const pairGroups = groupEdgesByPair(keptEdges);
+    const layoutEdges = [];
+
+    for (const group of pairGroups.values()) {
+      const total = group.length;
+      group.forEach((rel, idx) => {
+        const pFrom = nodeMap[rel.fromWorkId];
+        const pTo = nodeMap[rel.toWorkId];
+        if (!pFrom || !pTo) return;
+
+        const startPt = clipLineToRect(pTo.x, pTo.y, pFrom.x, pFrom.y, pFrom.width / 2, pFrom.height / 2, 2);
+        const endPt = clipLineToRect(pFrom.x, pFrom.y, pTo.x, pTo.y, pTo.width / 2, pTo.height / 2, 4);
+
+        const mx = (startPt.x + endPt.x) / 2;
+        const my = (startPt.y + endPt.y) / 2;
+        const dx = endPt.x - startPt.x;
+        const dy = endPt.y - startPt.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+
+        let bend = 0;
+        if (total > 1) {
+          bend = (idx - (total - 1) / 2) * 26;
+        } else if (Math.abs(pFrom.x - pTo.x) < 28) {
+          const outDir = pFrom.x < cx ? -1 : 1;
+          const sign = nx === 0 ? outDir : nx * outDir >= 0 ? 1 : -1;
+          bend = sign * 28;
+        } else if (
+          pFrom.hop > 0 &&
+          pTo.hop > 0 &&
+          ((pFrom.x < cx && pTo.x > cx) || (pFrom.x > cx && pTo.x < cx))
+        ) {
+          const vertDir = my <= cy ? -1 : 1;
+          const sign = ny === 0 ? vertDir : ny * vertDir >= 0 ? 1 : -1;
+          bend = sign * 42;
+        } else {
+          bend = 10;
+        }
+
+        const cpx = round1(Math.max(12, Math.min(width - 12, mx + nx * bend)));
+        const cpy = round1(Math.max(12, Math.min(height - 12, my + ny * bend)));
+        const sx = round1(startPt.x);
+        const sy = round1(startPt.y);
+        const ex = round1(endPt.x);
+        const ey = round1(endPt.y);
+        const meta = getRelationMeta(rel.kind, taxonomyMaps);
+
+        layoutEdges.push({
+          key: edgeKey(rel),
+          fromWorkId: rel.fromWorkId,
+          toWorkId: rel.toWorkId,
+          kind: rel.kind,
+          kindLabel: meta.label,
+          color: meta.color,
+          evidence: rel.evidence || '',
+          start: { x: sx, y: sy },
+          control: { x: cpx, y: cpy },
+          end: { x: ex, y: ey },
+          path: `M ${sx} ${sy} Q ${cpx} ${cpy} ${ex} ${ey}`
+        });
+      });
+    }
+
+    const guides = [
+      {
+        type: 'ellipse',
+        cx,
+        cy,
+        rx: round1(Math.abs(cx - innerLeftX)),
+        ry: round1(height * 0.36),
+        dashed: true
+      }
+    ];
+    if (useFiveCols) {
+      guides.push({
+        type: 'ellipse',
+        cx,
+        cy,
+        rx: round1(Math.abs(cx - outerLeftX)),
+        ry: round1(height * 0.44),
+        dashed: true
+      });
+    }
+
+    const tierLabels = [{ x: cx, y: 17, label: '当前篇目', color: '#9E3B33' }];
+    if (innerLeftNodes.length > 0) {
+      tierLabels.push({ x: innerLeftX, y: 17, label: '一跳直连', color: '#8B6B35' });
+    }
+    if (innerRightNodes.length > 0) {
+      tierLabels.push({ x: innerRightX, y: 17, label: '一跳直连', color: '#8B6B35' });
+    }
+    if (outerLeftNodes.length > 0) {
+      tierLabels.push({ x: outerLeftX, y: 17, label: hop2.length > 0 ? '二跳延伸' : '一跳直连', color: '#5E574E' });
+    }
+    if (outerRightNodes.length > 0) {
+      tierLabels.push({ x: outerRightX, y: 17, label: hop2.length > 0 ? '二跳延伸' : '一跳直连', color: '#5E574E' });
+    }
+
+    return {
+      mode: 'focused',
+      width,
+      height,
+      centerId: effectiveCenterId,
+      maxNodes,
+      totalInputNodes: validNodes.length,
+      truncated: validNodes.length > layoutNodes.length,
+      guides,
+      tierLabels,
       placeBadges,
       nodes: layoutNodes,
       edges: layoutEdges
@@ -871,9 +1381,11 @@
       opts.ariaLabel ||
       (layout.mode === 'ego'
         ? '局部互文关系导图'
-        : layout.mode === 'edition'
-          ? '善本选辑文脉图谱'
-          : '全本十篇双脉文脉星图');
+        : layout.mode === 'focused'
+          ? '单篇二跳文脉星图'
+          : layout.mode === 'edition'
+            ? '善本选辑文脉图谱'
+            : '全本双脉文脉星图');
 
     let matchedSet = null;
     if (opts.matchedWorkIds instanceof Set) {
@@ -948,6 +1460,20 @@
             `<ellipse cx="${g.cx}" cy="${g.cy}" rx="${g.rx}" ry="${g.ry}" fill="none" stroke="${idx === 0 ? '#E7DEC9' : '#ECE4D2'}" stroke-dasharray="${idx === 0 ? '3 4' : '2 5'}" stroke-width="1"></ellipse>`
         )
         .join('');
+    } else if (layout.mode === 'focused') {
+      const ellipses = (Array.isArray(layout.guides) ? layout.guides : [])
+        .map(
+          (g, idx) =>
+            `<ellipse cx="${g.cx}" cy="${g.cy}" rx="${g.rx}" ry="${g.ry}" fill="none" stroke="${idx === 0 ? '#E7DEC9' : '#ECE4D2'}" stroke-dasharray="${idx === 0 ? '3 4' : '2 5'}" stroke-width="1"></ellipse>`
+        )
+        .join('');
+      const labels = (Array.isArray(layout.tierLabels) ? layout.tierLabels : [])
+        .map(
+          (t) =>
+            `<text x="${t.x}" y="${t.y}" text-anchor="middle" font-family="Songti SC, STSong, Noto Serif SC, SimSun, serif" font-size="10.5" font-weight="700" fill="${esc(safeColor(t.color))}">${esc(t.label)}</text>`
+        )
+        .join('');
+      backgroundGuidesSvg = ellipses + labels;
     } else if (layout.mode === 'edition' && layout.spinePath) {
       backgroundGuidesSvg = `<path d="${esc(layout.spinePath)}" fill="none" stroke="#DDD3C3" stroke-width="1.5" stroke-dasharray="4 5"></path>`;
     } else if (layout.mode === 'full') {
@@ -975,8 +1501,20 @@
         const strokeW = isActive ? 1.9 : isPinnedEndpoint ? 1.35 : 1.05;
         const titleColor = isActive ? '#9E3B33' : '#1F1D1A';
 
-        const titleFontSize = layout.mode === 'edition' ? 12.5 : layout.mode === 'full' ? 11.5 : isActive ? 11.5 : 10;
-        const subFontSize = layout.mode === 'edition' ? 9.5 : 8.5;
+        const titleFontSize =
+          layout.mode === 'edition'
+            ? 12.5
+            : layout.mode === 'focused'
+              ? isActive ? 12.5 : node.hop === 1 ? 11.5 : 10.5
+              : layout.mode === 'full'
+                ? 11.5
+                : isActive ? 11.5 : 10;
+        const subFontSize =
+          layout.mode === 'edition'
+            ? 9.5
+            : layout.mode === 'focused'
+              ? isActive ? 9.5 : 8.5
+              : 8.5;
         const titleDy = node.height <= 28 ? -2 : -3;
         const subDy = node.height <= 28 ? 9 : 11;
 
@@ -990,11 +1528,11 @@
             `<rect x="${round1(rx - 8)}" y="${round1(ry - 9)}" width="20" height="18" rx="3" fill="${isActive ? '#9E3B33' : '#F1EADF'}" stroke="${isActive ? '#9E3B33' : '#C7B9A3'}" stroke-width="1"></rect>` +
             `<text x="${round1(rx + 2)}" y="${round1(ry + 3.5)}" text-anchor="middle" font-family="Songti SC, STSong, Noto Serif SC, SimSun, serif" font-size="10.5" font-weight="700" fill="${isActive ? '#FCF9F2' : '#5E574E'}">${esc(node.orderNumeral)}</text>`;
         }
-        if (layout.mode === 'edition' && node.placeBadge) {
+        if ((layout.mode === 'edition' || layout.mode === 'focused') && node.placeBadge) {
           const b = node.placeBadge;
           extraSvg +=
-            `<rect x="${round1(b.x - b.width / 2)}" y="${round1(b.y - b.height / 2)}" width="${b.width}" height="${b.height}" rx="8.5" fill="rgba(46,91,107,0.1)" stroke="rgba(46,91,107,0.34)" stroke-width="0.9"></rect>` +
-            `<text x="${b.x}" y="${round1(b.y + 3.5)}" text-anchor="middle" font-size="9" fill="#2E5B6B">${esc(b.label)}</text>`;
+            `<rect x="${round1(b.x - b.width / 2)}" y="${round1(b.y - b.height / 2)}" width="${b.width}" height="${b.height}" rx="${round1(b.height / 2)}" fill="rgba(46,91,107,0.1)" stroke="rgba(46,91,107,0.34)" stroke-width="0.9"></rect>` +
+            `<text x="${b.x}" y="${round1(b.y + 3.2)}" text-anchor="middle" font-size="${layout.mode === 'focused' ? 8.5 : 9}" fill="#2E5B6B">${esc(b.label)}</text>`;
         }
         if (layout.mode === 'full' && node.placeLabel) {
           extraSvg += `<circle cx="${round1(rx + node.width - 8)}" cy="${round1(ry + 8)}" r="3.2" fill="#2E5B6B"><title>${esc(node.placeLabel)}</title></circle>`;
@@ -1029,6 +1567,7 @@
     buildEgoLayout,
     buildEditionLayout,
     buildDualConstellationLayout,
+    buildFocusedConstellationLayout,
     renderGraphSvg
   });
 });

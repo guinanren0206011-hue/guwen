@@ -25,6 +25,7 @@
     index: null,
     stats: null,
     anthologyByWorkId: Object.create(null),
+    volumeWorkIdsById: Object.create(null),
     editionsByWorkId: Object.create(null),
 
     view: DEFAULT_VIEW,
@@ -34,6 +35,7 @@
 
     filters: {
       editionId: '',
+      volumeId: '',
       dynastyId: '',
       genreId: '',
       purposeId: '',
@@ -80,6 +82,7 @@
     const f = state.filters;
     return Boolean(
       (includeEdition && f.editionId) ||
+      f.volumeId ||
       f.dynastyId ||
       f.genreId ||
       f.purposeId ||
@@ -92,6 +95,7 @@
 
   function resetAllFilters() {
     state.filters.editionId = '';
+    state.filters.volumeId = '';
     state.filters.dynastyId = '';
     state.filters.genreId = '';
     state.filters.purposeId = '';
@@ -106,7 +110,37 @@
     if (overrideEditionId !== undefined) {
       criteria.editionId = overrideEditionId;
     }
-    return state.index.filterWorks(criteria);
+    let works = state.index.filterWorks(criteria);
+    if (state.filters.volumeId) {
+      const volSet = state.volumeWorkIdsById[state.filters.volumeId];
+      works = volSet ? works.filter((w) => volSet.has(w.id)) : [];
+    }
+    return works;
+  }
+
+  function getVolumeFilterOptions() {
+    const primaryAnth =
+      state.bundle && Array.isArray(state.bundle.anthologies) && state.bundle.anthologies.length > 0
+        ? state.bundle.anthologies[0]
+        : null;
+    if (!primaryAnth || !Array.isArray(primaryAnth.volumes)) {
+      return [];
+    }
+    const opts = [];
+    for (const vol of primaryAnth.volumes) {
+      if (!vol || !vol.id || !Array.isArray(vol.workIds)) continue;
+      let count = 0;
+      for (const wid of vol.workIds) {
+        if (state.index.worksById[wid]) count += 1;
+      }
+      if (count > 0) {
+        opts.push({
+          id: vol.id,
+          label: `${vol.title} (${count})`
+        });
+      }
+    }
+    return opts;
   }
 
   function getPlaceShortName(place) {
@@ -135,6 +169,19 @@
       }
     }
     state.anthologyByWorkId = anthMap;
+
+    const volWorkMap = Object.create(null);
+    const primaryAnth = Array.isArray(bundle.anthologies) && bundle.anthologies.length > 0
+      ? bundle.anthologies[0]
+      : null;
+    if (primaryAnth && Array.isArray(primaryAnth.volumes)) {
+      for (const vol of primaryAnth.volumes) {
+        if (vol && vol.id && Array.isArray(vol.workIds)) {
+          volWorkMap[vol.id] = new Set(vol.workIds);
+        }
+      }
+    }
+    state.volumeWorkIdsById = volWorkMap;
 
     const edMap = Object.create(null);
     for (const ed of bundle.editions) {
@@ -679,6 +726,11 @@
       renderSelectOptions(state.bundle.editions, f.editionId, '选辑：全部') +
       `</select>` +
       `</div>` +
+      `<div class="facet-field is-full">` +
+      `<select class="facet-select${f.volumeId ? ' is-filtered' : ''}" data-filter="volumeId" aria-label="按古文观止卷次筛选">` +
+      renderSelectOptions(getVolumeFilterOptions(), f.volumeId, '卷次：全部') +
+      `</select>` +
+      `</div>` +
       `<div class="facet-field">` +
       `<select class="facet-select${f.dynastyId ? ' is-filtered' : ''}" data-filter="dynastyId" aria-label="按朝代筛选">` +
       renderSelectOptions(tax.dynasties, f.dynastyId, '朝代：全部') +
@@ -720,7 +772,7 @@
       `<main class="read-center" aria-label="善本精读主栏">` +
       `<div class="reading-toolbar-sticky">` +
       `<div class="toolbar-group">` +
-      `<button type="button" class="mobile-catalog-btn" data-action="toggle-mobile-drawer">目录与筛选 (${esc(filtered.length)})</button>` +
+      `<button type="button" class="mobile-catalog-btn" data-action="toggle-mobile-drawer">目录与筛选 (${esc(filtered.length)}/${esc(state.bundle.works.length)})</button>` +
       `<span class="mode-pill-static"><span class="mode-dot-bronze"></span>素读 · 点按虚线字词释义</span>` +
       `</div>` +
       `<div class="toolbar-group">` +
@@ -759,10 +811,12 @@
   function renderAtlasView() {
     const f = state.filters;
     const tax = state.bundle.taxonomy;
+    const totalWorks = state.bundle.works.length;
     const isAllMode = !state.atlasEditionId;
+    const useFocusedAllMode = isAllMode && totalWorks > 12;
     const currentEdition = isAllMode ? null : state.index.editionsById[state.atlasEditionId];
 
-    const scopeWorks = isAllMode
+    const editionWorks = isAllMode
       ? state.bundle.works
       : currentEdition.orderedWorkIds.map((id) => state.index.worksById[id]).filter(Boolean);
 
@@ -770,15 +824,25 @@
     const matchedIdSet = new Set(matchedWorks.map((w) => w.id));
 
     let activeWork = state.index.worksById[state.activeWorkId];
-    if (!activeWork || !scopeWorks.some((w) => w.id === activeWork.id)) {
-      activeWork = matchedWorks[0] || scopeWorks[0] || state.bundle.works[0];
+    if (!activeWork || !editionWorks.some((w) => w.id === activeWork.id)) {
+      activeWork = matchedWorks[0] || editionWorks[0] || state.bundle.works[0];
       state.activeWorkId = activeWork.id;
       state.pinnedEdgeKey = null;
     }
 
-    const rawGraphEdges = isAllMode
-      ? state.bundle.relations
-      : state.index.getEditionGraph(currentEdition.id).edges;
+    const focusedEgo2Hop = useFocusedAllMode
+      ? state.index.getEgoGraph(activeWork.id, { depth: 2, maxNodes: 11 })
+      : null;
+
+    const canvasWorks = useFocusedAllMode
+      ? focusedEgo2Hop.nodes.map((n) => n.work).filter(Boolean)
+      : editionWorks;
+
+    const rawGraphEdges = useFocusedAllMode
+      ? focusedEgo2Hop.edges
+      : isAllMode
+        ? state.bundle.relations
+        : state.index.getEditionGraph(currentEdition.id).edges;
 
     const visibleEdges = rawGraphEdges.filter((rel) => state.activeRelationKinds.has(rel.kind));
     const effectiveEdgesForPin = state.atlasFocusActiveOnly
@@ -794,6 +858,7 @@
       kindCounts[rel.kind] = (kindCounts[rel.kind] || 0) + 1;
     }
 
+    const allTabLabel = totalWorks > 12 ? '单篇星图' : `全本 ${totalWorks} 篇`;
     const editionTabsHtml =
       state.bundle.editions
         .map(
@@ -801,11 +866,13 @@
             `<button type="button" class="edition-tab-btn${state.atlasEditionId === ed.id ? ' is-active' : ''}" data-action="select-edition" data-edition-id="${esc(ed.id)}">${esc(ed.title)}</button>`
         )
         .join('') +
-      `<button type="button" class="edition-tab-btn${isAllMode ? ' is-active' : ''}" data-action="select-edition" data-edition-id="">全本 ${esc(state.bundle.works.length)} 篇</button>`;
+      `<button type="button" class="edition-tab-btn${isAllMode ? ' is-active' : ''}" data-action="select-edition" data-edition-id="">${esc(allTabLabel)}</button>`;
 
     const colophonText = currentEdition
       ? currentEdition.colophon
-      : '十篇跨代选目，分列迁客山水与兴亡史鉴双脉；点选节点精读正文，点选连线或下方关联胶囊锁定互文实证。';
+      : useFocusedAllMode
+        ? '以当前篇为中心展开二跳强语义互文（上限 11 篇），避免全库毛线球'
+        : `全本 ${totalWorks} 篇跨代选目，分列迁客山水与兴亡史鉴双脉；点选节点精读正文，点选连线或下方关联胶囊锁定互文实证。`;
 
     const legendPillsHtml = tax.relationKinds
       .map((k) => {
@@ -821,7 +888,22 @@
       .join('');
 
     let layout;
-    if (isAllMode) {
+    if (useFocusedAllMode) {
+      layout = Graph.buildFocusedConstellationLayout(
+        {
+          centerId: focusedEgo2Hop.centerId,
+          nodes: focusedEgo2Hop.nodes,
+          edges: visibleEdges
+        },
+        state.index.taxonomyMaps,
+        {
+          width: 760,
+          height: 330,
+          maxNodes: 11,
+          placesById: state.index.placesById
+        }
+      );
+    } else if (isAllMode) {
       layout = Graph.buildDualConstellationLayout(state.index, state.index.taxonomyMaps, {
         width: 760,
         height: 330,
@@ -837,6 +919,12 @@
       );
     }
 
+    const atlasAriaLabel = currentEdition
+      ? `${currentEdition.title}选辑文脉图谱`
+      : useFocusedAllMode
+        ? `《${activeWork.title}》单篇二跳文脉星图`
+        : `全本${totalWorks}篇双脉文脉星图`;
+
     const atlasSvg = Graph.renderGraphSvg(layout, {
       activeWorkId: activeWork.id,
       pinnedEdgeKey: resolvedKey,
@@ -844,7 +932,7 @@
       focusActiveOnly: state.atlasFocusActiveOnly,
       taxonomyMaps: state.index.taxonomyMaps,
       markerPrefix: 'atlas',
-      ariaLabel: currentEdition ? `${currentEdition.title}选辑文脉图谱` : '全本十篇双脉文脉星图'
+      ariaLabel: atlasAriaLabel
     });
 
     const activeIncidentEdges = visibleEdges.filter(
@@ -906,7 +994,7 @@
     }
 
     const editionPlaceIds = new Set();
-    for (const w of scopeWorks) {
+    for (const w of canvasWorks) {
       for (const pid of w.placeIds || []) editionPlaceIds.add(pid);
     }
     const activeWorkPlaceIds = new Set(activeWork.placeIds || []);
@@ -996,7 +1084,7 @@
       `</select>` +
       `<input type="text" class="atlas-search-input" data-role="search-input" placeholder="检索篇目…" value="${esc(f.query)}">` +
       `<button type="button" class="reset-btn" data-action="reset-filters"${filterCountActive ? '' : ' disabled'}>重置</button>` +
-      `<span class="panel-summary-text">${esc(matchedWorks.length)}/${esc(scopeWorks.length)}篇</span>` +
+      `<span class="panel-summary-text">${esc(matchedWorks.length)}/${esc(editionWorks.length)}篇</span>` +
       `</div>` +
       `<div class="atlas-legend-pills" aria-label="互文关系筛选">${legendPillsHtml}</div>` +
       `</div>` +
@@ -1005,8 +1093,18 @@
       `<section class="atlas-canvas-pane" aria-label="文脉脉络画布与风物横廊">` +
       `<div class="canvas-topbar">` +
       `<div class="canvas-title-group">` +
-      `<h2 class="canvas-heading">${esc(currentEdition ? `选辑脉络 · ${currentEdition.title}` : '全本十篇 · 双脉互文星图')}</h2>` +
-      `<span class="canvas-subcount">${esc(scopeWorks.length)} 篇 · ${esc(renderedEdgeCount)} 条连线</span>` +
+      `<h2 class="canvas-heading">${esc(
+        currentEdition
+          ? `选辑脉络 · ${currentEdition.title}`
+          : useFocusedAllMode
+            ? `单篇星图 · 《${activeWork.title}》`
+            : `全本 ${totalWorks} 篇 · 双脉互文星图`
+      )}</h2>` +
+      `<span class="canvas-subcount">${esc(
+        useFocusedAllMode
+          ? `${layout.nodes.length} 篇（全库 ${totalWorks} 篇） · ${renderedEdgeCount} 条连线`
+          : `${canvasWorks.length} 篇 · ${renderedEdgeCount} 条连线`
+      )}</span>` +
       `</div>` +
       `<div class="segmented-mini">` +
       `<button type="button" class="${!state.atlasFocusActiveOnly ? 'is-active' : ''}" data-action="set-atlas-edge-focus" data-focus="0">全图连线</button>` +

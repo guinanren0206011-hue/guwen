@@ -3,3 +3,4 @@ node_modules/
 Thumbs.db
 tmp/
 prototypes/.cache/
+data/raw_texts/

@@ -32,6 +32,9 @@ jobs:
       - name: Validate corpus tables, relations & local WebP assets
         run: node scripts/guwen/validate_corpus.js
 
+      - name: Proofread corpus controlled vocabulary, catalog alignment & philology
+        run: node scripts/guwen/proofread_corpus.js
+
       - name: Verify LF-normalized content-hash cache-busting stamps
         run: node scripts/guwen/stamp_asset_versions.js --check
 

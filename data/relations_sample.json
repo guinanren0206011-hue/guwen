@@ -1,9 +1,255 @@
 [
   {
+    "fromWorkId": "w_v01_17",
+    "toWorkId": "w_v01_08",
+    "kind": "echoes_motif",
+    "evidence": "同出左传弱国御强之局，一重战前取信一重外交破盟"
+  },
+  {
+    "fromWorkId": "w_v02_02",
+    "toWorkId": "w_v01_17",
+    "kind": "genre_lineage",
+    "evidence": "承左传春秋辞命传统，以三代鼎德折服强楚问鼎"
+  },
+  {
+    "fromWorkId": "w_v03_02",
+    "toWorkId": "w_v01_08",
+    "kind": "echoes_motif",
+    "evidence": "同明民心向背之理，曹刿重狱讼取信，召公戒防口塞言"
+  },
+  {
+    "fromWorkId": "w_v03_02",
+    "toWorkId": "w_v02_02",
+    "kind": "genre_lineage",
+    "evidence": "与左传辞令相表里，以川壅必溃设喻劝谏天子"
+  },
+  {
+    "fromWorkId": "w_v04_04",
+    "toWorkId": "w_v03_02",
+    "kind": "responds_to",
+    "evidence": "化召公防川之戒为开广言路，以比美设喻促齐王纳谏"
+  },
+  {
+    "fromWorkId": "w_v04_04",
+    "toWorkId": "w_v01_17",
+    "kind": "genre_lineage",
+    "evidence": "由春秋史传外交辞令演为战国策士委婉讽谏之法"
+  },
+  {
+    "fromWorkId": "w_v04_15",
+    "toWorkId": "w_v01_17",
+    "kind": "echoes_motif",
+    "evidence": "皆以强秦兴衰利害动人主，一退秦师一留客卿"
+  },
+  {
+    "fromWorkId": "w_v04_15",
+    "toWorkId": "w_v04_04",
+    "kind": "genre_lineage",
+    "evidence": "由策士口头讽谏演为铺陈排比的奏书雄文"
+  },
+  {
+    "fromWorkId": "w_guoqinlun",
+    "toWorkId": "w_v04_15",
+    "kind": "same_event",
+    "evidence": "同论强秦崛起与客卿功业，李斯言其兴贾谊剖其亡"
+  },
+  {
+    "fromWorkId": "w_v05_02",
+    "toWorkId": "w_guoqinlun",
+    "kind": "responds_to",
+    "evidence": "承贾谊秦亡归咎人事之见，驳项羽天亡我非战之罪"
+  },
+  {
+    "fromWorkId": "w_v05_02",
+    "toWorkId": "w_lingguanzhuanxu",
+    "kind": "echoes_motif",
+    "evidence": "同破天命之说，归兴亡成败于统帅人事得失"
+  },
+  {
+    "fromWorkId": "w_v06_15",
+    "toWorkId": "w_v04_15",
+    "kind": "genre_lineage",
+    "evidence": "承秦汉奏议遗风，化排比铺张为恳切肺腑之忠言"
+  },
+  {
+    "fromWorkId": "w_v06_15",
+    "toWorkId": "w_v04_04",
+    "kind": "echoes_motif",
+    "evidence": "同劝人主开张圣听、亲贤远佞，一婉讽一挚切"
+  },
+  {
+    "fromWorkId": "w_v07_01",
+    "toWorkId": "w_v06_15",
+    "kind": "genre_lineage",
+    "evidence": "与出师表并称历代至情双表，一以忠感人一以孝动主"
+  },
+  {
+    "fromWorkId": "w_v07_01",
+    "toWorkId": "w_v08_17",
+    "kind": "echoes_motif",
+    "evidence": "并称千古至情名篇，俱以零丁孤苦见骨肉深恩"
+  },
+  {
+    "fromWorkId": "w_v07_04",
+    "toWorkId": "w_lantingjixu",
+    "kind": "echoes_motif",
+    "evidence": "同出东晋乱世文人，一叹兰亭修短一寄桃源避世"
+  },
+  {
+    "fromWorkId": "w_v07_04",
+    "toWorkId": "w_v09_10",
+    "kind": "genre_lineage",
+    "evidence": "开魏晋记游寄托之风，为唐宋山水记立意先声"
+  },
+  {
+    "fromWorkId": "w_v07_11",
+    "toWorkId": "w_lantingjixu",
+    "kind": "responds_to",
+    "evidence": "化兰亭盛筵难再之悲，转为秉烛夜游的盛唐豪情"
+  },
+  {
+    "fromWorkId": "w_v07_11",
+    "toWorkId": "w_qianchibifu",
+    "kind": "echoes_motif",
+    "evidence": "同写良夜雅集与光阴流逝，由李白清欢递进至苏轼哲思"
+  },
+  {
+    "fromWorkId": "w_v07_19",
+    "toWorkId": "w_v09_10",
+    "kind": "echoes_motif",
+    "evidence": "同抒奇才见弃之愤，一借千里马一借荒州奇石"
+  },
+  {
+    "fromWorkId": "w_v08_01",
+    "toWorkId": "w_v07_19",
+    "kind": "echoes_motif",
+    "evidence": "同针砭中唐士林陋习，一痛不识才一痛耻学于师"
+  },
+  {
+    "fromWorkId": "w_v08_01",
+    "toWorkId": "w_v09_04",
+    "kind": "mentor_peer",
+    "evidence": "韩柳并倡中唐古文运动，一正师道一刺苛政"
+  },
+  {
+    "fromWorkId": "w_v08_17",
+    "toWorkId": "w_v08_01",
+    "kind": "genre_lineage",
+    "evidence": "破骈偶祭文旧格，以散行白描实践韩愈古文主张"
+  },
+  {
+    "fromWorkId": "w_v09_04",
+    "toWorkId": "w_v07_19",
+    "kind": "genre_lineage",
+    "evidence": "同属唐代说体讽世名篇，由寓言托物扩为纪实刺政"
+  },
+  {
+    "fromWorkId": "w_v09_04",
+    "toWorkId": "w_v09_10",
+    "kind": "same_event",
+    "evidence": "同作于柳宗元贬居永州期间，一察民瘼一托山水"
+  },
+  {
+    "fromWorkId": "w_v09_10",
+    "toWorkId": "w_loushiming",
+    "kind": "same_event",
+    "evidence": "同因永贞革新远贬，柳寄奇石抒怀刘安陋室守德"
+  },
+  {
+    "fromWorkId": "w_loushiming",
+    "toWorkId": "w_v09_10",
+    "kind": "mentor_peer",
+    "evidence": "刘柳并称文坛知己，贬谪期间屡相唱和勉励"
+  },
+  {
     "fromWorkId": "w_efanggongfu",
     "toWorkId": "w_guoqinlun",
     "kind": "responds_to",
     "evidence": "承贾谊秦亡之论，由攻守失仁义转入奢靡失民心"
+  },
+  {
+    "fromWorkId": "w_yueyanglouji",
+    "toWorkId": "w_v09_10",
+    "kind": "echoes_motif",
+    "evidence": "同写迁客登临，由永州奇石孤愤扩为洞庭济世忧乐"
+  },
+  {
+    "fromWorkId": "w_yueyanglouji",
+    "toWorkId": "w_loushiming",
+    "kind": "echoes_motif",
+    "evidence": "同以清节安顿贬所，一居陋室一登高楼"
+  },
+  {
+    "fromWorkId": "w_zuiwengtingji",
+    "toWorkId": "w_yueyanglouji",
+    "kind": "same_event",
+    "evidence": "同作于庆历六年新政受挫后，互见贬官忧乐之辨"
+  },
+  {
+    "fromWorkId": "w_yueyanglouji",
+    "toWorkId": "w_zuiwengtingji",
+    "kind": "mentor_peer",
+    "evidence": "范欧同为庆历革新同道，同遭贬谪而文心相印"
+  },
+  {
+    "fromWorkId": "w_zuiwengtingji",
+    "toWorkId": "w_v09_10",
+    "kind": "genre_lineage",
+    "evidence": "承柳宗元山水游记章法，化冷峭孤愤为平易叙乐"
+  },
+  {
+    "fromWorkId": "w_v10_08",
+    "toWorkId": "w_efanggongfu",
+    "kind": "genre_lineage",
+    "evidence": "由唐代律赋铺陈讽喻演为宋代以散行抒情的文赋"
+  },
+  {
+    "fromWorkId": "w_v10_08",
+    "toWorkId": "w_v08_01",
+    "kind": "mentor_peer",
+    "evidence": "欧阳修宗法韩愈振兴北宋古文，散文气脉一以贯之"
+  },
+  {
+    "fromWorkId": "w_lingguanzhuanxu",
+    "toWorkId": "w_guoqinlun",
+    "kind": "responds_to",
+    "evidence": "化用身死为天下笑之语，申论忧劳兴国之理"
+  },
+  {
+    "fromWorkId": "w_lingguanzhuanxu",
+    "toWorkId": "w_efanggongfu",
+    "kind": "echoes_motif",
+    "evidence": "同戒人君逸豫骄奢，由秦宫焦土转入五代溺伶"
+  },
+  {
+    "fromWorkId": "w_lingguanzhuanxu",
+    "toWorkId": "w_lantingjixu",
+    "kind": "genre_lineage",
+    "evidence": "同属序跋一体，由兰亭诗集序演为史传总论序"
+  },
+  {
+    "fromWorkId": "w_qianchibifu",
+    "toWorkId": "w_lantingjixu",
+    "kind": "responds_to",
+    "evidence": "直面兰亭生死修短之痛，以水月变与不变作解"
+  },
+  {
+    "fromWorkId": "w_qianchibifu",
+    "toWorkId": "w_v10_08",
+    "kind": "genre_lineage",
+    "evidence": "承欧阳修秋声赋散体文赋之法，推至主客问答巅峰"
+  },
+  {
+    "fromWorkId": "w_qianchibifu",
+    "toWorkId": "w_zuiwengtingji",
+    "kind": "mentor_peer",
+    "evidence": "苏轼出欧阳修门下，承北宋古文流丽畅达一脉"
+  },
+  {
+    "fromWorkId": "w_qianchibifu",
+    "toWorkId": "w_v09_10",
+    "kind": "echoes_motif",
+    "evidence": "共写贬谪临水之境，由永州郁结化为赤壁风月超脱"
   },
   {
     "fromWorkId": "w_liuguolun",
@@ -15,49 +261,13 @@
     "fromWorkId": "w_liuguolun",
     "toWorkId": "w_efanggongfu",
     "kind": "responds_to",
-    "evidence": "承六国自灭之说，归咎诸侯背盟自困"
+    "evidence": "承六国自灭之说，进一步归咎诸侯背盟自困"
   },
   {
-    "fromWorkId": "w_lingguanzhuanxu",
+    "fromWorkId": "w_liuguolun",
     "toWorkId": "w_guoqinlun",
-    "kind": "responds_to",
-    "evidence": "化用身死为天下笑之语，申论忧劳兴国之理"
-  },
-  {
-    "fromWorkId": "w_qianchibifu",
-    "toWorkId": "w_lantingjixu",
-    "kind": "responds_to",
-    "evidence": "直面兰亭生死修短之痛，以水月变与不变作解"
-  },
-  {
-    "fromWorkId": "w_shidexishan",
-    "toWorkId": "w_lantingjixu",
-    "kind": "echoes_motif",
-    "evidence": "皆借山水畅叙幽怀，由惊惧转向与万化冥合"
-  },
-  {
-    "fromWorkId": "w_yueyanglouji",
-    "toWorkId": "w_shidexishan",
-    "kind": "echoes_motif",
-    "evidence": "同写迁客登临，由永州独适扩为洞庭济世忧乐"
-  },
-  {
-    "fromWorkId": "w_yueyanglouji",
-    "toWorkId": "w_loushiming",
-    "kind": "echoes_motif",
-    "evidence": "同以清节安顿贬所，一居陋室一登高楼"
-  },
-  {
-    "fromWorkId": "w_qianchibifu",
-    "toWorkId": "w_shidexishan",
-    "kind": "echoes_motif",
-    "evidence": "共写贬谪释怀，西山冥合万化，赤壁共适风月"
-  },
-  {
-    "fromWorkId": "w_lingguanzhuanxu",
-    "toWorkId": "w_efanggongfu",
-    "kind": "echoes_motif",
-    "evidence": "同戒人君逸豫骄奢，由秦宫焦土转入五代溺伶"
+    "kind": "same_event",
+    "evidence": "同涉秦并六国史事，分从秦过与六国失势互证"
   },
   {
     "fromWorkId": "w_liuguolun",
@@ -66,63 +276,63 @@
     "evidence": "同借前代失势诫北宋边防与人事之疏"
   },
   {
-    "fromWorkId": "w_loushiming",
-    "toWorkId": "w_shidexishan",
-    "kind": "same_event",
-    "evidence": "同因永贞革新远贬，刘寄心陋室，柳寄怀西山"
-  },
-  {
-    "fromWorkId": "w_zuiwengtingji",
-    "toWorkId": "w_yueyanglouji",
-    "kind": "same_event",
-    "evidence": "同作于庆历六年新政受挫后，互见贬官忧乐之辨"
-  },
-  {
-    "fromWorkId": "w_liuguolun",
-    "toWorkId": "w_guoqinlun",
-    "kind": "same_event",
-    "evidence": "同涉秦并六国史事，分从秦过与韩魏大势互证"
-  },
-  {
-    "fromWorkId": "w_loushiming",
-    "toWorkId": "w_shidexishan",
-    "kind": "mentor_peer",
-    "evidence": "刘柳并称文坛知己，贬谪期间屡相唱和"
-  },
-  {
-    "fromWorkId": "w_yueyanglouji",
-    "toWorkId": "w_zuiwengtingji",
-    "kind": "mentor_peer",
-    "evidence": "范欧同为庆历同道，同遭贬谪而文心相印"
-  },
-  {
-    "fromWorkId": "w_qianchibifu",
-    "toWorkId": "w_zuiwengtingji",
-    "kind": "mentor_peer",
-    "evidence": "苏轼出欧阳修门下，承北宋古文流丽畅达一脉"
-  },
-  {
     "fromWorkId": "w_liuguolun",
     "toWorkId": "w_qianchibifu",
     "kind": "mentor_peer",
     "evidence": "眉山二苏兄弟同出欧阳修门下，史论与文赋并传"
   },
   {
-    "fromWorkId": "w_qianchibifu",
-    "toWorkId": "w_efanggongfu",
-    "kind": "genre_lineage",
-    "evidence": "由唐代律赋铺陈讽喻，演为北宋散体文赋之典范"
+    "fromWorkId": "w_v11_15",
+    "toWorkId": "w_qianchibifu",
+    "kind": "same_event",
+    "evidence": "同系黄州谪居时望江怀古，苏辙遥和长兄赤壁心境"
   },
   {
-    "fromWorkId": "w_zuiwengtingji",
-    "toWorkId": "w_shidexishan",
-    "kind": "genre_lineage",
-    "evidence": "承柳宗元山水游记章法，化冷峭孤寂为平易叙乐"
+    "fromWorkId": "w_v11_15",
+    "toWorkId": "w_yueyanglouji",
+    "kind": "echoes_motif",
+    "evidence": "化用不以物喜不以己悲之理，申论坦然自适方为快哉"
   },
   {
-    "fromWorkId": "w_lingguanzhuanxu",
-    "toWorkId": "w_lantingjixu",
+    "fromWorkId": "w_v11_15",
+    "toWorkId": "w_liuguolun",
+    "kind": "mentor_peer",
+    "evidence": "同出苏辙之手而一为史论一为亭记，见眉山家学全貌"
+  },
+  {
+    "fromWorkId": "w_v11_20",
+    "toWorkId": "w_zuiwengtingji",
     "kind": "genre_lineage",
-    "evidence": "同属序跋一体，由兰亭诗集序演为史传总论序"
+    "evidence": "承北宋游记体格，化写景抒情为因游悟道之议论散文"
+  },
+  {
+    "fromWorkId": "w_v11_20",
+    "toWorkId": "w_v09_10",
+    "kind": "echoes_motif",
+    "evidence": "同写偏僻山水游历，柳抒不遇之叹王发志力之论"
+  },
+  {
+    "fromWorkId": "w_v12_04",
+    "toWorkId": "w_v09_04",
+    "kind": "echoes_motif",
+    "evidence": "承柳宗元讽刺时弊笔法，借金玉其外痛斥明初官场"
+  },
+  {
+    "fromWorkId": "w_v12_04",
+    "toWorkId": "w_v07_19",
+    "kind": "genre_lineage",
+    "evidence": "承唐代托物讽喻小品传统，凝练为明代寓言杂文"
+  },
+  {
+    "fromWorkId": "w_v12_14",
+    "toWorkId": "w_zuiwengtingji",
+    "kind": "genre_lineage",
+    "evidence": "宗法欧阳修唐宋亭记笔法，开启明代唐宋派淡远文风"
+  },
+  {
+    "fromWorkId": "w_v12_14",
+    "toWorkId": "w_v11_15",
+    "kind": "echoes_motif",
+    "evidence": "同借前贤旧亭感怀兴废，由宋代旷达转入明代幽微"
   }
 ]

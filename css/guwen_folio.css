@@ -1555,22 +1555,33 @@ button {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .atlas-ribbon-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 14px;
+  flex-wrap: wrap;
   min-width: 0;
+  max-width: 100%;
 }
 
 .edition-tabs {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
   flex-wrap: wrap;
+  max-height: 76px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
 }
 
 .edition-tab-btn {
@@ -1578,12 +1589,13 @@ button {
   background: var(--bg-paper);
   color: var(--ink-secondary);
   font-family: var(--font-serif);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: var(--radius-xs);
   transition: all 0.14s;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .edition-tab-btn:hover {
@@ -1598,8 +1610,9 @@ button {
 }
 
 .edition-colophon {
-  flex: 1;
+  flex: 1 1 260px;
   min-width: 0;
+  max-width: 100%;
   margin: 0;
   font-family: var(--font-serif);
   font-size: 12.5px;
@@ -1854,8 +1867,13 @@ button {
 
 .landmark-strip-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(126px, 1fr);
   gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
 }
 
 .landmark-thumb-card {
@@ -2257,11 +2275,22 @@ button {
 
   .atlas-ribbon-top {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 6px;
   }
 
+  .edition-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    width: 100%;
+    padding-bottom: 3px;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .edition-colophon {
+    flex: none;
     white-space: normal;
     border-left: 2px solid var(--hairline-strong);
     padding-left: 8px;
@@ -2285,7 +2314,10 @@ button {
   }
 
   .landmark-strip-grid {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
   }
 
   .atlas-sheet-scroll {

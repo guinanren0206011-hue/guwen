@@ -183,15 +183,33 @@ runTest('buildEditionLayout produces deterministic arch with classical numerals,
   assert.notStrictEqual(pairEdges[0].path, pairEdges[1].path);
 });
 
-runTest('buildDualConstellationLayout produces deterministic 2-row non-overlapping constellation for all 10 works', () => {
-  const layoutA = Graph.buildDualConstellationLayout(index, index.taxonomyMaps);
-  const layoutB = Graph.buildDualConstellationLayout(index, index.taxonomyMaps);
+runTest('buildDualConstellationLayout produces deterministic 2-row non-overlapping constellation for a <=12-work subset', () => {
+  const subsetWorks = bundle.works.slice(0, 10);
+  const subsetIds = new Set(subsetWorks.map((w) => w.id));
+  const subsetRelations = bundle.relations.filter(
+    (r) => subsetIds.has(r.fromWorkId) && subsetIds.has(r.toWorkId)
+  );
+  const subsetIndex = Schema.buildCorpusIndex({
+    taxonomy: bundle.taxonomy,
+    anthologies: bundle.anthologies,
+    editions: bundle.editions,
+    places: bundle.places,
+    works: subsetWorks,
+    relations: subsetRelations
+  });
+
+  const layoutA = Graph.buildDualConstellationLayout(subsetIndex, subsetIndex.taxonomyMaps, {
+    relations: subsetRelations
+  });
+  const layoutB = Graph.buildDualConstellationLayout(subsetIndex, subsetIndex.taxonomyMaps, {
+    relations: subsetRelations
+  });
 
   assert.strictEqual(layoutA.mode, 'full');
   assert.strictEqual(layoutA.width, 760);
   assert.strictEqual(layoutA.height, 330);
-  assert.strictEqual(layoutA.nodes.length, 10);
-  assert.strictEqual(layoutA.edges.length, 21);
+  assert.strictEqual(layoutA.nodes.length, subsetWorks.length);
+  assert.strictEqual(layoutA.edges.length, subsetRelations.length);
   assert.deepStrictEqual(
     layoutA.lanes.map((l) => l.label),
     ['迁客与山水脉络', '兴亡史鉴脉络']
@@ -202,8 +220,8 @@ runTest('buildDualConstellationLayout produces deterministic 2-row non-overlappi
     layoutB.nodes.map((n) => [n.id, n.row, n.x, n.y])
   );
 
-  assertNoNodeOverlap(layoutA.nodes, 'dualConstellation(full10)');
-  assertNodesInBounds(layoutA, 'dualConstellation(full10)');
+  assertNoNodeOverlap(layoutA.nodes, 'dualConstellation(subset10)');
+  assertNodesInBounds(layoutA, 'dualConstellation(subset10)');
 });
 
 runTest('renderGraphSvg escapes XSS payloads, emits zero hover handlers, enforces z-order, and respects focusActiveOnly', () => {
@@ -333,6 +351,182 @@ runTest('renderGraphSvg escapes XSS payloads, emits zero hover handlers, enforce
   assert.strictEqual(focusedSvg.includes('w_2::w_3::same_event'), false, 'non-incident edge should be hidden when focusActiveOnly=true');
   assert.ok(focusedSvg.includes('w_1&quot; onerror=&quot;alert(1)::w_2::responds_to'));
   assert.ok(focusedSvg.includes('w_1&quot; onerror=&quot;alert(1)::w_3::echoes_motif'));
+});
+
+runTest('buildFocusedConstellationLayout enforces <=11 nodes cap, deterministic non-overlapping boxes, placeBadges, XSS safety, and zero hover/inline-style', () => {
+  // 1) All real works at 2-hop ego with maxNodes=11
+  for (const work of bundle.works) {
+    const ego2 = index.getEgoGraph(work.id, { depth: 2, maxNodes: 11 });
+    const layoutA = Graph.buildFocusedConstellationLayout(ego2, index.taxonomyMaps, {
+      placesById: index.placesById
+    });
+    const layoutB = Graph.buildFocusedConstellationLayout(ego2, index.taxonomyMaps, {
+      placesById: index.placesById
+    });
+
+    assert.strictEqual(layoutA.mode, 'focused');
+    assert.strictEqual(layoutA.width, 760);
+    assert.strictEqual(layoutA.height, 330);
+    assert.strictEqual(layoutA.centerId, work.id);
+    assert.ok(layoutA.nodes.length <= 11, `focused constellation exceeded 11 nodes for ${work.id}`);
+    assert.ok(Array.isArray(layoutA.placeBadges));
+
+    assert.deepStrictEqual(
+      layoutA.nodes.map((n) => [n.id, n.hop, n.x, n.y, n.width, n.height]),
+      layoutB.nodes.map((n) => [n.id, n.hop, n.x, n.y, n.width, n.height]),
+      `focused constellation determinism failed for ${work.id}`
+    );
+
+    assertNoNodeOverlap(layoutA.nodes, `focused(${work.id})`);
+    assertNodesInBounds(layoutA, `focused(${work.id})`);
+  }
+
+  // 2) Synthetic oversized 19-node 2-hop graph (1 center + 6 hop-1 + 12 hop-2) must cap cleanly at 11 nodes
+  const synthNodes = [
+    {
+      id: 'w_center" onclick="evil()',
+      hop: 0,
+      work: {
+        id: 'w_center" onclick="evil()',
+        title: '<script>x()</script>',
+        author: '欧阳修',
+        dynastyId: 'song',
+        yearApprox: 1046,
+        placeIds: ['place_zuiwengting']
+      }
+    }
+  ];
+  const synthEdges = [];
+  for (let i = 1; i <= 6; i += 1) {
+    const id = `w_h1_${i}`;
+    synthNodes.push({
+      id,
+      hop: 1,
+      work: {
+        id,
+        title: `一跳名篇第${i}首`,
+        author: `作者${i}`,
+        dynastyId: i % 2 === 0 ? 'tang' : 'song',
+        yearApprox: 800 + i * 40,
+        placeIds: i % 2 === 0 ? ['place_yueyanglou'] : []
+      }
+    });
+    synthEdges.push({
+      fromWorkId: 'w_center" onclick="evil()',
+      toWorkId: id,
+      kind: 'responds_to',
+      evidence: `直连证据${i}`
+    });
+  }
+  // Add duplicate pair edge to verify bezier separation
+  synthEdges.push({
+    fromWorkId: 'w_center" onclick="evil()',
+    toWorkId: 'w_h1_1',
+    kind: 'echoes_motif',
+    evidence: '双边重连测试'
+  });
+  for (let j = 1; j <= 12; j += 1) {
+    const id = `w_h2_${j}`;
+    synthNodes.push({
+      id,
+      hop: 2,
+      work: {
+        id,
+        title: `二跳延伸第${j}篇`,
+        author: `远客${j}`,
+        dynastyId: 'han',
+        yearApprox: 100 + j * 30,
+        placeIds: j === 1 ? ['place_chibi'] : []
+      }
+    });
+    synthEdges.push({
+      fromWorkId: `w_h1_${((j - 1) % 6) + 1}`,
+      toWorkId: id,
+      kind: 'genre_lineage',
+      evidence: `二跳证据${j}`
+    });
+  }
+
+  const capped = Graph.buildFocusedConstellationLayout(
+    { centerId: 'w_center" onclick="evil()', nodes: synthNodes, edges: synthEdges },
+    index.taxonomyMaps,
+    { placesById: index.placesById }
+  );
+
+  assert.strictEqual(capped.nodes.length, 11, 'must cap oversized 2-hop ego graph at 11 nodes');
+  assert.strictEqual(capped.truncated, true);
+  assert.ok(capped.placeBadges.length >= 2, 'must emit placeBadges for works with places');
+  assertNoNodeOverlap(capped.nodes, 'focused(synthetic19->11)');
+  assertNodesInBounds(capped, 'focused(synthetic19->11)');
+
+  const multiPair = capped.edges.filter(
+    (e) => e.fromWorkId === 'w_center" onclick="evil()' && e.toWorkId === 'w_h1_1'
+  );
+  assert.strictEqual(multiPair.length, 2);
+  assert.notStrictEqual(multiPair[0].path, multiPair[1].path, 'multi-edges must separate cleanly');
+
+  const svg = Graph.renderGraphSvg(capped, {
+    activeWorkId: 'w_center" onclick="evil()',
+    pinnedEdgeKey: multiPair[0].key,
+    taxonomyMaps: index.taxonomyMaps,
+    markerPrefix: 'focused_test'
+  });
+  assert.strictEqual(svg.includes('<script'), false, 'raw <script> leaked in focused SVG');
+  assert.strictEqual(/onmouse(over|enter|out|leave|move)\s*=/i.test(svg), false, 'forbidden hover handler in focused SVG');
+  assert.strictEqual(/\bstyle\s*=/i.test(svg), false, 'forbidden inline style attribute in focused SVG');
+  const openTags = svg.match(/<[^>]+>/g) || [];
+  for (const tag of openTags) {
+    const stripped = tag.replace(/"[^"]*"/g, '""');
+    assert.strictEqual(/\bon[a-z]+\s*=/i.test(stripped), false, `raw event handler leaked in focused SVG tag: ${tag}`);
+  }
+});
+
+runTest('buildEditionLayout handles 7-node and 8-node editions cleanly with zero node box overlap', () => {
+  const baseWorks = bundle.works;
+  for (const size of [7, 8]) {
+    const selected = baseWorks.slice(0, size);
+    const nodes = selected.map((w, idx) => ({ id: w.id, order: idx + 1, work: w }));
+    const idSet = new Set(selected.map((w) => w.id));
+    const edges = bundle.relations.filter((r) => idSet.has(r.fromWorkId) && idSet.has(r.toWorkId));
+
+    const edGraph = {
+      edition: { id: `ed_synth_${size}`, title: `合成${size}篇选辑` },
+      nodes,
+      edges
+    };
+
+    const layoutA = Graph.buildEditionLayout(edGraph, index.taxonomyMaps, {
+      width: 760,
+      height: 310,
+      placesById: index.placesById
+    });
+    const layoutB = Graph.buildEditionLayout(edGraph, index.taxonomyMaps, {
+      width: 760,
+      height: 310,
+      placesById: index.placesById
+    });
+
+    assert.strictEqual(layoutA.mode, 'edition');
+    assert.strictEqual(layoutA.nodes.length, size);
+    assert.strictEqual(layoutA.nodes[0].orderNumeral, '一');
+    assert.strictEqual(layoutA.nodes[size - 1].orderNumeral, Graph.CN_NUMERALS[size - 1]);
+    assert.deepStrictEqual(
+      layoutA.nodes.map((n) => [n.id, n.x, n.y, n.width, n.height]),
+      layoutB.nodes.map((n) => [n.id, n.x, n.y, n.width, n.height])
+    );
+
+    assertNoNodeOverlap(layoutA.nodes, `edition(size=${size})`);
+    assertNodesInBounds(layoutA, `edition(size=${size})`);
+
+    const svg = Graph.renderGraphSvg(layoutA, {
+      activeWorkId: selected[0].id,
+      pinnedEdgeKey: edges[0] ? Graph.edgeKey(edges[0]) : '',
+      taxonomyMaps: index.taxonomyMaps,
+      markerPrefix: `ed${size}`
+    });
+    assert.strictEqual(/onmouse(over|enter|out|leave|move)\s*=/i.test(svg), false);
+    assert.strictEqual(/\bstyle\s*=/i.test(svg), false);
+  }
 });
 
 console.log('ALL GRAPH TESTS PASSED');
