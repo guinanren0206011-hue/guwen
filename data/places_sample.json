@@ -1,0 +1,97 @@
+[
+  {
+    "id": "place_yueyanglou",
+    "name": "岳阳楼与洞庭湖",
+    "modernName": "湖南岳阳巴陵古城西门",
+    "region": "湖南岳阳",
+    "coords": [
+      113.0956,
+      29.3831
+    ],
+    "summary": "岳阳楼雄踞巴陵古城西门，下临八百里洞庭，衔远山而吞吐长江，历来为荆湘要津与登临胜境。北宋庆历五年，贬守巴陵的滕子京重修此楼并驰书求记；范仲淹虽未亲临其地，却凭《洞庭晚秋图》立言，写出“先忧后乐”之千古绝唱。",
+    "media": {
+      "path": "assets/places/yueyanglou.webp",
+      "kind": "scenic",
+      "caption": "岳阳楼夕照正面实景，飞檐匾额与红墙城门端严对称",
+      "author": "ScareCriterion12",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%B2%B3%E9%98%B3%E6%A5%BC2026.2.jpg",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "place_zuiwengting",
+    "name": "滁州琅琊山与醉翁亭",
+    "modernName": "安徽滁州琅琊山麓",
+    "region": "安徽滁州",
+    "coords": [
+      118.2886,
+      32.2817
+    ],
+    "summary": "琅琊山居滁州西南，林壑蔚然深秀，酿泉自两峰间潺潺泻出，环翠成幽。北宋庆历五年，欧阳修因声援庆历新政贬知滁州，山僧智仙乃筑亭临泉，太守自号“醉翁”以名之。欧公宽简治民，游宴山间，于此留下“与民同乐”的千古名篇。",
+    "media": {
+      "path": "assets/places/zuiwengting.webp",
+      "kind": "scenic",
+      "caption": "滁州琅琊山烟雨中的醉翁亭飞檐与苏轼手书匾额",
+      "author": "Virgil Guo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zuiwengting.jpg",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "place_chibi",
+    "name": "黄州赤壁",
+    "modernName": "湖北黄冈城西赤鼻矶（东坡赤壁）",
+    "region": "湖北黄冈",
+    "coords": [
+      114.8726,
+      30.4539
+    ],
+    "summary": "黄州城西赤鼻矶断崖赭红、临江兀立，虽非三国周瑜破曹之蒲圻赤壁旧址，却因苏轼而闻名天下。北宋元丰五年，苏轼贬居黄州，于秋七月、冬十月两度泛舟矶下，借古战场怀古抒怀，作前后《赤壁赋》与《念奴娇》，遂成千古文学地标。",
+    "media": {
+      "path": "assets/places/chibi.webp",
+      "kind": "painting",
+      "caption": "金·武元直《赤壁图》卷，绝壁凌江、孤舟泛月",
+      "author": "武元直（金），台北国立故宫博物院藏",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E6%AD%A6%E5%85%83%E7%9B%B4%E8%B5%A4%E5%A3%81%E5%9C%96_%E5%8D%B7.jpg",
+      "license": "CC0"
+    }
+  },
+  {
+    "id": "place_yongzhou",
+    "name": "永州西山与潇湘山水",
+    "modernName": "湖南永州零陵潇水之西",
+    "region": "湖南永州",
+    "coords": [
+      111.6122,
+      26.2215
+    ],
+    "summary": "永州古称零陵，潇水与湘江于此汇流，西山孤峙湘西，幽泉怪石环列。唐永贞革新失败后，柳宗元贬官永州司马长达十载，常借荒僻山水排遣忧愤。自元和四年登西山起，他陆续写就《永州八记》，以清峻笔墨融心于景，开辟唐宋独立游记新境。",
+    "media": {
+      "path": "assets/places/yongzhou.webp",
+      "kind": "painting",
+      "caption": "五代·董源《潇湘图》（局部），烟峦平远、林洲泛舟",
+      "author": "董源（五代），故宫博物院藏",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xiao_and_Xiang_rivers.jpg",
+      "license": "Public domain"
+    }
+  },
+  {
+    "id": "place_lanting",
+    "name": "绍兴兰亭",
+    "modernName": "浙江绍兴兰渚山下",
+    "region": "浙江绍兴",
+    "coords": [
+      120.4958,
+      29.9277
+    ],
+    "summary": "兰亭坐落于会稽山阴兰渚山下，崇山峻岭环抱，茂林修竹映带清流。东晋永和九年暮春，王羲之邀谢安、孙绰等四十余贤士临水修禊，曲水流觞、一觞一咏，遂成《兰亭集序》。此地由此以书艺绝响与俯仰死生之哲思并传千古，成为文人雅集之祖庭。",
+    "media": {
+      "path": "assets/places/lanting.webp",
+      "kind": "scenic",
+      "caption": "绍兴兰亭曲水流觞实景，修竹映带、清流绕石",
+      "author": "Siyuwj",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lanting,_2021-04-17_05.jpg",
+      "license": "CC BY-SA 4.0"
+    }
+  }
+]

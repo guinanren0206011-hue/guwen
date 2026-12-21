@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="古文观止">
+  <rect x="2" y="2" width="60" height="60" rx="8" fill="#9E3B33"/>
+  <rect x="7" y="7" width="50" height="50" rx="4" fill="none" stroke="#FAF6EE" stroke-width="2.2" stroke-opacity="0.92"/>
+  <text x="32" y="45.5" text-anchor="middle" fill="#FAF6EE" font-family="'Songti SC','Noto Serif SC','Source Han Serif SC','STSong','SimSun',Georgia,serif" font-size="38" font-weight="600">文</text>
+</svg>

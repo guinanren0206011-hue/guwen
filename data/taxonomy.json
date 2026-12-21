@@ -1,0 +1,244 @@
+{
+  "dynasties": [
+    {
+      "id": "pre_qin",
+      "label": "先秦",
+      "order": 1,
+      "span": "前770至前221"
+    },
+    {
+      "id": "han",
+      "label": "两汉",
+      "order": 2,
+      "span": "前202至220"
+    },
+    {
+      "id": "wei_jin",
+      "label": "魏晋南北朝",
+      "order": 3,
+      "span": "220至589"
+    },
+    {
+      "id": "tang",
+      "label": "唐",
+      "order": 4,
+      "span": "618至907"
+    },
+    {
+      "id": "song",
+      "label": "宋",
+      "order": 5,
+      "span": "960至1279"
+    },
+    {
+      "id": "ming",
+      "label": "明",
+      "order": 6,
+      "span": "1368至1644"
+    }
+  ],
+  "genres": [
+    {
+      "id": "ji",
+      "label": "记"
+    },
+    {
+      "id": "xu_ba",
+      "label": "序跋"
+    },
+    {
+      "id": "youji",
+      "label": "游记"
+    },
+    {
+      "id": "fu",
+      "label": "赋"
+    },
+    {
+      "id": "shilun",
+      "label": "史论"
+    },
+    {
+      "id": "shudu",
+      "label": "书牍"
+    },
+    {
+      "id": "zouyi",
+      "label": "奏议"
+    },
+    {
+      "id": "zhuanji",
+      "label": "传记"
+    },
+    {
+      "id": "aiji",
+      "label": "哀祭"
+    },
+    {
+      "id": "shuo_bian",
+      "label": "说辩"
+    },
+    {
+      "id": "ming_zan",
+      "label": "铭赞"
+    }
+  ],
+  "purposes": [
+    {
+      "id": "zhuju_zishi",
+      "label": "谪居自适"
+    },
+    {
+      "id": "jiejing_shuhuai",
+      "label": "借景抒怀"
+    },
+    {
+      "id": "shanshui_youji",
+      "label": "山水游记"
+    },
+    {
+      "id": "shilun_jianjie",
+      "label": "史论鉴戒"
+    },
+    {
+      "id": "jianzheng_ciling",
+      "label": "谏诤辞令"
+    },
+    {
+      "id": "fengyu_quanjian",
+      "label": "讽喻劝谏"
+    },
+    {
+      "id": "shiyou_wentong",
+      "label": "师友文统"
+    },
+    {
+      "id": "aiji_huairen",
+      "label": "哀祭怀人"
+    },
+    {
+      "id": "zhuanji_xieren",
+      "label": "传记写人"
+    }
+  ],
+  "topics": [
+    {
+      "id": "bianzhe_xinjing",
+      "label": "贬谪心境"
+    },
+    {
+      "id": "youle_jishi",
+      "label": "忧乐济世"
+    },
+    {
+      "id": "shengsi_yuzhou",
+      "label": "生死宇宙"
+    },
+    {
+      "id": "xingwang_de_shi",
+      "label": "兴亡得失"
+    },
+    {
+      "id": "shanshui_zaohua",
+      "label": "山水造化"
+    },
+    {
+      "id": "minxin_shemi",
+      "label": "民心奢靡"
+    },
+    {
+      "id": "waijiao_lubing",
+      "label": "外交与国策"
+    },
+    {
+      "id": "wenti_yanjin",
+      "label": "文体演进"
+    }
+  ],
+  "relationKinds": [
+    {
+      "id": "responds_to",
+      "label": "呼应辩驳",
+      "color": "#9E3B33",
+      "description": "后文直接回应、商榷、反诘或续写前文立意与论点。"
+    },
+    {
+      "id": "echoes_motif",
+      "label": "母题互文",
+      "color": "#2E5B6B",
+      "description": "两篇围绕同一核心意象、生命命题或处境形成深层对照。"
+    },
+    {
+      "id": "same_event",
+      "label": "同史互证",
+      "color": "#8B6B35",
+      "description": "聚焦同一历史事件、朝代兴衰或政治人物，彼此参证。"
+    },
+    {
+      "id": "mentor_peer",
+      "label": "师友文统",
+      "color": "#4B6B4F",
+      "description": "作者存在师承、同道唱和、赠序作记或明确古文统绪联系。"
+    },
+    {
+      "id": "genre_lineage",
+      "label": "文体演进",
+      "color": "#4A4756",
+      "description": "体现同一体裁或章法在跨朝代间的承袭、变体与定型。"
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "intro",
+      "label": "初阶易读",
+      "order": 1
+    },
+    {
+      "id": "intermediate",
+      "label": "中阶精读",
+      "order": 2
+    },
+    {
+      "id": "advanced",
+      "label": "高阶深研",
+      "order": 3
+    }
+  ],
+  "lengthBands": [
+    {
+      "id": "short",
+      "label": "短章·200字以内",
+      "order": 1,
+      "minChars": 1,
+      "maxChars": 200
+    },
+    {
+      "id": "medium",
+      "label": "中篇·201至600字",
+      "order": 2,
+      "minChars": 201,
+      "maxChars": 600
+    },
+    {
+      "id": "long",
+      "label": "长篇·600字以上",
+      "order": 3,
+      "minChars": 601,
+      "maxChars": null
+    }
+  ],
+  "placeMediaKinds": [
+    {
+      "id": "painting",
+      "label": "古画名迹"
+    },
+    {
+      "id": "scenic",
+      "label": "山川实景"
+    },
+    {
+      "id": "aerial",
+      "label": "俯瞰全景"
+    }
+  ]
+}

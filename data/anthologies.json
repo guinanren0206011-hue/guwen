@@ -1,0 +1,49 @@
+[
+  {
+    "id": "anth_guwenguanzhi",
+    "title": "古文观止",
+    "subtitle": "清·吴楚材、吴调侯编选（十二卷本示例）",
+    "volumes": [
+      {
+        "id": "vol_06",
+        "title": "卷六·汉文",
+        "workIds": [
+          "w_guoqinlun"
+        ]
+      },
+      {
+        "id": "vol_07",
+        "title": "卷七·六朝唐文",
+        "workIds": [
+          "w_lantingjixu",
+          "w_loushiming",
+          "w_efanggongfu"
+        ]
+      },
+      {
+        "id": "vol_09",
+        "title": "卷九·唐宋文",
+        "workIds": [
+          "w_shidexishan",
+          "w_yueyanglouji"
+        ]
+      },
+      {
+        "id": "vol_10",
+        "title": "卷十·宋文",
+        "workIds": [
+          "w_zuiwengtingji",
+          "w_lingguanzhuanxu"
+        ]
+      },
+      {
+        "id": "vol_11",
+        "title": "卷十一·宋文",
+        "workIds": [
+          "w_qianchibifu",
+          "w_liuguolun"
+        ]
+      }
+    ]
+  }
+]

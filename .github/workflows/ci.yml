@@ -1,0 +1,119 @@
+name: Guwen Corpus, Asset Hashes & Security CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Schema, Graph, Corpus, Asset Hashes & Security Hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run schema unit & query index tests
+        run: node scripts/guwen/test_schema.js
+
+      - name: Run graph layout & rendering unit tests
+        run: node scripts/guwen/test_graph.js
+
+      - name: Validate corpus tables, relations & local WebP assets
+        run: node scripts/guwen/validate_corpus.js
+
+      - name: Verify LF-normalized content-hash cache-busting stamps
+        run: node scripts/guwen/stamp_asset_versions.js --check
+
+      - name: Security headers, strict CSP, zero-CDN & UTF-8 no-BOM hygiene check
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          // 1. Validate edgeone.json wildcard source & 6 strict security headers (zero unsafe-inline)
+          const cfg = JSON.parse(fs.readFileSync('edgeone.json', 'utf8'));
+          if (!Array.isArray(cfg.headers)) throw new Error('edgeone.json missing headers array');
+          const rule = cfg.headers.find((h) => h.source === '/*');
+          if (!rule || !Array.isArray(rule.headers)) throw new Error('edgeone.json missing wildcard /* header rule');
+          if (cfg.headers.some((h) => h.source === '/(.*)')) {
+            throw new Error('edgeone.json must use wildcard /* instead of regex /(.*)');
+          }
+          const requiredHeaders = [
+            'Content-Security-Policy',
+            'Strict-Transport-Security',
+            'X-Content-Type-Options',
+            'X-Frame-Options',
+            'Referrer-Policy',
+            'Permissions-Policy',
+          ];
+          const headerMap = new Map(rule.headers.map((h) => [h.key, h.value]));
+          for (const key of requiredHeaders) {
+            if (!headerMap.has(key)) throw new Error('Missing required security header: ' + key);
+          }
+          for (const h of rule.headers) {
+            if (typeof h.value !== 'string' || !h.value || h.value.length > 1000 || /[^\x20-\x7E]/.test(h.value)) {
+              throw new Error('Header violates EdgeOne ASCII/length constraint: ' + h.key);
+            }
+            if (/unsafe-inline/i.test(h.value)) {
+              throw new Error('Disallowed unsafe-inline directive in header: ' + h.key);
+            }
+          }
+
+          // 2. Assert index.html has zero inline <script> tags and zero external CDN/resource URLs
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+          let match;
+          while ((match = scriptRe.exec(html)) !== null) {
+            const attrs = match[1] || '';
+            const body = (match[2] || '').trim();
+            if (!/\bsrc\s*=/i.test(attrs) || body.length > 0) {
+              throw new Error('Inline <script> detected in index.html');
+            }
+          }
+          const externalPatterns = [
+            /<script\b[^>]*\bsrc\s*=\s*['"]\s*(?:https?:)?\/\//i,
+            /<link\b[^>]*\bhref\s*=\s*['"]\s*(?:https?:)?\/\//i,
+            /<img\b[^>]*\bsrc\s*=\s*['"]\s*(?:https?:)?\/\//i,
+            /url\(\s*['"]?\s*(?:https?:)?\/\//i,
+            /(?:fonts\.googleapis\.com|fonts\.gstatic\.com|fonts\.loli\.net|gstatic\.loli\.net|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|esm\.sh)/i,
+          ];
+          for (const re of externalPatterns) {
+            if (re.test(html)) {
+              throw new Error('External CDN or hotlinked asset URL detected in index.html: ' + re);
+            }
+          }
+
+          // 3. Assert UTF-8 without BOM across data/*.json, js/guwen/*.js, css/*.css, index.html & edgeone.json
+          const groups = [
+            { dir: 'data', ext: '.json' },
+            { dir: 'js/guwen', ext: '.js' },
+            { dir: 'css', ext: '.css' },
+          ];
+          const filesToCheck = ['index.html', 'edgeone.json'];
+          for (const g of groups) {
+            const entries = fs.readdirSync(g.dir)
+              .filter((f) => f.endsWith(g.ext))
+              .map((f) => path.join(g.dir, f));
+            if (entries.length === 0) throw new Error('Expected at least one file in ' + g.dir + '/*' + g.ext);
+            filesToCheck.push(...entries);
+          }
+          for (const rel of filesToCheck) {
+            const buf = fs.readFileSync(rel);
+            if (buf.length >= 3 && buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF) {
+              throw new Error('UTF-8 BOM detected in ' + rel);
+            }
+          }
+
+          console.log('PASS: edgeone.json (' + rule.headers.length + ' strict headers), index.html (0 inline scripts, 0 external CDNs), and ' + filesToCheck.length + ' UTF-8 no-BOM files verified.');
+          EOF
