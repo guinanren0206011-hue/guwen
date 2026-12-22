@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "guardrails": [
+    "monotonic_oracle: never weaken, bypass, or delete existing static, philological, security, or browser gates",
+    "human_in_the_loop: preserve scholarly review for editorNote tone, relation evidence, edition curation, and textual variants",
+    "explicit_external_auth: require explicit user authorization before git push, deployment triggers, or external state mutations"
+  ],
+  "batches": [
+    {
+      "batchId": "batch_vol_07",
+      "volumeId": "vol_07",
+      "worksAdded": 12,
+      "totalWorks": 42,
+      "keyFindings": [
+        "Completed Volume 7 (19/19) spanning Six Dynasties seclusion prose and High Tang masterpieces.",
+        "Added local WebP landmark assets for Tengwangge and Taohuayuan with full provenance metadata.",
+        "Established 222-work catalog pipeline and focused 11-node ego constellation cap to prevent graph hairball."
+      ],
+      "distilledToolsOrRules": [
+        "scripts/guwen/build_volume.py (--build-catalog, --fetch-volume, --compile, --status)",
+        "scripts/guwen/proofread_corpus.js (catalog alignment, exact charCount, verbatim famousQuotes, zero orphans)",
+        "data/guwenguanzhi_catalog.json (12-volume 222-work canonical index)"
+      ]
+    },
+    {
+      "batchId": "batch_vol_01",
+      "volumeId": "vol_01",
+      "worksAdded": 16,
+      "totalWorks": 58,
+      "keyFindings": [
+        "Completed Volume 1 (18/18) Zuo Zhuan diplomatic and political prose canon.",
+        "Verified strict pre-Qin speaker/author attribution and expanded intertextual relation density across Zhou prose.",
+        "Standardized LF-normalized content-hash cache busting across Windows and Linux CI."
+      ],
+      "distilledToolsOrRules": [
+        "scripts/guwen/stamp_asset_versions.js (LF-normalized SHA-256 stamps)",
+        "data/editions.json curated Spring and Autumn thematic editions (ed_chunqiu, ed_badao)"
+      ]
+    },
+    {
+      "batchId": "batch_vol_11",
+      "volumeId": "vol_11",
+      "worksAdded": 17,
+      "totalWorks": 75,
+      "keyFindings": [
+        "Completed Volume 11 (21/21) covering Su Shi, Su Zhe, Zeng Gong, and Wang Anshi.",
+        "Added Northern Song curated editions (ed_dongpo, ed_beisong_shiyou) and cross-checked Song author alias normalization.",
+        "Validated strict zero-CDN and EdgeOne wildcard header rules in GitHub Actions CI."
+      ],
+      "distilledToolsOrRules": [
+        ".github/workflows/ci.yml (6-step schema, graph, corpus, proofread, asset-stamp, and security/BOM gate)",
+        "data/editions.json Northern Song literary circle curation"
+      ]
+    },
+    {
+      "batchId": "batch_vol_08",
+      "volumeId": "vol_08",
+      "worksAdded": 17,
+      "totalWorks": 92,
+      "keyFindings": [
+        "Completed Volume 8 (19/19) Han Yu dedicated canon and added ed_changli curated edition.",
+        "Verified non-hijacking hover behavior on atlas evidence bar across high-density same-author graphs.",
+        "Confirmed zero horizontal overflow across 1440px, 1280px, and 390px viewports."
+      ],
+      "distilledToolsOrRules": [
+        "data/editions.json Han Yu monograph edition (ed_changli)",
+        "Strict em-dash and clickbait zero-tolerance enforcement across editorNote and edition metadata"
+      ]
+    },
+    {
+      "batchId": "batch_vol_09",
+      "volumeId": "vol_09",
+      "worksAdded": 19,
+      "totalWorks": 111,
+      "keyFindings": [
+        "Completed Volume 9 (22/22) spanning Liu Zongyuan Yongzhou prose and early Northern Song literati essays, reaching 50% (111/222) of the canonical anthology.",
+        "Added ed_liuzongyuan and ed_qingli_shifeng curated editions and retired supplemental non-canonical seed entry to maintain pure canonical counts.",
+        "Identified recurring manual steps (volume batch merging, candidate relation discovery, local CDP regression, and post-push live verification) for controlled automation."
+      ],
+      "distilledToolsOrRules": [
+        "scripts/guwen/verify_browser.js (data-driven headless Chrome CDP verifier)",
+        "scripts/guwen/run_gates.js (one-command local release gate runner with PII/local-path scan)",
+        "scripts/guwen/verify_live.js (post-push live site and GitHub Actions SHA verifier)",
+        "scripts/guwen/suggest_relations.js (deterministic candidate relation suggester)",
+        "docs/RSI_WORKFLOW.md (Controlled RSI Flywheel specification)"
+      ]
+    }
+  ]
+}

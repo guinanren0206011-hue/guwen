@@ -16,7 +16,10 @@
  *      in editorNote, colophon, themeSummary, evidence, and summary.
  *   5. Zero forbidden clickbait phrases in editorNote and editions metadata.
  *   6. Every authored work has graph degree >= 1 in data/relations_sample.json (zero orphans).
- *   7. Prints a crisp coverage report by volume, dynasty, genre, and relationKind.
+ *   7. Suspect OCR/OpenCC patterns (from data/philology_rules.json), unlisted non-BMP/CJK Ext-A
+ *      notices, GB/T 15834 Chinese quote & bracket balance, edition size cap, and undirected
+ *      same-kind duplicate relation detection.
+ *   8. Prints a crisp coverage report by volume, dynasty, genre, and relationKind.
  */
 
 const fs = require('fs');
@@ -120,6 +123,74 @@ function checkNoEmDash(value, label, errors) {
   }
 }
 
+function checkBalancedPairs(text, openChar, closeChar, label, errors) {
+  let depth = 0;
+  for (const ch of text) {
+    if (ch === openChar) {
+      depth += 1;
+    } else if (ch === closeChar) {
+      depth -= 1;
+      if (depth < 0) {
+        errors.push(`${label} has unmatched closing "${closeChar}" (pair ${openChar}${closeChar})`);
+        return;
+      }
+    }
+  }
+  if (depth !== 0) {
+    errors.push(`${label} has unbalanced ${openChar}${closeChar} (unclosed depth=${depth})`);
+  }
+}
+
+function checkChineseQuotesGbt15834(title, paraTexts, tag, errors) {
+  // Check title standalone quotes (if any)
+  if (typeof title === 'string' && title) {
+    checkBalancedPairs(title, '“', '”', `${tag}.title`, errors);
+    checkBalancedPairs(title, '‘', '’', `${tag}.title`, errors);
+  }
+
+  let doubleDepth = 0;
+  let singleDepth = 0;
+
+  for (let pIdx = 0; pIdx < paraTexts.length; pIdx += 1) {
+    const chars = Array.from(paraTexts[pIdx]);
+    for (let cIdx = 0; cIdx < chars.length; cIdx += 1) {
+      const ch = chars[cIdx];
+      if (ch === '“') {
+        // GB/T 15834: multi-paragraph continuation quote at paragraph start does not increase depth
+        if (!(cIdx === 0 && doubleDepth === 1)) {
+          doubleDepth += 1;
+        }
+      } else if (ch === '”') {
+        doubleDepth -= 1;
+        if (doubleDepth < 0) {
+          errors.push(`${tag}.paragraphs[${pIdx}] has unmatched closing double quote "”"`);
+          doubleDepth = 0;
+        }
+      } else if (ch === '‘') {
+        // Continuation single quote at start of paragraph (either index 0 or immediately after continuation “)
+        const isContSingle =
+          singleDepth === 1 && (cIdx === 0 || (cIdx === 1 && chars[0] === '“' && doubleDepth === 1));
+        if (!isContSingle) {
+          singleDepth += 1;
+        }
+      } else if (ch === '’') {
+        singleDepth -= 1;
+        if (singleDepth < 0) {
+          errors.push(`${tag}.paragraphs[${pIdx}] has unmatched closing single quote "’"`);
+          singleDepth = 0;
+        }
+      }
+    }
+  }
+
+  if (doubleDepth !== 0) {
+    errors.push(`${tag} has unbalanced double quotes “” (unclosed depth=${doubleDepth} at end of work)`);
+  }
+  if (singleDepth !== 0) {
+    errors.push(`${tag} has unbalanced single quotes ‘’ (unclosed depth=${singleDepth} at end of work)`);
+  }
+}
+
 function proofreadCorpusDir({ dataDir }) {
   const errors = [];
   const notices = [];
@@ -131,9 +202,33 @@ function proofreadCorpusDir({ dataDir }) {
   const works = readJsonNoBom(path.join(dataDir, 'works_sample.json'), errors);
   const relations = readJsonNoBom(path.join(dataDir, 'relations_sample.json'), errors);
 
+  const philologyRulesPath = path.join(dataDir, 'philology_rules.json');
+  const philologyRules = fs.existsSync(philologyRulesPath)
+    ? readJsonNoBom(philologyRulesPath, errors)
+    : null;
+
   if (errors.length > 0) {
     return { ok: false, errors, notices, report: null };
   }
+
+  const editionMaxWorks =
+    philologyRules && Number.isInteger(philologyRules.editionMaxWorks)
+      ? philologyRules.editionMaxWorks
+      : 8;
+  const suspectPatterns =
+    philologyRules && Array.isArray(philologyRules.suspectPatterns)
+      ? philologyRules.suspectPatterns
+      : [];
+  const allowedNonBmpChars = new Set(
+    philologyRules && Array.isArray(philologyRules.allowedNonBmpChars)
+      ? philologyRules.allowedNonBmpChars
+      : []
+  );
+  const suspectSingleChars = new Set(
+    suspectPatterns
+      .map((item) => (item && typeof item.pattern === 'string' ? item.pattern : ''))
+      .filter((pat) => Array.from(pat).length === 1)
+  );
 
   // 1. Verify catalog integrity (12 volumes, 222 canonical entries)
   if (!Array.isArray(catalog.volumes) || catalog.volumes.length !== 12) {
@@ -205,12 +300,14 @@ function proofreadCorpusDir({ dataDir }) {
     }
   }
 
-  // Build relation degree map & check relations em dashes
+  // Build relation degree map, check relations em dashes & undirected same-kind duplicates
   const degreeByWork = new Map();
   const relationKindCounts = {};
   for (const rk of taxonomy.relationKinds || []) {
     relationKindCounts[rk.id] = 0;
   }
+  const seenDirectedRelations = new Map();
+  const reportedUndirectedDuplicates = new Set();
 
   for (let i = 0; i < (relations || []).length; i += 1) {
     const rel = relations[i];
@@ -224,9 +321,25 @@ function proofreadCorpusDir({ dataDir }) {
     }
     checkNoEmDash(rel.evidence, `relations[${i}].evidence`, errors);
     checkNoEmDash(rel.summary, `relations[${i}].summary`, errors);
+
+    const dirKey = `${rel.fromWorkId}\0${rel.toWorkId}\0${rel.kind}`;
+    const revKey = `${rel.toWorkId}\0${rel.fromWorkId}\0${rel.kind}`;
+    if (rel.fromWorkId !== rel.toWorkId && seenDirectedRelations.has(revKey)) {
+      const pairKey = `${[rel.fromWorkId, rel.toWorkId].sort().join('\0')}\0${rel.kind}`;
+      if (!reportedUndirectedDuplicates.has(pairKey)) {
+        reportedUndirectedDuplicates.add(pairKey);
+        const prevIdx = seenDirectedRelations.get(revKey);
+        errors.push(
+          `Undirected duplicate relation of kind "${rel.kind}" between "${rel.fromWorkId}" and "${rel.toWorkId}" (relations[${prevIdx}] and relations[${i}])`
+        );
+      }
+    }
+    if (!seenDirectedRelations.has(dirKey)) {
+      seenDirectedRelations.set(dirKey, i);
+    }
   }
 
-  // Check editions for em dashes and clickbait
+  // Check editions for em dashes, clickbait, and editionMaxWorks cap
   for (let i = 0; i < (editions || []).length; i += 1) {
     const ed = editions[i];
     if (!ed) continue;
@@ -238,6 +351,11 @@ function proofreadCorpusDir({ dataDir }) {
       if (hits.length > 0) {
         errors.push(`Forbidden clickbait phrase (${hits.join(', ')}) in editions[${i}](${ed.id}).${field}`);
       }
+    }
+    if (Array.isArray(ed.orderedWorkIds) && ed.orderedWorkIds.length > editionMaxWorks) {
+      errors.push(
+        `editions[${i}](${ed.id}).orderedWorkIds has ${ed.orderedWorkIds.length} works, exceeding editionMaxWorks (${editionMaxWorks})`
+      );
     }
   }
 
@@ -304,6 +422,34 @@ function proofreadCorpusDir({ dataDir }) {
     // Paragraphs, truncation ellipses & exact Han charCount
     const paraTexts = [];
     let totalHanChars = 0;
+    const unlistedRareCharLocs = new Map();
+
+    const scanRareChars = (text, locLabel) => {
+      if (typeof text !== 'string' || !text) return;
+      for (const ch of text) {
+        const cp = ch.codePointAt(0);
+        const isNonBmp = cp > 0xFFFF;
+        const isExtA = cp >= 0x3400 && cp <= 0x4DBF;
+        if ((isNonBmp || isExtA) && !suspectSingleChars.has(ch) && !allowedNonBmpChars.has(ch)) {
+          if (!unlistedRareCharLocs.has(ch)) {
+            unlistedRareCharLocs.set(ch, new Set());
+          }
+          unlistedRareCharLocs.get(ch).add(locLabel);
+        }
+      }
+    };
+
+    if (typeof work.title === 'string') {
+      for (const rule of suspectPatterns) {
+        if (rule && typeof rule.pattern === 'string' && rule.pattern && work.title.includes(rule.pattern)) {
+          errors.push(
+            `${tag}.title contains suspect OCR/OpenCC pattern "${rule.pattern}" (suggest "${rule.suggestion}": ${rule.reason})`
+          );
+        }
+      }
+      scanRareChars(work.title, 'title');
+    }
+
     for (let pIdx = 0; pIdx < (work.paragraphs || []).length; pIdx += 1) {
       const para = work.paragraphs[pIdx];
       const fullText = concatParagraphText(para);
@@ -312,9 +458,33 @@ function proofreadCorpusDir({ dataDir }) {
       if (ELLIPSIS_RE.test(fullText)) {
         errors.push(`${tag}.paragraphs[${pIdx}] contains forbidden truncation ellipsis (…… or ...)`);
       }
+      for (const rule of suspectPatterns) {
+        if (rule && typeof rule.pattern === 'string' && rule.pattern && fullText.includes(rule.pattern)) {
+          errors.push(
+            `${tag}.paragraphs[${pIdx}] contains suspect OCR/OpenCC pattern "${rule.pattern}" (suggest "${rule.suggestion}": ${rule.reason})`
+          );
+        }
+      }
+      scanRareChars(fullText, `paragraphs[${pIdx}]`);
+
       const matches = fullText.match(HAN_CHAR_RE);
       totalHanChars += matches ? matches.length : 0;
     }
+
+    for (const [ch, locs] of unlistedRareCharLocs.entries()) {
+      const cp = ch.codePointAt(0);
+      const hex = cp.toString(16).toUpperCase().padStart(4, '0');
+      const block = cp > 0xFFFF ? 'non-BMP' : 'CJK Ext-A';
+      notices.push(
+        `[RARE_CHAR] ${work.id} 《${work.title}》 (${Array.from(locs).join(', ')}): unlisted ${block} char "${ch}" (U+${hex})`
+      );
+    }
+
+    // GB/T 15834 Chinese quotation & bracket balance
+    const fullWorkText = [typeof work.title === 'string' ? work.title : '', ...paraTexts].join('\n');
+    checkBalancedPairs(fullWorkText, '《', '》', tag, errors);
+    checkBalancedPairs(fullWorkText, '（', '）', tag, errors);
+    checkChineseQuotesGbt15834(work.title, paraTexts, tag, errors);
 
     if (work.charCount !== totalHanChars) {
       errors.push(

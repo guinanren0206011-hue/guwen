@@ -9,6 +9,7 @@
   --prompt <workId>           结合标注规范、受控词表与缓存原文输出单篇结构化标注提示词
   --prompt-volume <1..12>     输出整卷（默认跳过已写篇目，可用 --include-authored 全量输出）标注提示词
   --migrate-existing          幂等将现有 data/works_sample.json 拆分为 data/volumes/vol_XX.json
+  --merge-volume <1..12>      校验并将临时分片 JSON 确定性合入 data/volumes/vol_XX.json（支持 --parts / --keep-parts / --replace-existing）
   --compile                   按 canonical globalOrder 确定性汇总 data/volumes/vol_01..12.json 至 data/works_sample.json 与 data/anthologies.json
   --status                    打印十二卷分卷与总进度统计表
 """
@@ -16,6 +17,7 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import html as html_lib
 import json
 import re
@@ -30,6 +32,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "data"
 CATALOG_PATH = DATA_DIR / "guwenguanzhi_catalog.json"
+PHILOLOGY_RULES_PATH = DATA_DIR / "philology_rules.json"
 VOLUMES_DIR = DATA_DIR / "volumes"
 RAW_TEXTS_DIR = DATA_DIR / "raw_texts"
 WORKS_PATH = DATA_DIR / "works_sample.json"
@@ -157,6 +160,37 @@ def read_json(path: Path) -> Any:
     if raw.startswith("\ufeff"):
         raise ValueError(f"UTF-8 BOM detected in {path}")
     return json.loads(raw)
+
+
+def load_philology_rules() -> dict[str, Any]:
+    if not PHILOLOGY_RULES_PATH.exists():
+        return {}
+    data = read_json(PHILOLOGY_RULES_PATH)
+    if not isinstance(data, dict):
+        raise ValueError(f"{PHILOLOGY_RULES_PATH} must contain a JSON object")
+    return data
+
+
+def apply_philology_rules(
+    text: str,
+    rules: dict[str, Any],
+    fix_counts: dict[tuple[str, str], int],
+) -> str:
+    """按 data/philology_rules.json 确定性执行字级与词组级古籍校勘预清洗，并累计命中次数。"""
+    if not text or not rules:
+        return text
+    char_map = rules.get("autoCharReplacements") or {}
+    phrase_map = rules.get("autoPhraseReplacements") or {}
+    for mapping in (char_map, phrase_map):
+        if not isinstance(mapping, dict):
+            continue
+        for src, dst in mapping.items():
+            if src and src in text:
+                cnt = text.count(src)
+                text = text.replace(src, dst)
+                key = (src, dst)
+                fix_counts[key] = fix_counts.get(key, 0) + cnt
+    return text
 
 
 def http_json(url: str, params: dict[str, str], use_post: bool = False, retries: int = 3) -> dict[str, Any]:
@@ -590,6 +624,7 @@ def split_volume_html_by_h2(volume_html: str) -> dict[str, str]:
 
 def fetch_and_cache_entries(entries: list[dict[str, Any]]) -> dict[str, Path]:
     """按 wikisourcePage 分组抓取原始 HTML，转简体并写入 data/raw_texts/vol_XX.json。"""
+    philology_rules = load_philology_rules()
     by_page: dict[str, list[dict[str, Any]]] = {}
     for entry in entries:
         by_page.setdefault(entry["wikisourcePage"], []).append(entry)
@@ -635,11 +670,20 @@ def fetch_and_cache_entries(entries: list[dict[str, Any]]) -> dict[str, Path]:
         for entry in page_entries:
             anchor = entry.get("wikisourceAnchor") or ""
             if is_volume_page:
+                norm_anchor = normalize_anchor_key(anchor)
                 sec_html = (
                     sections_map.get(anchor)
                     or sections_map.get(anchor.replace(" ", "_"))
-                    or normalized_sections_map.get(normalize_anchor_key(anchor))
+                    or normalized_sections_map.get(norm_anchor)
                 )
+                if sec_html is None and norm_anchor:
+                    fuzzy_hits = [
+                        v
+                        for k, v in normalized_sections_map.items()
+                        if k and len(k) >= 3 and (norm_anchor.endswith(k) or k.endswith(norm_anchor))
+                    ]
+                    if len(fuzzy_hits) == 1:
+                        sec_html = fuzzy_hits[0]
                 if sec_html is None:
                     raise RuntimeError(
                         f"Anchor {anchor!r} not found in {page}. Available sample: {list(sections_map.keys())[:12]}"
@@ -669,8 +713,22 @@ def fetch_and_cache_entries(entries: list[dict[str, Any]]) -> dict[str, Path]:
         simp_lines = convert_lines_to_zh_cn(flat_lines)
 
         for (entry, _, _), (p_start, p_end, c_idx) in zip(extracted, slices):
-            simp_paras = [p.strip() for p in simp_lines[p_start:p_end] if p.strip()]
+            fix_counts: dict[tuple[str, str], int] = {}
+            cleaned_title = apply_philology_rules(entry["title"], philology_rules, fix_counts)
+            simp_paras = [
+                apply_philology_rules(p.strip(), philology_rules, fix_counts)
+                for p in simp_lines[p_start:p_end]
+                if p.strip()
+            ]
             simp_comment = simp_lines[c_idx].strip() if c_idx is not None else ""
+            philology_fixes = [
+                {"from": src, "to": dst, "count": cnt}
+                for (src, dst), cnt in fix_counts.items()
+            ]
+            if philology_fixes:
+                fix_summary = ", ".join(f"{f['from']}->{f['to']}x{f['count']}" for f in philology_fixes)
+                print(f"[philology] {entry['workId']} ({cleaned_title}): {fix_summary}", file=sys.stderr)
+
             joined_text = "".join(simp_paras)
             han_count = count_han_chars(joined_text)
 
@@ -680,7 +738,7 @@ def fetch_and_cache_entries(entries: list[dict[str, Any]]) -> dict[str, Path]:
                 "workId": entry["workId"],
                 "globalOrder": entry["globalOrder"],
                 "orderInVolume": entry["orderInVolume"],
-                "title": entry["title"],
+                "title": cleaned_title,
                 "traditionalTitle": entry["traditionalTitle"],
                 "author": entry["author"],
                 "sourceBook": entry["sourceBook"],
@@ -692,6 +750,7 @@ def fetch_and_cache_entries(entries: list[dict[str, Any]]) -> dict[str, Path]:
                 "paragraphCount": len(simp_paras),
                 "paragraphs": simp_paras,
                 "wuCommentary": simp_comment,
+                "philologyFixes": philology_fixes,
             }
             touched_paths[vol_id] = RAW_TEXTS_DIR / f"{vol_id}.json"
 
@@ -899,6 +958,144 @@ def cmd_migrate_existing() -> int:
     return 0
 
 
+def concat_work_original_text(work: dict[str, Any]) -> str:
+    paragraphs = work.get("paragraphs")
+    if not isinstance(paragraphs, list):
+        raise ValueError(f"Work {work.get('id')!r} missing valid paragraphs list")
+    chunks: list[str] = []
+    for p_idx, para in enumerate(paragraphs):
+        if not isinstance(para, dict) or not isinstance(para.get("segments"), list):
+            raise ValueError(f"Work {work.get('id')!r} paragraphs[{p_idx}] missing valid segments list")
+        for seg in para["segments"]:
+            if isinstance(seg, dict) and isinstance(seg.get("content"), str):
+                chunks.append(seg["content"])
+    return "".join(chunks)
+
+
+def cmd_merge_volume(
+    vol_num: int,
+    parts_pattern: str | None = None,
+    keep_parts: bool = False,
+    replace_existing: bool = False,
+) -> int:
+    if not 1 <= vol_num <= 12:
+        raise ValueError("--merge-volume expects an integer in 1..12")
+
+    catalog = load_catalog()
+    _, all_by_id = index_catalog(catalog)
+    vol_id = f"vol_{vol_num:02d}"
+    vol_meta = next((v for v in catalog["volumes"] if v["volumeId"] == vol_id), None)
+    if vol_meta is None:
+        raise RuntimeError(f"Volume {vol_id} not found in catalog")
+    vol_total = int(vol_meta["workCount"])
+    vol_path = VOLUMES_DIR / f"{vol_id}.json"
+
+    pattern_str = parts_pattern or f"tmp/vol{vol_num:02d}_part_*.json"
+    pattern_path = Path(pattern_str)
+    glob_target = str(pattern_path if pattern_path.is_absolute() else REPO_ROOT / pattern_path)
+    part_paths = sorted(Path(p) for p in glob.glob(glob_target, recursive=True))
+    if not part_paths:
+        raise FileNotFoundError(f"No part files matched pattern {pattern_str!r} (resolved: {glob_target})")
+
+    merged_by_id: dict[str, dict[str, Any]] = {}
+    existing_count = 0
+    if vol_path.exists():
+        existing_works = read_json(vol_path)
+        if not isinstance(existing_works, list):
+            raise ValueError(f"{vol_path} must contain a JSON array")
+        for w in existing_works:
+            if not isinstance(w, dict) or not isinstance(w.get("id"), str) or not w["id"]:
+                raise ValueError(f"Invalid work entry in existing {vol_path}")
+            wid = w["id"]
+            if wid not in all_by_id:
+                raise KeyError(f"Existing work {wid!r} in {vol_path.name} is not registered in catalog")
+            expected_vol = all_by_id[wid]["volumeId"]
+            if expected_vol != vol_id:
+                raise ValueError(
+                    f"Existing work {wid!r} in {vol_path.name} belongs to {expected_vol}, not {vol_id}"
+                )
+            if wid in merged_by_id:
+                raise ValueError(f"Duplicate workId {wid!r} inside existing {vol_path.name}")
+            merged_by_id[wid] = w
+        existing_count = len(existing_works)
+
+    seen_in_parts: set[str] = set()
+    new_count = 0
+    replaced_count = 0
+
+    for part_path in part_paths:
+        part_works = read_json(part_path)
+        if not isinstance(part_works, list):
+            raise ValueError(f"Part file {part_path} must contain a JSON array")
+        for w in part_works:
+            if not isinstance(w, dict) or not isinstance(w.get("id"), str) or not w["id"]:
+                raise ValueError(f"Invalid work entry in part file {part_path}")
+            wid = w["id"]
+            if wid not in all_by_id:
+                raise KeyError(f"Work {wid!r} in {part_path.name} is not registered in catalog")
+            expected_vol = all_by_id[wid]["volumeId"]
+            if expected_vol != vol_id:
+                raise ValueError(
+                    f"Work {wid!r} in {part_path.name} belongs to {expected_vol}, expected {vol_id}"
+                )
+            if wid in seen_in_parts:
+                raise ValueError(f"Duplicate workId {wid!r} across part files (collision in {part_path.name})")
+            seen_in_parts.add(wid)
+
+            if wid in merged_by_id:
+                if not replace_existing:
+                    raise ValueError(
+                        f"Duplicate workId {wid!r} already exists in {vol_path.relative_to(REPO_ROOT)} "
+                        f"(pass --replace-existing to overwrite)"
+                    )
+                merged_by_id[wid] = w
+                replaced_count += 1
+            else:
+                merged_by_id[wid] = w
+                new_count += 1
+
+    # 校验全部待写入篇目的精确 BMP 汉字数与长度分档
+    validation_errors: list[str] = []
+    for wid, work in merged_by_id.items():
+        full_text = concat_work_original_text(work)
+        actual_han = count_han_chars(full_text)
+        declared_han = work.get("charCount")
+        if declared_han != actual_han:
+            diff_str = f"{actual_han - declared_han:+d}" if isinstance(declared_han, int) else "N/A"
+            validation_errors.append(
+                f"  - {wid} ({work.get('title', '')}): charCount mismatch "
+                f"(declared={declared_han!r}, actual={actual_han}, diff={diff_str})"
+            )
+        expected_band = length_band_for_count(actual_han)
+        declared_band = work.get("lengthBandId")
+        if declared_band != expected_band:
+            validation_errors.append(
+                f"  - {wid} ({work.get('title', '')}): lengthBandId mismatch "
+                f"(declared={declared_band!r}, expected={expected_band!r} for {actual_han} Han chars)"
+            )
+
+    if validation_errors:
+        raise ValueError(
+            f"Merge aborted for {vol_id} due to {len(validation_errors)} metric mismatch(es):\n"
+            + "\n".join(validation_errors)
+        )
+
+    merged_works = sorted(merged_by_id.values(), key=lambda w: volume_sort_key(w["id"], all_by_id))
+    write_json(vol_path, merged_works)
+
+    if not keep_parts:
+        for part_path in part_paths:
+            part_path.unlink()
+
+    rel_vol_path = vol_path.relative_to(REPO_ROOT).as_posix()
+    replace_note = f" ({replaced_count} replaced)" if replaced_count else ""
+    print(
+        f"Merged {existing_count} existing + {new_count} new{replace_note} = "
+        f"{len(merged_works)}/{vol_total} works into {rel_vol_path}"
+    )
+    return 0
+
+
 def cmd_compile() -> int:
     catalog = load_catalog()
     _, all_by_id = index_catalog(catalog)
@@ -1015,6 +1212,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--include-authored", action="store_true", help="与 --prompt-volume 联用，包含已撰写篇目")
     parser.add_argument("--out", type=str, metavar="PATH", help="将 --prompt/--prompt-volume 输出写入指定文件")
     parser.add_argument("--migrate-existing", action="store_true", help="将 data/works_sample.json 拆分迁移至 data/volumes/vol_XX.json")
+    parser.add_argument("--merge-volume", type=int, metavar="N", help="校验并将第 N 卷临时分片 JSON 确定性合入 data/volumes/vol_XX.json")
+    parser.add_argument("--parts", type=str, metavar="PATTERN", help="与 --merge-volume 联用，指定分片 glob 模式（默认 tmp/vol{N:02d}_part_*.json）")
+    parser.add_argument("--keep-parts", action="store_true", help="与 --merge-volume 联用，保留已消费的分片文件")
+    parser.add_argument("--replace-existing", action="store_true", help="与 --merge-volume 联用，允许分片覆盖已有同 id 篇目")
     parser.add_argument("--compile", action="store_true", help="按标准卷序编译 data/volumes/vol_01..12.json 为 works_sample.json 与 anthologies.json")
     parser.add_argument("--status", action="store_true", help="打印 12 卷进度统计表")
     return parser
@@ -1046,6 +1247,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.migrate_existing:
         did_action = True
         cmd_migrate_existing()
+    if args.merge_volume is not None:
+        did_action = True
+        cmd_merge_volume(
+            args.merge_volume,
+            parts_pattern=args.parts,
+            keep_parts=args.keep_parts,
+            replace_existing=args.replace_existing,
+        )
     if args.compile:
         did_action = True
         cmd_compile()
