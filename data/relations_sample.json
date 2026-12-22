@@ -850,5 +850,197 @@
     "toWorkId": "w_v08_17",
     "kind": "genre_lineage",
     "evidence": "同属哀悼纪人名篇，韩愈极尽悲恸王安石则归于简严平淡"
+  },
+  {
+    "fromWorkId": "w_v08_02",
+    "toWorkId": "w_v08_01",
+    "kind": "echoes_motif",
+    "evidence": "同作于国子博士任内，一正师道一借设问解嘲自明志业"
+  },
+  {
+    "fromWorkId": "w_v08_02",
+    "toWorkId": "w_v07_15",
+    "kind": "echoes_motif",
+    "evidence": "自述排斥佛老补苴罅漏之功，直与原道儒学宣言互证"
+  },
+  {
+    "fromWorkId": "w_v08_03",
+    "toWorkId": "w_v07_05",
+    "kind": "genre_lineage",
+    "evidence": "由陶渊明五柳传写名士自况，拓为韩愈写市井匠人传记"
+  },
+  {
+    "fromWorkId": "w_v08_03",
+    "toWorkId": "w_v11_12",
+    "kind": "genre_lineage",
+    "evidence": "以奇崛传记写下层人物寓深意，下启苏轼方山子传笔法"
+  },
+  {
+    "fromWorkId": "w_v08_04",
+    "toWorkId": "w_v07_16",
+    "kind": "echoes_motif",
+    "evidence": "同以犀利逻辑驳斥中唐士林拘泥名实、忌贤毁能陋习"
+  },
+  {
+    "fromWorkId": "w_v08_04",
+    "toWorkId": "w_v08_01",
+    "kind": "genre_lineage",
+    "evidence": "同属韩愈辨惑名篇，层层反诘破除世俗避讳与耻师之弊"
+  },
+  {
+    "fromWorkId": "w_v08_05",
+    "toWorkId": "w_v07_07",
+    "kind": "echoes_motif",
+    "evidence": "魏徵论人主纳谏十思，韩愈则严责谏官失职当竭忠直谏"
+  },
+  {
+    "fromWorkId": "w_v08_05",
+    "toWorkId": "w_v08_02",
+    "kind": "genre_lineage",
+    "evidence": "同用主客问答体势展开雄辩，气势排奡为唐代论体典范"
+  },
+  {
+    "fromWorkId": "w_v08_06",
+    "toWorkId": "w_v07_10",
+    "kind": "genre_lineage",
+    "evidence": "承李白与韩荆州书干谒传统，以经义比兴恳求宰相拔擢"
+  },
+  {
+    "fromWorkId": "w_v08_07",
+    "toWorkId": "w_v08_06",
+    "kind": "same_event",
+    "evidence": "同为贞元十一年韩愈三上宰相书系列，由恳请转为愤激"
+  },
+  {
+    "fromWorkId": "w_v08_07",
+    "toWorkId": "w_v11_14",
+    "kind": "genre_lineage",
+    "evidence": "开唐宋士人自荐书牍雄辩格调，下启苏辙上韩太尉书"
+  },
+  {
+    "fromWorkId": "w_v08_08",
+    "toWorkId": "w_v08_06",
+    "kind": "echoes_motif",
+    "evidence": "同论先达与后进相须成名之理，态度由求仕转为不卑不亢"
+  },
+  {
+    "fromWorkId": "w_v08_08",
+    "toWorkId": "w_v11_01",
+    "kind": "genre_lineage",
+    "evidence": "韩愈论名实相须之书牍章法，为苏轼上梅直讲书所宗法"
+  },
+  {
+    "fromWorkId": "w_v08_09",
+    "toWorkId": "w_v08_08",
+    "kind": "echoes_motif",
+    "evidence": "同见韩愈与权贵往还风骨，一论引荐道义一刺趋炎附势"
+  },
+  {
+    "fromWorkId": "w_v08_10",
+    "toWorkId": "w_v07_18",
+    "kind": "echoes_motif",
+    "evidence": "同借神龙待云水设喻，杂说一言君臣相须此书自喻求援"
+  },
+  {
+    "fromWorkId": "w_v08_10",
+    "toWorkId": "w_v07_19",
+    "kind": "echoes_motif",
+    "evidence": "与马说共抒寒士困厄盼遇伯乐之苦，设喻奇崛而微婉"
+  },
+  {
+    "fromWorkId": "w_v08_11",
+    "toWorkId": "w_v08_01",
+    "kind": "echoes_motif",
+    "evidence": "标举大凡物不得其平则鸣，与师说共构韩愈古文理论双柱"
+  },
+  {
+    "fromWorkId": "w_v08_11",
+    "toWorkId": "w_v11_17",
+    "kind": "genre_lineage",
+    "evidence": "定型唐代赠序体格，下启曾巩等北宋古文大家送别赠序"
+  },
+  {
+    "fromWorkId": "w_v08_12",
+    "toWorkId": "w_v07_03",
+    "kind": "echoes_motif",
+    "evidence": "苏轼以归去来辞与送李愿归盘谷序并尊为晋唐散文双绝"
+  },
+  {
+    "fromWorkId": "w_v08_12",
+    "toWorkId": "w_v07_06",
+    "kind": "responds_to",
+    "evidence": "铺写大丈夫与盘谷隐士对比，与北山移文嘲假隐互为镜像"
+  },
+  {
+    "fromWorkId": "w_v08_13",
+    "toWorkId": "w_v08_11",
+    "kind": "genre_lineage",
+    "evidence": "以不足二百字短序含蓄婉转，与长篇送孟东野序繁简互补"
+  },
+  {
+    "fromWorkId": "w_v08_13",
+    "toWorkId": "w_v08_12",
+    "kind": "echoes_motif",
+    "evidence": "同写中唐士人出处进退之慨，一赞归隐一讽南游复望北还"
+  },
+  {
+    "fromWorkId": "w_v08_14",
+    "toWorkId": "w_v08_12",
+    "kind": "echoes_motif",
+    "evidence": "同咏贤士知止归老故乡，由隐居盘谷转为仕宦功成身退"
+  },
+  {
+    "fromWorkId": "w_v08_14",
+    "toWorkId": "w_v08_13",
+    "kind": "genre_lineage",
+    "evidence": "皆善以史事映衬今人，借汉代二疏还乡抒发今昔之感"
+  },
+  {
+    "fromWorkId": "w_v08_15",
+    "toWorkId": "w_v08_12",
+    "kind": "responds_to",
+    "evidence": "盘谷序盛赞山林独善，石处士序则劝隐士出山辅佐贤帅"
+  },
+  {
+    "fromWorkId": "w_v08_16",
+    "toWorkId": "w_v08_15",
+    "kind": "same_event",
+    "evidence": "同作于乌重胤镇河阳招贤之际，石温二序姊妹篇相得益彰"
+  },
+  {
+    "fromWorkId": "w_v08_16",
+    "toWorkId": "w_v07_19",
+    "kind": "echoes_motif",
+    "evidence": "以伯乐一过冀北之野而马群遂空设喻，直接呼应马说意象"
+  },
+  {
+    "fromWorkId": "w_v08_18",
+    "toWorkId": "w_v11_07",
+    "kind": "same_event",
+    "evidence": "韩愈贬潮州驱鳄恤民之实录，正是苏轼潮州庙碑核心典故"
+  },
+  {
+    "fromWorkId": "w_v08_18",
+    "toWorkId": "w_v08_17",
+    "kind": "genre_lineage",
+    "evidence": "同属韩愈祭文变体，祭十二郎极尽哀婉祭鳄鱼则威严奇峻"
+  },
+  {
+    "fromWorkId": "w_v08_19",
+    "toWorkId": "w_v09_10",
+    "kind": "mentor_peer",
+    "evidence": "韩愈痛悼知己柳宗元，赞其永州贬谪后文章益工必传后世"
+  },
+  {
+    "fromWorkId": "w_v08_19",
+    "toWorkId": "w_v09_04",
+    "kind": "same_event",
+    "evidence": "详记柳宗元永州柳州政绩与赎奴德政，与捕蛇者说互证"
+  },
+  {
+    "fromWorkId": "w_v08_19",
+    "toWorkId": "w_v11_16",
+    "kind": "genre_lineage",
+    "evidence": "树唐代墓志铭叙事与议论典范，为曾巩王安石铭文所宗法"
   }
 ]
