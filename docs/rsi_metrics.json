@@ -156,6 +156,20 @@
       "distilledToolsOrRules": [
         "data/philology_rules.json v1.5 (+8 char rules, +7 phrase rules, +1 GB18030 non-BMP whitelist entry, regressed cleanly across all 194 works)"
       ]
+    },
+    {
+      "batchId": "batch_vol_05",
+      "volumeId": "vol_05",
+      "worksAdded": 14,
+      "totalWorks": 208,
+      "keyFindings": [
+        "Completed Volume 5 (15/15) dedicated Sima Qian canon (Shiji selections plus unabridged 2402-char Bao Ren An Shu), reaching 93.7% (208/222) with 11/12 volumes complete.",
+        "v1.5 philology rules automatically pre-cleaned 5 variants during --fetch-volume 5 (蓺->艺, 斲->斫, 㫖->旨, 之闲->之间 x2) with zero anchor errors.",
+        "Distilled 8 new Vol 5 rules (繈->襁, 鉏豪杰->锄豪杰, 釐降->厘降, 营邱->营丘, 媒糱->媒蘖, 转鬬->转斗, 丹浙->丹淅, 柰何->奈何) and whitelisted non-BMP classical chars 𫗦 and 𦜕."
+      ],
+      "distilledToolsOrRules": [
+        "data/philology_rules.json v1.6 (+1 char rule, +7 phrase rules, +2 non-BMP whitelist entries, regressed cleanly across all 208 works)"
+      ]
     }
   ]
 }

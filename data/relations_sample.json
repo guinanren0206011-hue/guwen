@@ -2164,5 +2164,167 @@
     "toWorkId": "w_v11_15",
     "kind": "echoes_motif",
     "evidence": "宋玉以阳春白雪与鲲鹏自况，与快哉亭记所引宋玉风赋同源"
+  },
+  {
+    "fromWorkId": "w_v05_01",
+    "toWorkId": "w_v05_14",
+    "kind": "genre_lineage",
+    "evidence": "开史记论赞考信六艺之法，与太史公自序史学宗旨遥相呼应"
+  },
+  {
+    "fromWorkId": "w_v05_01",
+    "toWorkId": "w_v05_05",
+    "kind": "genre_lineage",
+    "evidence": "同为太史公赞体典范，一考上古五帝信史一仰孔子高山景行"
+  },
+  {
+    "fromWorkId": "w_v05_03",
+    "toWorkId": "w_v05_02",
+    "kind": "same_event",
+    "evidence": "同聚焦秦末楚汉五年风云剧变，月表纵观天下大势项羽赞剖其失"
+  },
+  {
+    "fromWorkId": "w_v05_03",
+    "toWorkId": "w_guoqinlun",
+    "kind": "same_event",
+    "evidence": "同评秦暴兴速亡与汉定天下之机，司马迁月表与贾谊过秦论互证"
+  },
+  {
+    "fromWorkId": "w_v05_04",
+    "toWorkId": "w_v05_03",
+    "kind": "genre_lineage",
+    "evidence": "同属史记表序雄文，前览秦楚之际兴亡此叹汉初功臣封爵存亡"
+  },
+  {
+    "fromWorkId": "w_v05_04",
+    "toWorkId": "w_v10_17",
+    "kind": "same_event",
+    "evidence": "盛赞汉初功臣历尽艰险致身封侯，与苏轼留侯论史事背景相通"
+  },
+  {
+    "fromWorkId": "w_v05_05",
+    "toWorkId": "w_v03_19",
+    "kind": "echoes_motif",
+    "evidence": "高山仰止景行行止，司马迁谒孔子庙堂车服礼器与檀弓孔门相映"
+  },
+  {
+    "fromWorkId": "w_v05_06",
+    "toWorkId": "w_v10_04",
+    "kind": "echoes_motif",
+    "evidence": "司马迁由外戚兴废感叹命与德，与欧阳修论近习祸国形成史鉴对照"
+  },
+  {
+    "fromWorkId": "w_v05_06",
+    "toWorkId": "w_v05_04",
+    "kind": "genre_lineage",
+    "evidence": "同出史记序体短章，以寥寥二百余字提纲挈领钩沉兴衰大义"
+  },
+  {
+    "fromWorkId": "w_v05_07",
+    "toWorkId": "w_v05_15",
+    "kind": "echoes_motif",
+    "evidence": "伯夷列传诘问天道是耶非耶，正与报任安书发愤著书悲慨一脉相贯"
+  },
+  {
+    "fromWorkId": "w_v05_07",
+    "toWorkId": "w_v08_11",
+    "kind": "genre_lineage",
+    "evidence": "开散文以怨愤发为文章先河，韩愈不平则鸣直承其脉"
+  },
+  {
+    "fromWorkId": "w_v05_08",
+    "toWorkId": "w_v10_11",
+    "kind": "same_event",
+    "evidence": "司马迁盛赞管仲知己鲍叔与因祸为福，苏洵管仲论则追责其失荐"
+  },
+  {
+    "fromWorkId": "w_v05_08",
+    "toWorkId": "w_v02_09",
+    "kind": "same_event",
+    "evidence": "记晏婴节俭力行与脱越石父之贤，与左传晏子不死君难互见风骨"
+  },
+  {
+    "fromWorkId": "w_v05_09",
+    "toWorkId": "w_v04_16",
+    "kind": "same_event",
+    "evidence": "司马迁以深情史笔评离骚怨而不乱，与屈原卜居孤高清节互为表里"
+  },
+  {
+    "fromWorkId": "w_v05_09",
+    "toWorkId": "w_v05_07",
+    "kind": "echoes_motif",
+    "evidence": "同为太史公浇胸中块垒绝唱，一叹伯夷孤洁一悲屈原信谗"
+  },
+  {
+    "fromWorkId": "w_v05_10",
+    "toWorkId": "w_v02_15",
+    "kind": "echoes_motif",
+    "evidence": "司马迁辨德礼与刑罚本末，与左传子产论政宽猛相济思想一脉相通"
+  },
+  {
+    "fromWorkId": "w_v05_10",
+    "toWorkId": "w_v10_15",
+    "kind": "echoes_motif",
+    "evidence": "论导民贵德礼而非专恃严刑峻法，与苏轼刑赏忠厚之至论遥相呼应"
+  },
+  {
+    "fromWorkId": "w_v05_11",
+    "toWorkId": "w_v05_07",
+    "kind": "echoes_motif",
+    "evidence": "同破世俗以成败论英雄之偏见，为布衣游侠与岩穴之士立传伸张"
+  },
+  {
+    "fromWorkId": "w_v05_11",
+    "toWorkId": "w_v11_12",
+    "kind": "genre_lineage",
+    "evidence": "开史传赞闾巷奇侠传统，苏轼方山子传与晚明奇士传皆受其泽"
+  },
+  {
+    "fromWorkId": "w_v05_12",
+    "toWorkId": "w_v04_04",
+    "kind": "echoes_motif",
+    "evidence": "淳于髡优孟优旃谈言微中解纷讽谏，与战国策邹忌微词讽齐王相映"
+  },
+  {
+    "fromWorkId": "w_v05_12",
+    "toWorkId": "w_v03_21",
+    "kind": "echoes_motif",
+    "evidence": "同写以诙谐巧喻规谏人主，杜蒉扬觯与滑稽列传优孟讽楚庄王同工"
+  },
+  {
+    "fromWorkId": "w_v05_13",
+    "toWorkId": "w_v05_11",
+    "kind": "genre_lineage",
+    "evidence": "并称史记思想最超前之类传序，一破儒侠之拘一破重农抑商成见"
+  },
+  {
+    "fromWorkId": "w_v05_13",
+    "toWorkId": "w_v09_05",
+    "kind": "echoes_motif",
+    "evidence": "主张善者因之其次利道之，与柳宗元郭橐驼顺天致性治道暗合"
+  },
+  {
+    "fromWorkId": "w_v05_14",
+    "toWorkId": "w_v05_15",
+    "kind": "same_event",
+    "evidence": "太史公自序述继父遗志究天人之际，与报任安书共成史记双重自白"
+  },
+  {
+    "fromWorkId": "w_v05_14",
+    "toWorkId": "w_v11_14",
+    "kind": "genre_lineage",
+    "evidence": "自述二十壮游名山大川以助史笔，成为苏辙上韩太尉书养气之典范"
+  },
+  {
+    "fromWorkId": "w_v05_15",
+    "toWorkId": "w_v10_01",
+    "kind": "echoes_motif",
+    "evidence": "历数古贤发愤著书传统，下启韩愈不平则鸣与欧阳修穷而后工"
+  },
+  {
+    "fromWorkId": "w_v05_15",
+    "toWorkId": "w_v04_14",
+    "kind": "genre_lineage",
+    "evidence": "与乐毅报燕王书同为千古至情书牍绝唱，悲愤沉郁而风骨凛然"
   }
 ]
