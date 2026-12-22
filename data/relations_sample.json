@@ -496,5 +496,161 @@
     "toWorkId": "w_v11_15",
     "kind": "echoes_motif",
     "evidence": "同借前贤旧亭感怀兴废，由宋代旷达转入明代幽微"
+  },
+  {
+    "fromWorkId": "w_v01_02",
+    "toWorkId": "w_v01_01",
+    "kind": "same_event",
+    "evidence": "同写郑庄公时期郑国崛起与春秋礼法崩坏开端"
+  },
+  {
+    "fromWorkId": "w_v01_05",
+    "toWorkId": "w_v01_01",
+    "kind": "echoes_motif",
+    "evidence": "同见郑庄公深沉权术，一克弟于鄢一寓防于许"
+  },
+  {
+    "fromWorkId": "w_v01_03",
+    "toWorkId": "w_v01_01",
+    "kind": "echoes_motif",
+    "evidence": "同戒君主宠溺嫡庶失序致祸，庄公养恶石碏苦谏"
+  },
+  {
+    "fromWorkId": "w_v01_04",
+    "toWorkId": "w_v01_03",
+    "kind": "genre_lineage",
+    "evidence": "同为左传早期忠臣据礼直谏典范，言简理严"
+  },
+  {
+    "fromWorkId": "w_v01_06",
+    "toWorkId": "w_v01_04",
+    "kind": "mentor_peer",
+    "evidence": "鲁国臧氏父子两代以古礼规谏国君，风骨相承"
+  },
+  {
+    "fromWorkId": "w_v01_06",
+    "toWorkId": "w_v02_02",
+    "kind": "echoes_motif",
+    "evidence": "同以重器鼎铭论德之休明，一谏纳郜鼎一拒楚问鼎"
+  },
+  {
+    "fromWorkId": "w_v01_07",
+    "toWorkId": "w_v01_08",
+    "kind": "echoes_motif",
+    "evidence": "同申民为神主与小大之狱必以情，先秦民本论战双壁"
+  },
+  {
+    "fromWorkId": "w_v01_07",
+    "toWorkId": "w_v01_04",
+    "kind": "genre_lineage",
+    "evidence": "由礼制直谏进为结合军政形势的谋臣长篇谏辞"
+  },
+  {
+    "fromWorkId": "w_v01_09",
+    "toWorkId": "w_v01_02",
+    "kind": "echoes_motif",
+    "evidence": "周郑交质见王室式微，齐桓伐楚则借尊王号令诸侯"
+  },
+  {
+    "fromWorkId": "w_v01_10",
+    "toWorkId": "w_v01_07",
+    "kind": "echoes_motif",
+    "evidence": "同揭小国失察招亡之患，一谏随侯追楚一谏虞公假道"
+  },
+  {
+    "fromWorkId": "w_liuguolun",
+    "toWorkId": "w_v01_10",
+    "kind": "responds_to",
+    "evidence": "苏辙韩魏蔽秦之论，实遥承宫之奇辅车相依唇亡齿寒"
+  },
+  {
+    "fromWorkId": "w_v01_11",
+    "toWorkId": "w_v01_09",
+    "kind": "same_event",
+    "evidence": "同记齐桓公称霸鼎盛，一以武力盟楚一以敬礼受胙"
+  },
+  {
+    "fromWorkId": "w_v01_11",
+    "toWorkId": "w_v01_06",
+    "kind": "echoes_motif",
+    "evidence": "同重周礼名分，齐桓畏天威下拜反衬鲁桓纳鼎失礼"
+  },
+  {
+    "fromWorkId": "w_v01_12",
+    "toWorkId": "w_v01_09",
+    "kind": "genre_lineage",
+    "evidence": "同为左传临危对答名篇，不卑不亢以理折服霸主"
+  },
+  {
+    "fromWorkId": "w_v01_12",
+    "toWorkId": "w_v01_17",
+    "kind": "echoes_motif",
+    "evidence": "同以秦晋郑三方利害游说秦穆公，一归晋君一退秦师"
+  },
+  {
+    "fromWorkId": "w_v01_13",
+    "toWorkId": "w_v01_08",
+    "kind": "responds_to",
+    "evidence": "同析战机与用兵之实，曹刿论一鼓作气子鱼破宋襄愚仁"
+  },
+  {
+    "fromWorkId": "w_v01_13",
+    "toWorkId": "w_v01_07",
+    "kind": "genre_lineage",
+    "evidence": "承左传战阵论议传统，先叙失机败局再借议论点睛"
+  },
+  {
+    "fromWorkId": "w_v01_14",
+    "toWorkId": "w_v01_12",
+    "kind": "same_event",
+    "evidence": "同属晋国内乱与文公复国史事，见霸主襟怀与臣道"
+  },
+  {
+    "fromWorkId": "w_v01_14",
+    "toWorkId": "w_v01_05",
+    "kind": "echoes_motif",
+    "evidence": "皆借旧怨试探见君主气度，晋文释嫌齐桓用管仲相类"
+  },
+  {
+    "fromWorkId": "w_v01_15",
+    "toWorkId": "w_v01_14",
+    "kind": "same_event",
+    "evidence": "同作于晋文公返国赏功之际，一请见解嫌一隐山不言禄"
+  },
+  {
+    "fromWorkId": "w_v01_15",
+    "toWorkId": "w_v07_03",
+    "kind": "echoes_motif",
+    "evidence": "介之推耻贪天功携母隐绵山，遥开后世高士清隐之风"
+  },
+  {
+    "fromWorkId": "w_v01_16",
+    "toWorkId": "w_v01_09",
+    "kind": "same_event",
+    "evidence": "展喜引齐桓昔日保鲁之盟词，巧以先君霸德退齐孝公师"
+  },
+  {
+    "fromWorkId": "w_v01_16",
+    "toWorkId": "w_v01_17",
+    "kind": "echoes_motif",
+    "evidence": "同写弱国使臣单骑赴敌营犒师退兵，堪称春秋辞令双绝"
+  },
+  {
+    "fromWorkId": "w_v01_18",
+    "toWorkId": "w_v01_17",
+    "kind": "same_event",
+    "evidence": "紧接烛之武退秦师余波，秦穆公违谏袭郑终致崤山之败"
+  },
+  {
+    "fromWorkId": "w_v01_18",
+    "toWorkId": "w_v01_10",
+    "kind": "echoes_motif",
+    "evidence": "同写老臣预见覆军亡国却谏而不听，悲凉峭拔如出一辙"
+  },
+  {
+    "fromWorkId": "w_v01_03",
+    "toWorkId": "w_v07_07",
+    "kind": "echoes_motif",
+    "evidence": "石碏戒宠溺骄奢与魏徵十思戒纵欲，跨越千年同警君心"
   }
 ]
