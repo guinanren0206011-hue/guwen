@@ -1468,5 +1468,173 @@
     "toWorkId": "w_liuguolun",
     "kind": "mentor_peer",
     "evidence": "苏氏兄弟嘉祐应试史论双璧，俱以纵横辩才借古讽今"
+  },
+  {
+    "fromWorkId": "w_v12_01",
+    "toWorkId": "w_v12_02",
+    "kind": "mentor_peer",
+    "evidence": "同出明初文臣之首宋濂之手，一记浙蜀山水游历一赋金陵阅江壮观"
+  },
+  {
+    "fromWorkId": "w_v12_01",
+    "toWorkId": "w_v11_14",
+    "kind": "echoes_motif",
+    "evidence": "同申行万里路以助文章气象之理，苏辙游京师宋濂赞历览蜀山"
+  },
+  {
+    "fromWorkId": "w_v12_02",
+    "toWorkId": "w_yueyanglouji",
+    "kind": "genre_lineage",
+    "evidence": "承岳阳楼记登临寄托传统，借金陵阅江楼寓居安思危之谏"
+  },
+  {
+    "fromWorkId": "w_v12_03",
+    "toWorkId": "w_v12_04",
+    "kind": "same_event",
+    "evidence": "同出刘基郁离子寓言，一借司马季主论天道消长一借卖柑斥欺世"
+  },
+  {
+    "fromWorkId": "w_v12_03",
+    "toWorkId": "w_v09_04",
+    "kind": "genre_lineage",
+    "evidence": "承唐代托人设辞讽世传统，借史传占卜者之口阐明盛衰循环之理"
+  },
+  {
+    "fromWorkId": "w_v12_05",
+    "toWorkId": "w_guoqinlun",
+    "kind": "echoes_motif",
+    "evidence": "同论秦代竭智防患反致速亡，方孝孺推及历代祸常生于所忽"
+  },
+  {
+    "fromWorkId": "w_v12_05",
+    "toWorkId": "w_v12_06",
+    "kind": "genre_lineage",
+    "evidence": "同为方孝孺史论双璧，深虑论剖兴亡常理豫让论辨国士大义"
+  },
+  {
+    "fromWorkId": "w_v12_06",
+    "toWorkId": "w_v10_17",
+    "kind": "responds_to",
+    "evidence": "承宋代史论翻案风气，批评豫让囿于私恩不知谏君防微之道"
+  },
+  {
+    "fromWorkId": "w_v12_07",
+    "toWorkId": "w_v07_07",
+    "kind": "genre_lineage",
+    "evidence": "承魏徵十思疏直谏风骨，力陈君臣面议亲政以革宦官壅蔽之弊"
+  },
+  {
+    "fromWorkId": "w_v12_07",
+    "toWorkId": "w_v10_04",
+    "kind": "echoes_motif",
+    "evidence": "欧阳修追论五代宦官祸国，王鏊切谏明代君臣隔绝而近习专权"
+  },
+  {
+    "fromWorkId": "w_v12_08",
+    "toWorkId": "w_v09_19",
+    "kind": "genre_lineage",
+    "evidence": "与李觏袁州州学记同属学宫记体，阳明以六经皆吾心开明代心学"
+  },
+  {
+    "fromWorkId": "w_v12_08",
+    "toWorkId": "w_v12_09",
+    "kind": "mentor_peer",
+    "evidence": "同显王守仁心学气象，尊经阁言六经在心象祠记论性善感化"
+  },
+  {
+    "fromWorkId": "w_v12_09",
+    "toWorkId": "w_v12_10",
+    "kind": "same_event",
+    "evidence": "同作于王守仁贬谪贵州龙场期间，一记苗乡象祠一祭道毙孤旅"
+  },
+  {
+    "fromWorkId": "w_v12_10",
+    "toWorkId": "w_v08_17",
+    "kind": "genre_lineage",
+    "evidence": "承韩愈祭文至情传统，阳明于贬所哭无名客死吏目，悲悯动人"
+  },
+  {
+    "fromWorkId": "w_v12_11",
+    "toWorkId": "w_v10_17",
+    "kind": "genre_lineage",
+    "evidence": "承苏轼史论翻案法度，从礼法与兵势双面剖析信陵君窃符救赵"
+  },
+  {
+    "fromWorkId": "w_v12_11",
+    "toWorkId": "w_v12_16",
+    "kind": "same_event",
+    "evidence": "同属明代战国翻案史论名篇，一评信陵君救赵一评蔺相如完璧"
+  },
+  {
+    "fromWorkId": "w_v12_12",
+    "toWorkId": "w_v12_04",
+    "kind": "echoes_motif",
+    "evidence": "同以辛辣白描痛斥明代官场虚伪，刘基借卖柑宗臣写权门钻营"
+  },
+  {
+    "fromWorkId": "w_v12_12",
+    "toWorkId": "w_v08_09",
+    "kind": "echoes_motif",
+    "evidence": "同写干谒权贵之冷暖世态，韩愈愤慨见拒宗臣极摹奔竞丑态"
+  },
+  {
+    "fromWorkId": "w_v12_13",
+    "toWorkId": "w_v12_14",
+    "kind": "mentor_peer",
+    "evidence": "同出归有光平淡冲融手笔，一借吴山画卷怀友一记沧浪亭兴废"
+  },
+  {
+    "fromWorkId": "w_v12_13",
+    "toWorkId": "w_zuiwengtingji",
+    "kind": "genre_lineage",
+    "evidence": "承欧阳修记体平易深情之脉，以画卷寄托循吏惠政与去思"
+  },
+  {
+    "fromWorkId": "w_v12_15",
+    "toWorkId": "w_v08_11",
+    "kind": "genre_lineage",
+    "evidence": "承韩愈不平则鸣序体传统，盛赞沈炼直谏抗严嵩而诗文益烈"
+  },
+  {
+    "fromWorkId": "w_v12_15",
+    "toWorkId": "w_v12_18",
+    "kind": "echoes_motif",
+    "evidence": "同彰明代抗击权奸之士民气节，一颂沈炼孤忠一记五人抗魏阉"
+  },
+  {
+    "fromWorkId": "w_v12_16",
+    "toWorkId": "w_v01_17",
+    "kind": "echoes_motif",
+    "evidence": "同论弱国使臣周旋强敌之智勇，烛之武退秦师蔺相如折秦庭"
+  },
+  {
+    "fromWorkId": "w_v12_16",
+    "toWorkId": "w_v10_18",
+    "kind": "genre_lineage",
+    "evidence": "承宋代史论辩驳气势，剖析蔺相如以必死之气慑服虎狼之秦"
+  },
+  {
+    "fromWorkId": "w_v12_17",
+    "toWorkId": "w_v07_05",
+    "kind": "genre_lineage",
+    "evidence": "承五柳先生传名士别传传统，袁宏道以性灵奇笔写徐渭狂狷悲剧"
+  },
+  {
+    "fromWorkId": "w_v12_17",
+    "toWorkId": "w_v11_12",
+    "kind": "echoes_motif",
+    "evidence": "同传怀才不遇之奇士，苏轼写方山子孤隐中郎写徐文长狂傲癫痛"
+  },
+  {
+    "fromWorkId": "w_v12_18",
+    "toWorkId": "w_v11_07",
+    "kind": "genre_lineage",
+    "evidence": "承韩文公庙碑豪健碑记气势，张溥以激昂议论彰布衣五人死节"
+  },
+  {
+    "fromWorkId": "w_v12_18",
+    "toWorkId": "w_v12_12",
+    "kind": "same_event",
+    "evidence": "互证中晚明政局腐败与抗争，宗臣刺严嵩当道张溥记抗击魏忠贤"
   }
 ]

@@ -98,6 +98,20 @@
       "distilledToolsOrRules": [
         "data/philology_rules.json v1.1 (+4 char rules, +5 phrase rules, regressed cleanly across all 127 works)"
       ]
+    },
+    {
+      "batchId": "batch_vol_12",
+      "volumeId": "vol_12",
+      "worksAdded": 16,
+      "totalWorks": 143,
+      "keyFindings": [
+        "Completed Volume 12 (18/18) covering all Ming dynasty works from Song Lian and Liu Ji to Wang Shouren, Gui Youguang, Yuan Hongdao, and Zhang Pu, reaching 64.4% (143/222).",
+        "Caught and repaired major Wikisource corruptions including a 15-char displaced clause in w_v12_08 (尊经阁记) and dropped characters (閟, 壅, 篁, 蕡) in w_v12_01/03/07/15.",
+        "Distilled 8 new reusable rules (䩄->腼, 峯->峰, 禝->稷, 不旋踵闲->不旋踵间, 予故不着->予故不著, 麹蘖->曲蘖, 糜鹿->麋鹿, 宣尉->宣慰) and retroactively fixed residual 攒峯->攒峰 in w_v07_06."
+      ],
+      "distilledToolsOrRules": [
+        "data/philology_rules.json v1.2 (+3 char rules, +5 phrase rules, regressed cleanly across all 143 works)"
+      ]
     }
   ]
 }
