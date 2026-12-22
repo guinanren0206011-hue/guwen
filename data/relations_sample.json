@@ -652,5 +652,203 @@
     "toWorkId": "w_v07_07",
     "kind": "echoes_motif",
     "evidence": "石碏戒宠溺骄奢与魏徵十思戒纵欲，跨越千年同警君心"
+  },
+  {
+    "fromWorkId": "w_v11_01",
+    "toWorkId": "w_v07_10",
+    "kind": "genre_lineage",
+    "evidence": "同属士人上书干谒求知之作，由李白豪放转为苏轼诚挚"
+  },
+  {
+    "fromWorkId": "w_v11_01",
+    "toWorkId": "w_zuiwengtingji",
+    "kind": "mentor_peer",
+    "evidence": "嘉祐二年欧阳修与梅尧臣共赏苏轼，开北宋文坛佳话"
+  },
+  {
+    "fromWorkId": "w_v11_02",
+    "toWorkId": "w_zuiwengtingji",
+    "kind": "echoes_motif",
+    "evidence": "同写太守与民同乐，欧阳修乐山水游宴苏轼乐及时甘霖"
+  },
+  {
+    "fromWorkId": "w_v11_03",
+    "toWorkId": "w_v11_02",
+    "kind": "same_event",
+    "evidence": "同作于苏轼初仕凤翔判官任内，一喜甘雨一叹高台兴废"
+  },
+  {
+    "fromWorkId": "w_v11_03",
+    "toWorkId": "w_v12_14",
+    "kind": "echoes_motif",
+    "evidence": "皆由亭台兴废悟出物不能常存之理，归有光遥承东坡笔意"
+  },
+  {
+    "fromWorkId": "w_v11_04",
+    "toWorkId": "w_v11_03",
+    "kind": "echoes_motif",
+    "evidence": "由凌虚台叹外物易毁，进至超然台游于物外而无往不乐"
+  },
+  {
+    "fromWorkId": "w_v11_04",
+    "toWorkId": "w_v11_15",
+    "kind": "mentor_peer",
+    "evidence": "苏辙命兄密州北台曰超然，后作快哉亭记遥相呼应"
+  },
+  {
+    "fromWorkId": "w_v11_05",
+    "toWorkId": "w_v07_03",
+    "kind": "echoes_motif",
+    "evidence": "同以山林隐逸对照轩冕之累，由陶渊明归园田演为放鹤乐"
+  },
+  {
+    "fromWorkId": "w_v11_05",
+    "toWorkId": "w_v11_04",
+    "kind": "genre_lineage",
+    "evidence": "同属苏轼北宋亭台记名篇，借物起兴而归于议论旷达"
+  },
+  {
+    "fromWorkId": "w_v11_06",
+    "toWorkId": "w_v11_20",
+    "kind": "echoes_motif",
+    "evidence": "并称北宋游记说理双壁，王安石重深思苏轼重目见耳闻"
+  },
+  {
+    "fromWorkId": "w_v11_06",
+    "toWorkId": "w_v11_10",
+    "kind": "same_event",
+    "evidence": "同作于苏轼离黄州前后泛舟长江之际，夜游探幽笔法相通"
+  },
+  {
+    "fromWorkId": "w_v11_07",
+    "toWorkId": "w_v07_15",
+    "kind": "responds_to",
+    "evidence": "苏轼盛赞韩愈文起八代之衰、道济天下之溺，直承原道"
+  },
+  {
+    "fromWorkId": "w_v11_07",
+    "toWorkId": "w_v08_01",
+    "kind": "mentor_peer",
+    "evidence": "尊韩愈为百世师与匹夫一言为天下法，遥呼师说传道之旨"
+  },
+  {
+    "fromWorkId": "w_v11_08",
+    "toWorkId": "w_v07_07",
+    "kind": "genre_lineage",
+    "evidence": "苏轼力荐唐代陆贽奏议，上承魏徵十思疏以来的唐宋谏章"
+  },
+  {
+    "fromWorkId": "w_v11_08",
+    "toWorkId": "w_v06_15",
+    "kind": "echoes_motif",
+    "evidence": "同以忧国忠言进献幼主，以史鉴与实政力陈治乱要务"
+  },
+  {
+    "fromWorkId": "w_v11_10",
+    "toWorkId": "w_qianchibifu",
+    "kind": "same_event",
+    "evidence": "同作于元丰五年黄州赤壁，秋月清谈与冬夜孤鹤前后映照"
+  },
+  {
+    "fromWorkId": "w_v11_10",
+    "toWorkId": "w_v10_08",
+    "kind": "genre_lineage",
+    "evidence": "同为北宋散体文赋杰作，以白描叙事与幻梦收束拓新赋境"
+  },
+  {
+    "fromWorkId": "w_v11_11",
+    "toWorkId": "w_v11_07",
+    "kind": "genre_lineage",
+    "evidence": "同属苏轼碑铭体雄文，叙议相间而以四言韵铭收束全篇"
+  },
+  {
+    "fromWorkId": "w_v11_11",
+    "toWorkId": "w_loushiming",
+    "kind": "genre_lineage",
+    "evidence": "同属铭体，由唐代八十一字韵铭扩为北宋夹叙夹议大铭"
+  },
+  {
+    "fromWorkId": "w_v11_12",
+    "toWorkId": "w_v07_05",
+    "kind": "genre_lineage",
+    "evidence": "遥承陶渊明五柳先生传笔法，以白描传神写奇士隐逸风骨"
+  },
+  {
+    "fromWorkId": "w_v11_12",
+    "toWorkId": "w_qianchibifu",
+    "kind": "same_event",
+    "evidence": "同作于苏轼谪居黄州期间，借奇士陈慥隐居寄托自身慨叹"
+  },
+  {
+    "fromWorkId": "w_v11_14",
+    "toWorkId": "w_v07_10",
+    "kind": "responds_to",
+    "evidence": "承李白与韩荆州书干谒气度，独标养气游历为作文根基"
+  },
+  {
+    "fromWorkId": "w_v11_14",
+    "toWorkId": "w_v11_01",
+    "kind": "mentor_peer",
+    "evidence": "苏轼苏辙兄弟同在青年时上书前辈求知，一诚朴一纵横"
+  },
+  {
+    "fromWorkId": "w_v11_16",
+    "toWorkId": "w_zuiwengtingji",
+    "kind": "mentor_peer",
+    "evidence": "曾巩为欧阳修高足，此书深论铭传蓄道德而能文章之道"
+  },
+  {
+    "fromWorkId": "w_v11_16",
+    "toWorkId": "w_v11_07",
+    "kind": "echoes_motif",
+    "evidence": "同论立言传世与碑铭法度，曾巩重蓄德苏轼重浩然正气"
+  },
+  {
+    "fromWorkId": "w_v11_17",
+    "toWorkId": "w_v08_01",
+    "kind": "echoes_motif",
+    "evidence": "曾巩赠序勉后学求古人之道，遥承韩愈师说不耻相师精神"
+  },
+  {
+    "fromWorkId": "w_v11_17",
+    "toWorkId": "w_v11_16",
+    "kind": "genre_lineage",
+    "evidence": "同显曾巩古文平正醇厚之格，一以书论铭一以序勉士"
+  },
+  {
+    "fromWorkId": "w_v11_18",
+    "toWorkId": "w_guoqinlun",
+    "kind": "responds_to",
+    "evidence": "以不足百字翻案孟尝君养士虚名，简峻峭拔与长篇史论互映"
+  },
+  {
+    "fromWorkId": "w_v11_18",
+    "toWorkId": "w_v05_02",
+    "kind": "responds_to",
+    "evidence": "王安石直驳司马迁世称孟尝君好客之说，尽显宋人翻案史论"
+  },
+  {
+    "fromWorkId": "w_v11_19",
+    "toWorkId": "w_v11_17",
+    "kind": "mentor_peer",
+    "evidence": "王安石与曾巩早年相知赠别，共以古道学术砥砺风节"
+  },
+  {
+    "fromWorkId": "w_v11_19",
+    "toWorkId": "w_v11_20",
+    "kind": "echoes_motif",
+    "evidence": "同见王安石峻洁傲岸之志，一论学者风节一论治学志力"
+  },
+  {
+    "fromWorkId": "w_v11_21",
+    "toWorkId": "w_v11_16",
+    "kind": "responds_to",
+    "evidence": "与曾巩论铭文宗旨相映，以简淡笔墨彰显卑官廉洁之行"
+  },
+  {
+    "fromWorkId": "w_v11_21",
+    "toWorkId": "w_v08_17",
+    "kind": "genre_lineage",
+    "evidence": "同属哀悼纪人名篇，韩愈极尽悲恸王安石则归于简严平淡"
   }
 ]
