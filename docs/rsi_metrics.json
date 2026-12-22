@@ -84,6 +84,20 @@
         "scripts/guwen/suggest_relations.js (deterministic candidate relation suggester)",
         "docs/RSI_WORKFLOW.md (Controlled RSI Flywheel specification)"
       ]
+    },
+    {
+      "batchId": "batch_vol_10",
+      "volumeId": "vol_10",
+      "worksAdded": 16,
+      "totalWorks": 127,
+      "keyFindings": [
+        "Completed Volume 10 (19/19) covering Ouyang Xiu, Su Xun, and Su Shi historical essays, reaching 57.2% (127/222).",
+        "First volume executed end-to-end on the upgraded pipeline: build_volume.py auto-fixed 茍->苟 during fetch, --merge-volume 10 merged 16 works cleanly on first attempt, and suggest_relations.js accelerated edge curation.",
+        "Distilled 9 new reusable philological normalizations from Vol 10 (䲡->鳅, 羇->羁, 燐->磷, 唫->吟, 熙甯->熙宁, 甯失不经->宁失不经, 闲御酒食->间御酒食, 籧伯玉->蘧伯玉, 如器之敧->如器之欹) and preserved classical 髣髴 after corpus-wide regression."
+      ],
+      "distilledToolsOrRules": [
+        "data/philology_rules.json v1.1 (+4 char rules, +5 phrase rules, regressed cleanly across all 127 works)"
+      ]
     }
   ]
 }

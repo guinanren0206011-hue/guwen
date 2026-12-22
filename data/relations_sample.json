@@ -1276,5 +1276,197 @@
     "toWorkId": "w_v11_12",
     "kind": "echoes_motif",
     "evidence": "同写隐逸豪俊奇士，欧阳修序石曼卿秘演，苏轼传方山子风骨一脉"
+  },
+  {
+    "fromWorkId": "w_v10_01",
+    "toWorkId": "w_v08_11",
+    "kind": "responds_to",
+    "evidence": "化用韩愈不平则鸣之说，提出诗穷而后工的宋代诗学名论"
+  },
+  {
+    "fromWorkId": "w_v10_01",
+    "toWorkId": "w_v09_22",
+    "kind": "echoes_motif",
+    "evidence": "同序北宋苦吟奇士诗集，一悼秘演老僧一叹圣俞穷而工诗"
+  },
+  {
+    "fromWorkId": "w_v10_02",
+    "toWorkId": "w_v10_01",
+    "kind": "echoes_motif",
+    "evidence": "同借幽忧之疾论艺事，梅序言诗穷而后工杨序言琴可治心"
+  },
+  {
+    "fromWorkId": "w_v10_02",
+    "toWorkId": "w_v08_11",
+    "kind": "genre_lineage",
+    "evidence": "承韩愈赠序抒怀章法，以宫商雅音慰藉遭贬友人幽忧之思"
+  },
+  {
+    "fromWorkId": "w_v10_04",
+    "toWorkId": "w_lingguanzhuanxu",
+    "kind": "same_event",
+    "evidence": "同出欧阳修新五代史赞论，一戒伶官溺爱一警宦者祸国"
+  },
+  {
+    "fromWorkId": "w_v10_04",
+    "toWorkId": "w_v09_20",
+    "kind": "echoes_motif",
+    "evidence": "同以史实剖白人主近习之患，警示女色宦官与小人朋党之害"
+  },
+  {
+    "fromWorkId": "w_v10_05",
+    "toWorkId": "w_v11_14",
+    "kind": "same_event",
+    "evidence": "盛赞韩琦相业勋德与荣归风度，与苏辙上韩太尉书人物互证"
+  },
+  {
+    "fromWorkId": "w_v10_05",
+    "toWorkId": "w_v11_11",
+    "kind": "genre_lineage",
+    "evidence": "同为北宋名臣宅第堂铭记体，由昼锦荣归推及德业垂世"
+  },
+  {
+    "fromWorkId": "w_v10_06",
+    "toWorkId": "w_zuiwengtingji",
+    "kind": "same_event",
+    "evidence": "同作于欧阳修知滁州期间，一记与民同乐一追百年治乱兴衰"
+  },
+  {
+    "fromWorkId": "w_v10_06",
+    "toWorkId": "w_v11_02",
+    "kind": "genre_lineage",
+    "evidence": "以亭名志岁丰民乐，下启苏轼喜雨亭记等北宋循吏厅堂记"
+  },
+  {
+    "fromWorkId": "w_v10_09",
+    "toWorkId": "w_v09_22",
+    "kind": "same_event",
+    "evidence": "同怀奇士石曼卿，前序记生前诗酒豪气，此文祭荒原孤冢"
+  },
+  {
+    "fromWorkId": "w_v10_09",
+    "toWorkId": "w_v08_17",
+    "kind": "genre_lineage",
+    "evidence": "承韩愈祭十二郎文至情哀祭传统，以荒烟野草寄托生死悲怀"
+  },
+  {
+    "fromWorkId": "w_v10_10",
+    "toWorkId": "w_v08_17",
+    "kind": "echoes_motif",
+    "evidence": "并称唐宋至情哀祭双绝，韩痛侄早逝欧阳修泣述先父仁厚遗教"
+  },
+  {
+    "fromWorkId": "w_v10_10",
+    "toWorkId": "w_v11_11",
+    "kind": "echoes_motif",
+    "evidence": "皆借父祖阴德教子立身，一述欧阳观慎刑一记王祐植槐"
+  },
+  {
+    "fromWorkId": "w_v10_11",
+    "toWorkId": "w_v01_09",
+    "kind": "same_event",
+    "evidence": "聚焦齐桓公与管仲霸业，苏洵追责管仲临终失荐致齐内乱"
+  },
+  {
+    "fromWorkId": "w_v10_11",
+    "toWorkId": "w_liuguolun",
+    "kind": "genre_lineage",
+    "evidence": "父子史论一脉相承，皆以深透眼光剖析先秦政治成败枢机"
+  },
+  {
+    "fromWorkId": "w_v10_12",
+    "toWorkId": "w_v09_20",
+    "kind": "echoes_motif",
+    "evidence": "同作于北宋政争之际，欧阳修辨朋党之真伪苏洵察大奸之微渐"
+  },
+  {
+    "fromWorkId": "w_v10_12",
+    "toWorkId": "w_v10_11",
+    "kind": "genre_lineage",
+    "evidence": "同显老泉峭直锋利论辩笔法，由管仲识人推及防微杜渐辨奸"
+  },
+  {
+    "fromWorkId": "w_v10_13",
+    "toWorkId": "w_v10_17",
+    "kind": "mentor_peer",
+    "evidence": "苏洵言为将贵在泰山崩于前而色不变，苏轼留侯论申发忍字"
+  },
+  {
+    "fromWorkId": "w_v10_13",
+    "toWorkId": "w_v01_08",
+    "kind": "echoes_motif",
+    "evidence": "同论用兵治心与审势，曹刿以勇气胜齐老泉以不动心御变"
+  },
+  {
+    "fromWorkId": "w_v10_14",
+    "toWorkId": "w_v10_05",
+    "kind": "genre_lineage",
+    "evidence": "同为北宋记颂名臣功业之佳作，一记韩琦相州一记张方平治蜀"
+  },
+  {
+    "fromWorkId": "w_v10_14",
+    "toWorkId": "w_v11_01",
+    "kind": "mentor_peer",
+    "evidence": "张方平识拔苏氏父子，此记与苏轼早年感遇欧梅文坛相呼应"
+  },
+  {
+    "fromWorkId": "w_v10_15",
+    "toWorkId": "w_v11_01",
+    "kind": "same_event",
+    "evidence": "苏轼嘉祐二年省试成名作，由此受欧阳修梅尧臣赏识并致谢书"
+  },
+  {
+    "fromWorkId": "w_v10_15",
+    "toWorkId": "w_v09_21",
+    "kind": "echoes_motif",
+    "evidence": "同涉刑赏仁厚之辨，欧阳修驳纵囚矫情苏轼申尧舜忠厚本意"
+  },
+  {
+    "fromWorkId": "w_v10_16",
+    "toWorkId": "w_v05_02",
+    "kind": "same_event",
+    "evidence": "评析项羽杀卿子冠军与逐范增之败因，与司马迁项羽赞互证"
+  },
+  {
+    "fromWorkId": "w_v10_16",
+    "toWorkId": "w_v10_17",
+    "kind": "same_event",
+    "evidence": "楚汉双谋士对照论，一惜范增去之不早一赞张良能忍成大功"
+  },
+  {
+    "fromWorkId": "w_v10_17",
+    "toWorkId": "w_v10_13",
+    "kind": "responds_to",
+    "evidence": "苏轼承父苏洵心术不动心之旨，以圮桥纳履阐发大勇能忍之理"
+  },
+  {
+    "fromWorkId": "w_v10_17",
+    "toWorkId": "w_v10_18",
+    "kind": "same_event",
+    "evidence": "同评汉初谋臣际遇，张良善忍待时而贾谊才高量狭终致郁折"
+  },
+  {
+    "fromWorkId": "w_v10_18",
+    "toWorkId": "w_guoqinlun",
+    "kind": "responds_to",
+    "evidence": "直评贾谊政才与心量，谓其不善结交绛灌而自伤，与过秦论互照"
+  },
+  {
+    "fromWorkId": "w_v10_18",
+    "toWorkId": "w_v10_19",
+    "kind": "same_event",
+    "evidence": "同论西汉文景名臣，一叹贾谊志大而量小一责晁错轻发而自危"
+  },
+  {
+    "fromWorkId": "w_v10_19",
+    "toWorkId": "w_v10_16",
+    "kind": "genre_lineage",
+    "evidence": "同属苏轼应制科史论名篇，善抓历史转折关节翻出犀利新意"
+  },
+  {
+    "fromWorkId": "w_v10_19",
+    "toWorkId": "w_liuguolun",
+    "kind": "mentor_peer",
+    "evidence": "苏氏兄弟嘉祐应试史论双璧，俱以纵横辩才借古讽今"
   }
 ]
