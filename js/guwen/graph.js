@@ -279,13 +279,14 @@
       });
 
     const hasHop2 = hop2.length > 0;
-    const cardW = hasHop2
+    const isDense = hasHop2 || hop1.length >= 9;
+    const cardW = isDense
       ? Math.max(58, Math.min(82, Math.floor(width * 0.195)))
       : Math.max(70, Math.min(92, Math.floor(width * 0.26)));
-    const cardH = hasHop2
+    const cardH = isDense
       ? Math.max(24, Math.min(30, Math.floor(height * 0.095)))
       : Math.max(28, Math.min(34, Math.floor(height * 0.115)));
-    const centerW = Math.min(width * 0.31, cardW + (hasHop2 ? 8 : 12));
+    const centerW = Math.min(width * 0.31, cardW + (isDense ? 8 : 12));
     const centerH = cardH + 4;
 
     const layoutNodes = [];

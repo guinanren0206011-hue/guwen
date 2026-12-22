@@ -127,6 +127,21 @@
         "scripts/guwen/build_volume.py (added 於->于, 臺->台 to anchor normalization table)",
         "data/philology_rules.json v1.3 (+3 char rules, +2 stray-bracket gates, +2 GB18030 non-BMP whitelist entries, regressed cleanly across all 158 works)"
       ]
+    },
+    {
+      "batchId": "batch_vol_03",
+      "volumeId": "vol_03",
+      "worksAdded": 21,
+      "totalWorks": 179,
+      "keyFindings": [
+        "Completed Volume 3 (22/22) spanning Guoyu, Gongyang Zhuan, Guliang Zhuan, and Liji Tangong, reaching 80.6% (179/222) with all three Zhou prose volumes (Vols 1-3) 100% complete.",
+        "Zero Wikisource anchor errors during --fetch-volume 3 after v1.3 anchor normalization upgrade.",
+        "Promoted stray angle-bracket stripping (〈 / 〉 -> empty) into autoCharReplacements so Vols 4-6 auto-clean during fetch, distilled 䙝->亵, 䇲->策, 畺->疆, 蓺->艺, and whitelisted CJK Ext-A classical chars 䍡 and 䴠."
+      ],
+      "distilledToolsOrRules": [
+        "data/philology_rules.json v1.4 (+4 char rules, +2 fetch-time stray-bracket auto-strips, +2 CJK Ext-A whitelist entries, regressed cleanly across all 179 works)",
+        "js/guwen/graph.js (buildEgoLayout dense 1-hop ring auto-compaction for hubs with >=9 neighbors, preventing box overlap at 179..222 scale)"
+      ]
     }
   ]
 }

@@ -1810,5 +1810,209 @@
     "toWorkId": "w_v12_05",
     "kind": "echoes_motif",
     "evidence": "伍子胥以树德莫如滋去疾莫如尽警吴王，正合方孝孺深虑论史鉴"
+  },
+  {
+    "fromWorkId": "w_v03_01",
+    "toWorkId": "w_v03_02",
+    "kind": "same_event",
+    "evidence": "同出周语直谏名篇，祭公谏穆王耀兵召公谏厉王止谤一脉相承"
+  },
+  {
+    "fromWorkId": "w_v03_01",
+    "toWorkId": "w_v01_04",
+    "kind": "echoes_motif",
+    "evidence": "同以先王礼法与德政规谏君主，力戒穷兵黩武与非礼失度"
+  },
+  {
+    "fromWorkId": "w_v03_03",
+    "toWorkId": "w_v01_11",
+    "kind": "same_event",
+    "evidence": "同关涉周王室与霸主礼制分际，齐桓下拜受胙晋文请隧遭襄王严拒"
+  },
+  {
+    "fromWorkId": "w_v03_03",
+    "toWorkId": "w_v02_02",
+    "kind": "echoes_motif",
+    "evidence": "同守周礼名分大防，襄王拒请隧王孙满折问鼎皆以王章慑霸主"
+  },
+  {
+    "fromWorkId": "w_v03_04",
+    "toWorkId": "w_v01_07",
+    "kind": "echoes_motif",
+    "evidence": "同察朝政废弛与民心向背，季梁鉴随政单子观陈国道路馆舍知亡"
+  },
+  {
+    "fromWorkId": "w_v03_04",
+    "toWorkId": "w_v09_14",
+    "kind": "echoes_motif",
+    "evidence": "皆由微见著预判国运兴衰，单子观陈国政俗李格非观洛阳名园"
+  },
+  {
+    "fromWorkId": "w_v03_05",
+    "toWorkId": "w_v01_07",
+    "kind": "echoes_motif",
+    "evidence": "同破盲目媚神之俗，季梁明民为神主展禽以礼经法施辨正祀典"
+  },
+  {
+    "fromWorkId": "w_v03_05",
+    "toWorkId": "w_v03_06",
+    "kind": "same_event",
+    "evidence": "同出鲁语直谏佳篇，展禽据礼止海鸟淫祀里革断网护万物生息"
+  },
+  {
+    "fromWorkId": "w_v03_06",
+    "toWorkId": "w_v01_04",
+    "kind": "echoes_motif",
+    "evidence": "同谏鲁君非时渔猎失礼，臧僖伯陈礼度里革更径断鱼网以匡君"
+  },
+  {
+    "fromWorkId": "w_v03_06",
+    "toWorkId": "w_v09_05",
+    "kind": "echoes_motif",
+    "evidence": "同重顺应天时万物生息之理，里革禁竭泽而渔郭橐驼顺木之天"
+  },
+  {
+    "fromWorkId": "w_v03_07",
+    "toWorkId": "w_lingguanzhuanxu",
+    "kind": "echoes_motif",
+    "evidence": "敬姜言沃土不材而瘠土向义，正开欧阳修忧劳兴国逸豫亡身先声"
+  },
+  {
+    "fromWorkId": "w_v03_07",
+    "toWorkId": "w_v03_08",
+    "kind": "same_event",
+    "evidence": "同出春秋贤士论富贵贫贱名辞，敬姜戒安逸叔向贺韩宣子知贫"
+  },
+  {
+    "fromWorkId": "w_v03_08",
+    "toWorkId": "w_v02_07",
+    "kind": "same_event",
+    "evidence": "同写晋国贤大夫叔向风骨，前篇祁奚仗义救之此篇叔向借古贺贫"
+  },
+  {
+    "fromWorkId": "w_v03_08",
+    "toWorkId": "w_v02_08",
+    "kind": "echoes_motif",
+    "evidence": "同警卿大夫聚敛招祸，子产告范宣子轻币叔向以栾郤之亡贺韩宣子"
+  },
+  {
+    "fromWorkId": "w_v03_09",
+    "toWorkId": "w_v02_02",
+    "kind": "echoes_motif",
+    "evidence": "楚使对晋不卑不亢，由王孙满论德重于鼎演为王孙圉论贤才为宝"
+  },
+  {
+    "fromWorkId": "w_v03_09",
+    "toWorkId": "w_v02_06",
+    "kind": "echoes_motif",
+    "evidence": "皆于晋廷面对大国轻慢之问，据理折服骄卿彰显弱邦或客使风度"
+  },
+  {
+    "fromWorkId": "w_v03_10",
+    "toWorkId": "w_v03_11",
+    "kind": "same_event",
+    "evidence": "同记吴越夫椒之战后议和博弈，越使诸稽郢卑辞请成申胥力谏勿许"
+  },
+  {
+    "fromWorkId": "w_v03_10",
+    "toWorkId": "w_v01_17",
+    "kind": "genre_lineage",
+    "evidence": "同为先秦弱国危亡之际求存外交辞令，极见委婉纵横之妙"
+  },
+  {
+    "fromWorkId": "w_v03_11",
+    "toWorkId": "w_v02_16",
+    "kind": "same_event",
+    "evidence": "与左传吴许越成同记伍子胥谏吴王史事，国语侧重以天时农事申论"
+  },
+  {
+    "fromWorkId": "w_v03_12",
+    "toWorkId": "w_v03_15",
+    "kind": "genre_lineage",
+    "evidence": "公羊传与谷梁传并称春秋二传，皆以问答释经阐发微言大义"
+  },
+  {
+    "fromWorkId": "w_v03_12",
+    "toWorkId": "w_v03_13",
+    "kind": "genre_lineage",
+    "evidence": "同出公羊传释经名篇，前篇立大一统纲领此篇写华元子反君子信义"
+  },
+  {
+    "fromWorkId": "w_v03_13",
+    "toWorkId": "w_v01_13",
+    "kind": "echoes_motif",
+    "evidence": "同涉宋楚兵争，前写宋襄公泓水致败此写华元子反以诚解围"
+  },
+  {
+    "fromWorkId": "w_v03_14",
+    "toWorkId": "w_v02_10",
+    "kind": "same_event",
+    "evidence": "与季札观周乐同记季札出使，公羊传聚焦其让国贤德与春秋书法"
+  },
+  {
+    "fromWorkId": "w_v03_15",
+    "toWorkId": "w_v01_01",
+    "kind": "same_event",
+    "evidence": "与左传同写庄公克段，谷梁传以简劲问对严剖郑庄处心积虑"
+  },
+  {
+    "fromWorkId": "w_v03_16",
+    "toWorkId": "w_v01_10",
+    "kind": "same_event",
+    "evidence": "与宫之奇谏假道同写假途灭虢，谷梁传极写虞公贪垂棘之璧致亡"
+  },
+  {
+    "fromWorkId": "w_v03_16",
+    "toWorkId": "w_v03_15",
+    "kind": "genre_lineage",
+    "evidence": "同属谷梁传解经名篇，善以简练对话揭示春秋笔法褒贬深意"
+  },
+  {
+    "fromWorkId": "w_v03_17",
+    "toWorkId": "w_v03_20",
+    "kind": "same_event",
+    "evidence": "同出礼记檀弓晋国骊姬之乱，前写申生恭顺死孝后写重耳流亡辞位"
+  },
+  {
+    "fromWorkId": "w_v03_17",
+    "toWorkId": "w_v03_18",
+    "kind": "genre_lineage",
+    "evidence": "同为檀弓刻画先秦君子临终守礼绝唱，一写申生死孝一写曾子易箦"
+  },
+  {
+    "fromWorkId": "w_v03_18",
+    "toWorkId": "w_v03_19",
+    "kind": "genre_lineage",
+    "evidence": "同记孔门曾子言行，易箦彰守礼至死有子篇见闻过即改之风"
+  },
+  {
+    "fromWorkId": "w_v03_19",
+    "toWorkId": "w_v08_01",
+    "kind": "echoes_motif",
+    "evidence": "记孔门弟子追念师训与辩礼求真之风，可与韩愈师说尊师重道互照"
+  },
+  {
+    "fromWorkId": "w_v03_20",
+    "toWorkId": "w_v01_12",
+    "kind": "same_event",
+    "evidence": "同涉晋国公子流亡与秦晋际会，重耳流亡拒秦客劝归尽显大度远识"
+  },
+  {
+    "fromWorkId": "w_v03_21",
+    "toWorkId": "w_v03_02",
+    "kind": "echoes_motif",
+    "evidence": "同为先秦直臣巧谏佳话，召公庄论止谤杜蒉以罚酒扬觯讽晋平公"
+  },
+  {
+    "fromWorkId": "w_v03_21",
+    "toWorkId": "w_v03_22",
+    "kind": "genre_lineage",
+    "evidence": "同出礼记檀弓晋臣嘉言短章，一记杜蒉扬觯直谏一记张老善颂善祷"
+  },
+  {
+    "fromWorkId": "w_v03_22",
+    "toWorkId": "w_v03_08",
+    "kind": "echoes_motif",
+    "evidence": "同涉晋国卿大夫家室兴衰警鉴，叔向贺贫戒奢张老美轮美奂寓善祷"
   }
 ]
