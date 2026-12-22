@@ -620,15 +620,29 @@ def fetch_and_cache_entries(entries: list[dict[str, Any]]) -> dict[str, Path]:
 
         is_volume_page = page.startswith("古文觀止/卷")
         sections_map = split_volume_html_by_h2(page_html) if is_volume_page else {}
+        variant_table = str.maketrans("爲羣衆眞峯裏啓敍遊喫纔", "為群眾真峰裡啟敘游吃才")
+
+        def normalize_anchor_key(raw_key: str) -> str:
+            cleaned = re.sub(r"[〈（(][^〉）)]*[〉）)]", "", raw_key)
+            return cleaned.translate(variant_table).replace("_", " ").strip()
+
+        normalized_sections_map = {
+            normalize_anchor_key(k): v
+            for k, v in sections_map.items()
+        }
 
         extracted: list[tuple[dict[str, Any], list[str], str]] = []
         for entry in page_entries:
             anchor = entry.get("wikisourceAnchor") or ""
             if is_volume_page:
-                sec_html = sections_map.get(anchor) or sections_map.get(anchor.replace(" ", "_"))
+                sec_html = (
+                    sections_map.get(anchor)
+                    or sections_map.get(anchor.replace(" ", "_"))
+                    or normalized_sections_map.get(normalize_anchor_key(anchor))
+                )
                 if sec_html is None:
                     raise RuntimeError(
-                        f"Anchor {anchor!r} not found in {page}. Available sample: {list(sections_map.keys())[:8]}"
+                        f"Anchor {anchor!r} not found in {page}. Available sample: {list(sections_map.keys())[:12]}"
                     )
                 trad_paras, trad_comment = clean_wikisource_section_html(sec_html)
             else:

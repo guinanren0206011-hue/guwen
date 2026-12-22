@@ -145,11 +145,14 @@
 
   function getPlaceShortName(place) {
     if (!place) return '';
+    if (place.shortName) return place.shortName;
     if (place.id === 'place_yueyanglou') return '岳阳楼';
     if (place.id === 'place_zuiwengting') return '醉翁亭';
     if (place.id === 'place_chibi') return '黄州赤壁';
     if (place.id === 'place_yongzhou') return '永州西山';
     if (place.id === 'place_lanting') return '绍兴兰亭';
+    if (place.id === 'place_tengwangge') return '滕王阁';
+    if (place.id === 'place_taohuayuan') return '桃花源';
     return place.name.length <= 5 ? place.name : place.name.slice(0, 4);
   }
 

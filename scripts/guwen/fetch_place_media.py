@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-从 Wikimedia Commons 拉取并处理 5 处古文地标配图（古画 + 开源实景混合），
+从 Wikimedia Commons 拉取并处理 7 处古文地标配图（古画 + 开源实景混合），
 裁切为干净的 16:10 横幅（960x600）并压缩为 <= 120 KB 的 WebP 本地资源。
 
 用法：
@@ -110,6 +110,30 @@ SPECS: tuple[PlaceMediaSpec, ...] = (
         caption="绍兴兰亭曲水流觞实景，修竹映带、清流绕石",
         author="Siyuwj",
         license_name="CC BY-SA 4.0",
+    ),
+    PlaceMediaSpec(
+        place_id="tengwangge",
+        filename="tengwangge.webp",
+        kind="painting",
+        commons_title="File:夏永 滕王阁图 散页.jpg",
+        fetch_width=1920,
+        trim=(0.005, 0.010, 0.008, 0.008),
+        focus=(0.50, 0.02),
+        caption="元·夏永《滕王阁图》页，界画飞阁临江、孤帆远山，左上细楷录《滕王阁序》",
+        author="夏永（元），上海博物馆藏",
+        license_name="Public domain",
+    ),
+    PlaceMediaSpec(
+        place_id="taohuayuan",
+        filename="taohuayuan.webp",
+        kind="painting",
+        commons_title="File:Qiu Ying - The Peach Blossom Spring - 1951.196 - Art Institute of Chicago.jpg",
+        fetch_width=2560,
+        trim=(0.022, 0.032, 0.005, 0.005),
+        focus=(0.53, 0.50),
+        caption="旧题明·仇英《桃花源图》卷（局部），青绿远山、良田阡陌、渔舟溪行与桃林屋舍",
+        author="旧题仇英（明末清初），芝加哥艺术博物馆藏",
+        license_name="Public domain",
     ),
 )
 
@@ -266,7 +290,7 @@ def process_spec(spec: PlaceMediaSpec, out_dir: Path, force: bool) -> dict[str, 
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="拉取并生成 5 处古文地标 WebP 图片")
+    parser = argparse.ArgumentParser(description="拉取并生成 7 处古文地标 WebP 图片")
     parser.add_argument("--force", action="store_true", help="强制重新下载并覆盖已有 WebP 文件")
     parser.add_argument("--json", action="store_true", dest="emit_json", help="输出结构化 JSON 元数据")
     args = parser.parse_args(argv)

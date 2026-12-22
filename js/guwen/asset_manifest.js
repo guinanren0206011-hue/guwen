@@ -3,9 +3,9 @@
 
 window.__GUWEN_ASSET_MANIFEST__ = Object.freeze({
   "data/taxonomy.json": "7eb151a2",
-  "data/anthologies.json": "defd3e06",
-  "data/editions.json": "fc820fd3",
-  "data/places_sample.json": "d7a91cfd",
-  "data/works_sample.json": "8d2d0e0e",
-  "data/relations_sample.json": "36115db6"
+  "data/anthologies.json": "48e240c7",
+  "data/editions.json": "a854dbba",
+  "data/places_sample.json": "69b81482",
+  "data/works_sample.json": "7fd86365",
+  "data/relations_sample.json": "172a72a8"
 });

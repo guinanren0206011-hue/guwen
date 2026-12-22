@@ -93,5 +93,45 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lanting,_2021-04-17_05.jpg",
       "license": "CC BY-SA 4.0"
     }
+  },
+  {
+    "id": "place_tengwangge",
+    "name": "南昌滕王阁",
+    "shortName": "滕王阁",
+    "modernName": "江西南昌赣江东岸",
+    "region": "江西南昌",
+    "coords": [
+      115.8812,
+      28.6815
+    ],
+    "summary": "滕王阁屹立于洪州赣江之滨，初建于唐永徽四年滕王李元婴任洪州都督时。上元二年重阳，阎伯屿大宴宾客，年少省亲路过的王勃即席挥就《滕王阁序》，写尽“落霞与孤鹜齐飞，秋水共长天一色”的壮彩，使高阁与名篇并垂江南。",
+    "media": {
+      "path": "assets/places/tengwangge.webp",
+      "kind": "painting",
+      "caption": "元·夏永《滕王阁图》页，界画飞阁临江、孤帆远山，左上细楷录《滕王阁序》",
+      "author": "夏永（元），上海博物馆藏",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%A4%8F%E6%B0%B8_%E6%BB%95%E7%8E%8B%E9%98%81%E5%9B%BE_%E6%95%A3%E9%A1%B5.jpg",
+      "license": "Public domain"
+    }
+  },
+  {
+    "id": "place_taohuayuan",
+    "name": "武陵桃花源",
+    "shortName": "桃花源",
+    "modernName": "湖南常德桃源县西南（历代文学托名胜境）",
+    "region": "湖南常德",
+    "coords": [
+      111.4342,
+      28.7824
+    ],
+    "summary": "东晋太元年间，陶渊明于《桃花源记》中托言武陵渔人缘溪行、入桃林、穿山口，得见良田美池、黄发垂髫并怡然自乐的避秦净土。后世多以湖南常德桃源山附会其境，实则更是中国士人寄托无苛政理想社会的精神地标。",
+    "media": {
+      "path": "assets/places/taohuayuan.webp",
+      "kind": "painting",
+      "caption": "旧题明·仇英《桃花源图》卷（局部），青绿远山、良田阡陌、渔舟溪行与桃林屋舍",
+      "author": "旧题仇英（明末清初），芝加哥艺术博物馆藏",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qiu_Ying_-_The_Peach_Blossom_Spring_-_1951.196_-_Art_Institute_of_Chicago.jpg",
+      "license": "Public domain"
+    }
   }
 ]

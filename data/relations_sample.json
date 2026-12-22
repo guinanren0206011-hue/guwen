@@ -90,6 +90,114 @@
     "evidence": "并称千古至情名篇，俱以零丁孤苦见骨肉深恩"
   },
   {
+    "fromWorkId": "w_v07_03",
+    "toWorkId": "w_v07_04",
+    "kind": "echoes_motif",
+    "evidence": "同出陶渊明辞官归隐之志，一抒田园自适一构理想桃源"
+  },
+  {
+    "fromWorkId": "w_v07_05",
+    "toWorkId": "w_v07_03",
+    "kind": "echoes_motif",
+    "evidence": "以传记自况与辞赋互参，勾勒陶渊明安贫乐道人格"
+  },
+  {
+    "fromWorkId": "w_v07_06",
+    "toWorkId": "w_v07_03",
+    "kind": "responds_to",
+    "evidence": "反讽周颙假隐充仕，与陶渊明真归田园形成尖锐对照"
+  },
+  {
+    "fromWorkId": "w_v07_06",
+    "toWorkId": "w_v07_05",
+    "kind": "echoes_motif",
+    "evidence": "一颂五柳真隐不慕荣利，一嘲北山假隐贪恋轩冕"
+  },
+  {
+    "fromWorkId": "w_v07_07",
+    "toWorkId": "w_v06_15",
+    "kind": "genre_lineage",
+    "evidence": "承汉晋奏表传统，以骈散兼行十思之戒垂范盛唐"
+  },
+  {
+    "fromWorkId": "w_v07_07",
+    "toWorkId": "w_v03_02",
+    "kind": "echoes_motif",
+    "evidence": "同以载舟覆舟与防川之戒警醒人主居安思危"
+  },
+  {
+    "fromWorkId": "w_v07_07",
+    "toWorkId": "w_lingguanzhuanxu",
+    "kind": "echoes_motif",
+    "evidence": "同阐善始难终、居安思危与忧劳逸豫之治乱大戒"
+  },
+  {
+    "fromWorkId": "w_v07_08",
+    "toWorkId": "w_v07_06",
+    "kind": "genre_lineage",
+    "evidence": "承六朝骈文移檄声律，将排偶铺陈推向凌厉讨伐巅峰"
+  },
+  {
+    "fromWorkId": "w_v07_08",
+    "toWorkId": "w_v04_15",
+    "kind": "echoes_motif",
+    "evidence": "同擅排比铺张与气势夺人，一陈利害一举义旗"
+  },
+  {
+    "fromWorkId": "w_v07_09",
+    "toWorkId": "w_lantingjixu",
+    "kind": "responds_to",
+    "evidence": "承兰亭盛筵难再之慨，化死生悲凉为穷且益坚壮志"
+  },
+  {
+    "fromWorkId": "w_v07_09",
+    "toWorkId": "w_v07_11",
+    "kind": "genre_lineage",
+    "evidence": "同为唐代宴集序名篇，由初唐丽骈演为盛唐清逸散序"
+  },
+  {
+    "fromWorkId": "w_v07_09",
+    "toWorkId": "w_yueyanglouji",
+    "kind": "echoes_motif",
+    "evidence": "同登江南名楼写水天秋色，由少年壮怀演为济世忧乐"
+  },
+  {
+    "fromWorkId": "w_v07_10",
+    "toWorkId": "w_v07_09",
+    "kind": "echoes_motif",
+    "evidence": "同抒唐代才士干谒自荐的凌云才气与遇合之望"
+  },
+  {
+    "fromWorkId": "w_v07_10",
+    "toWorkId": "w_v07_19",
+    "kind": "echoes_motif",
+    "evidence": "李白自荐求识与韩愈叹伯乐不常有，共照唐士遇合"
+  },
+  {
+    "fromWorkId": "w_v07_10",
+    "toWorkId": "w_v08_01",
+    "kind": "genre_lineage",
+    "evidence": "同以书说直陈胸臆，由盛唐干谒散行启中唐古文气势"
+  },
+  {
+    "fromWorkId": "w_v07_12",
+    "toWorkId": "w_v07_09",
+    "kind": "echoes_motif",
+    "evidence": "同以盛唐丽辞写古今苍茫，一咏盛世高阁一悲边塞战骨"
+  },
+  {
+    "fromWorkId": "w_v07_12",
+    "toWorkId": "w_efanggongfu",
+    "kind": "echoes_motif",
+    "evidence": "同借秦汉旧迹讽唐代黩武穷奢，一悲白骨一警焦土"
+  },
+  {
+    "fromWorkId": "w_v07_12",
+    "toWorkId": "w_v08_17",
+    "kind": "genre_lineage",
+    "evidence": "同属唐代哀吊名篇，一写苍生战祸公悲一写骨肉私痛"
+  },
+  {
     "fromWorkId": "w_v07_04",
     "toWorkId": "w_lantingjixu",
     "kind": "echoes_motif",
@@ -112,6 +220,60 @@
     "toWorkId": "w_qianchibifu",
     "kind": "echoes_motif",
     "evidence": "同写良夜雅集与光阴流逝，由李白清欢递进至苏轼哲思"
+  },
+  {
+    "fromWorkId": "w_v07_15",
+    "toWorkId": "w_v08_01",
+    "kind": "echoes_motif",
+    "evidence": "原道立儒家道统纲领，师说倡传道受业，互为表里"
+  },
+  {
+    "fromWorkId": "w_v07_15",
+    "toWorkId": "w_v10_08",
+    "kind": "mentor_peer",
+    "evidence": "欧阳修推尊韩愈原道一脉，接续北宋儒学与古文道统"
+  },
+  {
+    "fromWorkId": "w_v07_16",
+    "toWorkId": "w_v07_15",
+    "kind": "genre_lineage",
+    "evidence": "同属韩愈五原议论体，以正反排比剖析世风毁誉根源"
+  },
+  {
+    "fromWorkId": "w_v07_16",
+    "toWorkId": "w_v08_01",
+    "kind": "echoes_motif",
+    "evidence": "同揭中唐士大夫忌贤妒能、耻学于师的庸俗风气"
+  },
+  {
+    "fromWorkId": "w_v07_17",
+    "toWorkId": "w_v07_19",
+    "kind": "echoes_motif",
+    "evidence": "同借祥瑞麒麟与千里马设喻，抒贤才难遇知音之叹"
+  },
+  {
+    "fromWorkId": "w_v07_17",
+    "toWorkId": "w_v07_15",
+    "kind": "genre_lineage",
+    "evidence": "以百余字短解寓儒家圣贤观，与长篇原道繁简相映"
+  },
+  {
+    "fromWorkId": "w_v07_18",
+    "toWorkId": "w_v07_19",
+    "kind": "genre_lineage",
+    "evidence": "同属韩愈杂说短章，一喻圣君贤臣相须一叹良马不遇"
+  },
+  {
+    "fromWorkId": "w_v07_18",
+    "toWorkId": "w_v07_17",
+    "kind": "echoes_motif",
+    "evidence": "俱托灵物龙麟设喻，反覆辨析明主与贤才的依存关系"
+  },
+  {
+    "fromWorkId": "w_v07_18",
+    "toWorkId": "w_v09_10",
+    "kind": "mentor_peer",
+    "evidence": "韩柳古文双壁互照，韩喻龙云相须柳叹奇石孤弃"
   },
   {
     "fromWorkId": "w_v07_19",

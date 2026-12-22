@@ -29,7 +29,9 @@
     place_zuiwengting: '醉翁亭',
     place_chibi: '黄州赤壁',
     place_yongzhou: '永州西山',
-    place_lanting: '绍兴兰亭'
+    place_lanting: '绍兴兰亭',
+    place_tengwangge: '滕王阁',
+    place_taohuayuan: '桃花源'
   };
 
   const CANONICAL_ROW1_IDS = [
