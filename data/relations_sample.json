@@ -2326,5 +2326,179 @@
     "toWorkId": "w_v04_14",
     "kind": "genre_lineage",
     "evidence": "与乐毅报燕王书同为千古至情书牍绝唱，悲愤沉郁而风骨凛然"
+  },
+  {
+    "fromWorkId": "w_v06_01",
+    "toWorkId": "w_v06_04",
+    "kind": "genre_lineage",
+    "evidence": "同为西汉帝王求贤名诏，高帝开创汉家招贤气度武帝再拓拔才之格"
+  },
+  {
+    "fromWorkId": "w_v06_01",
+    "toWorkId": "w_v05_04",
+    "kind": "same_event",
+    "evidence": "高帝定天下求贤共治，与司马迁高祖功臣侯年表同映西汉开国气象"
+  },
+  {
+    "fromWorkId": "w_v06_02",
+    "toWorkId": "w_v06_03",
+    "kind": "genre_lineage",
+    "evidence": "文景二帝诏书双璧，前议劝农赈民后饬二千石修职，共塑文景之治"
+  },
+  {
+    "fromWorkId": "w_v06_02",
+    "toWorkId": "w_v06_07",
+    "kind": "same_event",
+    "evidence": "文帝诏忧岁饥民困，正与晁错论贵粟疏重农入粟拜爵国策相表里"
+  },
+  {
+    "fromWorkId": "w_v06_03",
+    "toWorkId": "w_v06_01",
+    "kind": "genre_lineage",
+    "evidence": "承西汉诏令简劲平实文风，严斥贪污刻薄以廉平督责郡国守相"
+  },
+  {
+    "fromWorkId": "w_v06_04",
+    "toWorkId": "w_v07_19",
+    "kind": "echoes_motif",
+    "evidence": "武帝以泛驾之马喻非常奇才，正与韩愈杂说四千里马意象遥相呼应"
+  },
+  {
+    "fromWorkId": "w_v06_06",
+    "toWorkId": "w_guoqinlun",
+    "kind": "same_event",
+    "evidence": "同出贾谊宏阔政论手笔，过秦论鉴前朝速亡治安策痛陈汉室积弊"
+  },
+  {
+    "fromWorkId": "w_v06_06",
+    "toWorkId": "w_v10_18",
+    "kind": "responds_to",
+    "evidence": "贾谊痛哭流涕长太息陈政事，苏轼贾谊论则由此评其志大而量小"
+  },
+  {
+    "fromWorkId": "w_v06_07",
+    "toWorkId": "w_v10_19",
+    "kind": "responds_to",
+    "evidence": "晁错力陈贵五谷贱金玉富国策，苏轼晁错论亦评其才略与急切之失"
+  },
+  {
+    "fromWorkId": "w_v06_07",
+    "toWorkId": "w_v05_13",
+    "kind": "echoes_motif",
+    "evidence": "晁错主重农抑商贵粟防饥，与司马迁货殖列传序形成西汉经济思辨"
+  },
+  {
+    "fromWorkId": "w_v06_08",
+    "toWorkId": "w_v05_15",
+    "kind": "echoes_motif",
+    "evidence": "邹阳狱中援引古今悲愤自明，与司马迁报任安书共展西汉奇崛书风"
+  },
+  {
+    "fromWorkId": "w_v06_08",
+    "toWorkId": "w_v04_15",
+    "kind": "genre_lineage",
+    "evidence": "极善连类铺陈历史典故以成排山倒海气势，直承李斯谏逐客书笔法"
+  },
+  {
+    "fromWorkId": "w_v06_09",
+    "toWorkId": "w_v01_04",
+    "kind": "genre_lineage",
+    "evidence": "承先秦规谏游猎传统，司马相如以辞赋家委婉笔法讽汉武帝"
+  },
+  {
+    "fromWorkId": "w_v06_09",
+    "toWorkId": "w_v07_07",
+    "kind": "echoes_motif",
+    "evidence": "同规谏英主防微杜渐戒逸乐，司马相如谏游猎魏徵陈十思"
+  },
+  {
+    "fromWorkId": "w_v06_10",
+    "toWorkId": "w_v05_15",
+    "kind": "same_event",
+    "evidence": "司马迁因李陵之祸作报任安书，此篇托李陵答苏武互见悲凉"
+  },
+  {
+    "fromWorkId": "w_v06_10",
+    "toWorkId": "w_v07_01",
+    "kind": "genre_lineage",
+    "evidence": "悲凉跌宕、情辞并茂，与李密陈情表同为两汉六朝至情抒怀名篇"
+  },
+  {
+    "fromWorkId": "w_v06_11",
+    "toWorkId": "w_v05_10",
+    "kind": "echoes_motif",
+    "evidence": "路温舒力陈秦弊尚德缓刑，与司马迁酷吏列传序德礼为本思想一脉"
+  },
+  {
+    "fromWorkId": "w_v06_11",
+    "toWorkId": "w_v10_15",
+    "kind": "echoes_motif",
+    "evidence": "痛陈箠楚之下何求而不得，下启北宋苏轼刑赏忠厚之至论慎刑传统"
+  },
+  {
+    "fromWorkId": "w_v06_12",
+    "toWorkId": "w_v05_15",
+    "kind": "mentor_peer",
+    "evidence": "杨恽为司马迁外孙，报孙会宗书愤激奇崛酷肖外祖报任安书遗风"
+  },
+  {
+    "fromWorkId": "w_v06_12",
+    "toWorkId": "w_v07_03",
+    "kind": "echoes_motif",
+    "evidence": "同写退居田园南山种豆，杨恽怨愤牢骚而陶渊明归去来冲淡自适"
+  },
+  {
+    "fromWorkId": "w_v06_13",
+    "toWorkId": "w_v06_01",
+    "kind": "genre_lineage",
+    "evidence": "承西汉诏令简峻风骨，光武帝以有志者事竟成盛赞耿弇平齐奇功"
+  },
+  {
+    "fromWorkId": "w_v06_13",
+    "toWorkId": "w_v06_14",
+    "kind": "same_event",
+    "evidence": "同属东汉建武中兴名将史事，前见光武知人善任后见马援诫子修身"
+  },
+  {
+    "fromWorkId": "w_v06_14",
+    "toWorkId": "w_v03_18",
+    "kind": "echoes_motif",
+    "evidence": "马援以画虎不成反类狗戒子侄谨言慎行，与先秦儒家修身立教相通"
+  },
+  {
+    "fromWorkId": "w_v06_14",
+    "toWorkId": "w_v06_15",
+    "kind": "echoes_motif",
+    "evidence": "同为东汉末至三国名将家书与表疏，皆以恳切叮嘱寄托忠谨门风"
+  },
+  {
+    "fromWorkId": "w_v06_16",
+    "toWorkId": "w_v06_15",
+    "kind": "same_event",
+    "evidence": "前后出师表双璧辉映，前表叮咛治国后表力陈六难申鞠躬尽瘁之志"
+  },
+  {
+    "fromWorkId": "w_v06_16",
+    "toWorkId": "w_v04_14",
+    "kind": "echoes_motif",
+    "evidence": "汉贼不两立、鞠躬尽力死而后已，与乐毅报燕王书同昭千古孤忠"
+  },
+  {
+    "fromWorkId": "w_v06_06",
+    "toWorkId": "w_v06_07",
+    "kind": "same_event",
+    "evidence": "同为汉文帝朝贾晁政经疏议双璧，一痛陈大势一力主重农贵粟"
+  },
+  {
+    "fromWorkId": "w_v06_10",
+    "toWorkId": "w_v06_08",
+    "kind": "echoes_motif",
+    "evidence": "同展西汉忠贞见疑之悲慨，邹阳狱中辨诬李陵塞外泣诉苦衷"
+  },
+  {
+    "fromWorkId": "w_v06_12",
+    "toWorkId": "w_v06_08",
+    "kind": "genre_lineage",
+    "evidence": "同为西汉遭谗蒙祸愤激书牍名篇，辞气慷慨纵横直逼太史公"
   }
 ]

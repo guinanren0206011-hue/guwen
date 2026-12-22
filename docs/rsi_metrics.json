@@ -170,6 +170,20 @@
       "distilledToolsOrRules": [
         "data/philology_rules.json v1.6 (+1 char rule, +7 phrase rules, +2 non-BMP whitelist entries, regressed cleanly across all 208 works)"
       ]
+    },
+    {
+      "batchId": "batch_vol_06",
+      "volumeId": "vol_06",
+      "worksAdded": 14,
+      "totalWorks": 222,
+      "keyFindings": [
+        "Completed Volume 6 (16/16) spanning Western/Eastern Han edicts, memorials, personal letters, and Zhuge Liang's Hou Chushi Biao, achieving 100.0% (222/222) completion across all 12 canonical volumes of Guwen Guanzhi.",
+        "v1.6 philology rules auto-cleaned 㫖->旨 during --fetch-volume 6 with zero anchor errors, and --merge-volume 6 merged 14 works cleanly on first attempt.",
+        "Distilled 8 final rules (𢇍->绝, 秪->祇, 邱墓->丘墓, 邱墟->丘墟, 忼慨->慷慨, 帷廧->帷墙, 壄兽->野兽, 家絫千金->家累千金) and whitelisted Hanshu classical char 𨂂."
+      ],
+      "distilledToolsOrRules": [
+        "data/philology_rules.json v1.7 (+2 char rules, +6 phrase rules, +1 non-BMP whitelist entry, regressed cleanly across the complete 222/222 canon)"
+      ]
     }
   ]
 }
