@@ -2014,5 +2014,155 @@
     "toWorkId": "w_v03_08",
     "kind": "echoes_motif",
     "evidence": "同涉晋国卿大夫家室兴衰警鉴，叔向贺贫戒奢张老美轮美奂寓善祷"
+  },
+  {
+    "fromWorkId": "w_v04_01",
+    "toWorkId": "w_v04_03",
+    "kind": "genre_lineage",
+    "evidence": "同为纵横家说秦名篇，苏秦写世态炎凉范雎陈远交近攻"
+  },
+  {
+    "fromWorkId": "w_v04_01",
+    "toWorkId": "w_v04_10",
+    "kind": "echoes_motif",
+    "evidence": "苏秦佩印炫贵鲁仲连辞金归隐，同展战国游士截然相反之出处气象"
+  },
+  {
+    "fromWorkId": "w_v04_02",
+    "toWorkId": "w_v04_15",
+    "kind": "same_event",
+    "evidence": "同关涉秦国统一霸业国策，司马错主先取巴蜀李斯谏广纳客卿"
+  },
+  {
+    "fromWorkId": "w_v04_02",
+    "toWorkId": "w_v04_03",
+    "kind": "same_event",
+    "evidence": "同记秦廷战略大辩论，前定富国广地取蜀之策后立远交近攻之略"
+  },
+  {
+    "fromWorkId": "w_v04_03",
+    "toWorkId": "w_v04_15",
+    "kind": "echoes_motif",
+    "evidence": "范雎以客卿入秦论大计，正为李斯谏逐客书所盛称秦用客卿之典例"
+  },
+  {
+    "fromWorkId": "w_v04_05",
+    "toWorkId": "w_v04_07",
+    "kind": "echoes_motif",
+    "evidence": "同显战国齐赵士人尊士重民气节，颜斶论士贵王贱威后言民为君本"
+  },
+  {
+    "fromWorkId": "w_v04_05",
+    "toWorkId": "w_v04_10",
+    "kind": "echoes_motif",
+    "evidence": "同彰战国高士不屈权贵风骨，颜斶晚食当肉鲁仲连义不帝秦"
+  },
+  {
+    "fromWorkId": "w_v04_06",
+    "toWorkId": "w_v11_18",
+    "kind": "responds_to",
+    "evidence": "极写冯煖市义与三窟之智，王安石读孟尝君传反笔批其非真得士"
+  },
+  {
+    "fromWorkId": "w_v04_06",
+    "toWorkId": "w_v04_12",
+    "kind": "echoes_motif",
+    "evidence": "同记战国养士礼贤佳话，孟尝君得冯煖收人心信陵君听唐雎戒矜功"
+  },
+  {
+    "fromWorkId": "w_v04_07",
+    "toWorkId": "w_v01_07",
+    "kind": "echoes_motif",
+    "evidence": "承季梁民为神主思想，赵威后问岁问民而后问王，立先秦民本名辞"
+  },
+  {
+    "fromWorkId": "w_v04_08",
+    "toWorkId": "w_v04_04",
+    "kind": "genre_lineage",
+    "evidence": "同以层层设喻婉转讽谏，邹忌由比美入政庄辛借蜻蛉黄雀警楚襄王"
+  },
+  {
+    "fromWorkId": "w_v04_08",
+    "toWorkId": "w_v04_09",
+    "kind": "echoes_motif",
+    "evidence": "同展战国策士以家常情理与生动寓言化解君主执迷之说辞艺术"
+  },
+  {
+    "fromWorkId": "w_v04_09",
+    "toWorkId": "w_v04_04",
+    "kind": "genre_lineage",
+    "evidence": "与邹忌并称战国讽谏双绝，触詟以父母爱子计深远巧折赵太后"
+  },
+  {
+    "fromWorkId": "w_v04_10",
+    "toWorkId": "w_v12_11",
+    "kind": "same_event",
+    "evidence": "同涉秦围邯郸赵国危局，鲁仲连以雄辞折辛垣衍信陵君窃符救赵"
+  },
+  {
+    "fromWorkId": "w_v04_10",
+    "toWorkId": "w_v04_13",
+    "kind": "echoes_motif",
+    "evidence": "同以浩然正气慑服暴秦威逼，鲁仲连耻帝秦唐雎挺剑抗秦王"
+  },
+  {
+    "fromWorkId": "w_v04_11",
+    "toWorkId": "w_v04_08",
+    "kind": "echoes_motif",
+    "evidence": "同警人君沉溺声色美味亡国，鲁共公以四事择言讽梁王庄辛谏襄王"
+  },
+  {
+    "fromWorkId": "w_v04_11",
+    "toWorkId": "w_v03_07",
+    "kind": "echoes_motif",
+    "evidence": "同发宴安鸩毒之戒，敬姜论劳逸鲁共公历数酒色台榭亡国之鉴"
+  },
+  {
+    "fromWorkId": "w_v04_12",
+    "toWorkId": "w_v12_11",
+    "kind": "same_event",
+    "evidence": "同写魏信陵君救赵后事，唐雎劝其忘己德于人唐顺之评其救赵功过"
+  },
+  {
+    "fromWorkId": "w_v04_13",
+    "toWorkId": "w_v02_03",
+    "kind": "genre_lineage",
+    "evidence": "承春秋齐国佐不辱命传统，唐雎以布衣之怒针锋相对折服骄横秦王"
+  },
+  {
+    "fromWorkId": "w_v04_13",
+    "toWorkId": "w_v12_16",
+    "kind": "echoes_motif",
+    "evidence": "同展弱国使臣赴虎狼秦廷以必死之气抗暴，唐雎与蔺相如气节相映"
+  },
+  {
+    "fromWorkId": "w_v04_14",
+    "toWorkId": "w_v06_15",
+    "kind": "genre_lineage",
+    "evidence": "忠厚悱恻而义正辞严，与诸葛亮出师表并称千古忠臣表书绝唱"
+  },
+  {
+    "fromWorkId": "w_v04_14",
+    "toWorkId": "w_v04_06",
+    "kind": "same_event",
+    "evidence": "乐毅率五国破齐七十余城，与田文时代齐燕消长史事前后呼应"
+  },
+  {
+    "fromWorkId": "w_v04_16",
+    "toWorkId": "w_v07_03",
+    "kind": "echoes_motif",
+    "evidence": "屈原借问卜抒宁廉洁不随俗之志，下启陶渊明归去来守洁情操"
+  },
+  {
+    "fromWorkId": "w_v04_16",
+    "toWorkId": "w_v04_17",
+    "kind": "mentor_peer",
+    "evidence": "屈宋并称楚辞双璧，屈原卜居严辨清浊宋玉对问叹曲高和寡"
+  },
+  {
+    "fromWorkId": "w_v04_17",
+    "toWorkId": "w_v11_15",
+    "kind": "echoes_motif",
+    "evidence": "宋玉以阳春白雪与鲲鹏自况，与快哉亭记所引宋玉风赋同源"
   }
 ]

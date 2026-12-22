@@ -142,6 +142,20 @@
         "data/philology_rules.json v1.4 (+4 char rules, +2 fetch-time stray-bracket auto-strips, +2 CJK Ext-A whitelist entries, regressed cleanly across all 179 works)",
         "js/guwen/graph.js (buildEgoLayout dense 1-hop ring auto-compaction for hubs with >=9 neighbors, preventing box overlap at 179..222 scale)"
       ]
+    },
+    {
+      "batchId": "batch_vol_04",
+      "volumeId": "vol_04",
+      "worksAdded": 15,
+      "totalWorks": 194,
+      "keyFindings": [
+        "Completed Volume 4 (17/17) covering Zhanguoce, Li Si, Qu Yuan, and Song Yu, reaching 87.4% (194/222) with 10/12 volumes complete (only Han prose Vols 5 and 6 remain).",
+        "v1.4 philology rules automatically pre-cleaned 5 variants during --fetch-volume 4 (羇->羁, 㫖->旨, 䇲->策 x3) with zero anchor errors.",
+        "Distilled 15 new Vol 4 normalizations (㛮->嫂, 㤖->懦, 䖟->虻, 䔖->菱, 㔋->刬, 蚉->蚊, 醎->咸, 鷃->鴳, 流征->流徵, 甯台->宁台, 甯力不胜->宁力不胜, 蓟邱->蓟丘, 魏安釐王->魏安厘王, 吴巿->吴市, 崐仑->昆仑) and whitelisted GB18030 char 𫏋."
+      ],
+      "distilledToolsOrRules": [
+        "data/philology_rules.json v1.5 (+8 char rules, +7 phrase rules, +1 GB18030 non-BMP whitelist entry, regressed cleanly across all 194 works)"
+      ]
     }
   ]
 }
