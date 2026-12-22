@@ -560,6 +560,187 @@
     );
   }
 
+  function formatParaRangeLabel(range) {
+    if (!Array.isArray(range) || range.length !== 2) return '';
+    const start = Number(range[0]);
+    const end = Number(range[1]);
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end < start) return '';
+    if (start === end) return `第${start + 1}段`;
+    return `第${start + 1}至${end + 1}段`;
+  }
+
+  function renderCritiquePanel(work, options) {
+    const compact = Boolean(options && options.compact);
+    const hydrated = isWorkHydrated(work) && (Array.isArray(work.skeleton) || (work.critique && typeof work.critique === 'object'));
+    if (!hydrated) {
+      ensureWorkHydrated(work.id);
+      return (
+        `<div class="critique-panel${compact ? ' is-compact' : ''}">` +
+        `<div class="info-card-block">` +
+        `<h3 class="info-card-heading">章法评点</h3>` +
+        `<div class="prose-loading">正在展卷《${esc(work.title)}》章法与评点…</div>` +
+        `</div>` +
+        `</div>`
+      );
+    }
+
+    const critique = work.critique && typeof work.critique === 'object' && !Array.isArray(work.critique)
+      ? work.critique
+      : null;
+    const hasDeepCritique = Boolean(
+      critique &&
+      typeof critique.thesis === 'string' &&
+      critique.thesis.trim() &&
+      Array.isArray(critique.moves) &&
+      critique.moves.length > 0
+    );
+
+    const wuBlockHtml =
+      critique && typeof critique.wuOriginal === 'string' && critique.wuOriginal.trim()
+        ? `<blockquote class="critique-wu-box">` +
+          `<div class="critique-wu-source">清·吴楚材、吴调侯原评</div>` +
+          `<p class="critique-wu-text">${esc(critique.wuOriginal)}</p>` +
+          `</blockquote>`
+        : '';
+
+    const editorNoteCardHtml = work.editorNote
+      ? `<div class="critique-card critique-editor-card">` +
+        `<div class="critique-kicker">编者按</div>` +
+        `<p class="editor-note-text is-flush">${esc(work.editorNote)}</p>` +
+        `</div>`
+      : '';
+
+    if (!hasDeepCritique) {
+      const legacySkeletonHtml = Array.isArray(work.skeleton) && work.skeleton.length > 0
+        ? `<div class="info-card-block">` +
+          `<h3 class="info-card-heading">章法脉络（${esc(work.skeleton.length)} 层推进）</h3>` +
+          `<ol class="skeleton-list">` +
+          work.skeleton
+            .map(
+              (step, idx) =>
+                `<li class="skeleton-step">` +
+                `<span class="skeleton-num">${esc(CN_NUMERALS[idx] || String(idx + 1))}</span>` +
+                `<span class="skeleton-text">${esc(step)}</span>` +
+                `</li>`
+            )
+            .join('') +
+          `</ol>` +
+          `</div>`
+        : '';
+
+      const legacyWuCardHtml = wuBlockHtml
+        ? `<div class="critique-card critique-refs-box">` +
+          `<div class="critique-kicker">历代评点</div>` +
+          wuBlockHtml +
+          `</div>`
+        : '';
+
+      return (
+        `<div class="critique-panel${compact ? ' is-compact' : ''}">` +
+        legacySkeletonHtml +
+        legacyWuCardHtml +
+        editorNoteCardHtml +
+        `</div>`
+      );
+    }
+
+    const thesisCardHtml =
+      `<div class="critique-card critique-thesis-box">` +
+      `<div class="critique-kicker">立意主脑与文眼</div>` +
+      `<p class="critique-thesis-text">${esc(critique.thesis)}</p>` +
+      `</div>`;
+
+    const movesHtml = critique.moves
+      .map((move, idx) => {
+        const range = Array.isArray(move.paragraphRange) ? move.paragraphRange : [0, 0];
+        const startIdx = Number.isInteger(range[0]) ? range[0] : 0;
+        const endIdx = Number.isInteger(range[1]) ? range[1] : startIdx;
+        const rangeLabel = formatParaRangeLabel([startIdx, endIdx]);
+        return (
+          `<button type="button" class="critique-move-btn" data-action="jump-para-range" data-para-start="${esc(startIdx)}" data-para-end="${esc(endIdx)}">` +
+          `<div class="critique-move-head">` +
+          `<span class="critique-stage-num">${esc(CN_NUMERALS[idx] || String(idx + 1))}</span>` +
+          `<span class="critique-tech-tag">${esc(move.technique)}</span>` +
+          (rangeLabel ? `<span class="critique-range-badge">${esc(rangeLabel)}</span>` : '') +
+          `</div>` +
+          `<p class="critique-move-analysis">${esc(move.analysis)}</p>` +
+          `</button>`
+        );
+      })
+      .join('');
+
+    const movesCardHtml =
+      `<div class="critique-card critique-moves-card">` +
+      `<div class="critique-kicker">` +
+      `<span>章法机枢</span>` +
+      `<span class="critique-kicker-hint">点击定位正文段落</span>` +
+      `</div>` +
+      `<div class="critique-moves-list">${movesHtml}</div>` +
+      `</div>`;
+
+    const craftCardHtml =
+      typeof critique.genreCraft === 'string' && critique.genreCraft.trim()
+        ? `<div class="critique-card">` +
+          `<div class="critique-kicker">文体与声气</div>` +
+          `<p class="critique-craft-text">${esc(critique.genreCraft)}</p>` +
+          `</div>`
+        : '';
+
+    const classicalRefs = Array.isArray(critique.classicalRefs)
+      ? critique.classicalRefs.filter((r) => r && r.critic && r.source && r.point)
+      : [];
+    const classicalListHtml =
+      classicalRefs.length > 0
+        ? `<div class="critique-classical-list">` +
+          classicalRefs
+            .map(
+              (ref) =>
+                `<div class="critique-classical-item">` +
+                `<div class="critique-ref-badge">${esc(ref.critic)} · ${esc(ref.source)}</div>` +
+                `<p class="critique-ref-point">${esc(ref.point)}</p>` +
+                `</div>`
+            )
+            .join('') +
+          `</div>`
+        : '';
+
+    const refsCardHtml =
+      wuBlockHtml || classicalListHtml
+        ? `<div class="critique-card critique-refs-box">` +
+          `<div class="critique-kicker">历代评点</div>` +
+          wuBlockHtml +
+          classicalListHtml +
+          `</div>`
+        : '';
+
+    const hasFrontier = typeof critique.frontierLens === 'string' && critique.frontierLens.trim();
+    const hasReading = typeof critique.furtherReading === 'string' && critique.furtherReading.trim();
+    const frontierCardHtml =
+      hasFrontier || hasReading
+        ? `<div class="critique-card critique-frontier-box">` +
+          `<div class="critique-kicker">深读切口与延伸书目</div>` +
+          (hasFrontier ? `<p class="critique-frontier-text">${esc(critique.frontierLens)}</p>` : '') +
+          (hasReading
+            ? `<div class="critique-reading-row">` +
+              `<span class="critique-reading-label">延伸书目</span>` +
+              `<span class="critique-reading-text">${esc(critique.furtherReading)}</span>` +
+              `</div>`
+            : '') +
+          `</div>`
+        : '';
+
+    return (
+      `<div class="critique-panel${compact ? ' is-compact' : ''}">` +
+      thesisCardHtml +
+      movesCardHtml +
+      craftCardHtml +
+      refsCardHtml +
+      frontierCardHtml +
+      editorNoteCardHtml +
+      `</div>`
+    );
+  }
+
   function renderReadStudioPanel(work) {
     if (state.studioTab === 'graph') {
       const ego = state.index.getEgoGraph(work.id, { depth: state.egoDepth });
@@ -699,34 +880,7 @@
     const topics = work.topicIds.map((id) => tax.topics[id]).filter(Boolean);
     const anth = state.anthologyByWorkId[work.id];
 
-    const hydrated = isWorkHydrated(work) && Array.isArray(work.skeleton);
-    if (!hydrated) {
-      ensureWorkHydrated(work.id);
-    }
-
-    const skeletonSectionHtml = hydrated
-      ? `<div class="info-card-block">` +
-        `<h3 class="info-card-heading">章法骨架（${esc(work.skeleton.length)} 层推进）</h3>` +
-        `<ol class="skeleton-list">` +
-        work.skeleton
-          .map(
-            (step, idx) =>
-              `<li class="skeleton-step">` +
-              `<span class="skeleton-num">${esc(CN_NUMERALS[idx] || String(idx + 1))}</span>` +
-              `<span class="skeleton-text">${esc(step)}</span>` +
-              `</li>`
-          )
-          .join('') +
-        `</ol>` +
-        `</div>` +
-        `<div class="info-card-block">` +
-        `<h3 class="info-card-heading">编者按</h3>` +
-        `<p class="editor-note-text is-flush">${esc(work.editorNote)}</p>` +
-        `</div>`
-      : `<div class="info-card-block">` +
-        `<h3 class="info-card-heading">章法骨架与编者按</h3>` +
-        `<div class="prose-loading">正在展卷《${esc(work.title)}》正文与注译…</div>` +
-        `</div>`;
+    const critiqueSectionHtml = renderCritiquePanel(work, { compact: false });
 
     const taxPills = [
       { k: '朝代', v: dynasty ? `${dynasty.label}（${dynasty.span}）` : work.dynastyId },
@@ -759,7 +913,7 @@
 
     return (
       `<div class="studio-panel scroll-pane">` +
-      skeletonSectionHtml +
+      critiqueSectionHtml +
       `<div class="info-card-block">` +
       `<h3 class="info-card-heading">多维类目</h3>` +
       `<div class="tax-pill-group">${taxPills}</div>` +
@@ -935,7 +1089,7 @@
       `<div class="studio-tabs" role="tablist">` +
       `<button type="button" class="studio-tab-btn${state.studioTab === 'graph' ? ' is-active' : ''}" data-action="set-studio-tab" data-tab="graph" role="tab">局部导图</button>` +
       `<button type="button" class="studio-tab-btn${state.studioTab === 'places' ? ' is-active' : ''}" data-action="set-studio-tab" data-tab="places" role="tab">山川风物</button>` +
-      `<button type="button" class="studio-tab-btn${state.studioTab === 'skeleton' ? ' is-active' : ''}" data-action="set-studio-tab" data-tab="skeleton" role="tab">章法骨架</button>` +
+      `<button type="button" class="studio-tab-btn${state.studioTab === 'skeleton' ? ' is-active' : ''}" data-action="set-studio-tab" data-tab="skeleton" role="tab">章法评点</button>` +
       `</div>` +
       renderReadStudioPanel(activeWork) +
       `</aside>` +
@@ -1155,27 +1309,9 @@
       })
       .join('');
 
-    if (state.showSkeletonAtlas && (!isWorkHydrated(activeWork) || !Array.isArray(activeWork.skeleton))) {
-      ensureWorkHydrated(activeWork.id);
-    }
-
     const skeletonDrawer = state.showSkeletonAtlas
-      ? `<section class="editorial-drawer">` +
-        `<div class="editorial-section-label">章法骨架与编者按</div>` +
-        (isWorkHydrated(activeWork) && Array.isArray(activeWork.skeleton)
-          ? `<p class="editor-note-text">${esc(activeWork.editorNote)}</p>` +
-            `<ol class="skeleton-list">` +
-            activeWork.skeleton
-              .map(
-                (step, idx) =>
-                  `<li class="skeleton-step">` +
-                  `<span class="skeleton-num">${esc(CN_NUMERALS[idx] || String(idx + 1))}</span>` +
-                  `<span class="skeleton-text">${esc(step)}</span>` +
-                  `</li>`
-              )
-              .join('') +
-            `</ol>`
-          : `<div class="prose-loading">正在展卷《${esc(activeWork.title)}》正文与注译…</div>`) +
+      ? `<section class="editorial-drawer critique-atlas-drawer" aria-label="章法评点">` +
+        renderCritiquePanel(activeWork, { compact: true }) +
         `</section>`
       : '';
 
@@ -1266,7 +1402,7 @@
       `<div class="atlas-sheet-toolbar">` +
       `<div class="toolbar-group">` +
       `<button type="button" class="toggle-chip${state.showTranslation ? ' is-on' : ''}" data-action="toggle-translation">今译</button>` +
-      `<button type="button" class="toggle-chip is-indigo${state.showSkeletonAtlas ? ' is-on' : ''}" data-action="toggle-skeleton-atlas">章法骨架</button>` +
+      `<button type="button" class="toggle-chip is-indigo${state.showSkeletonAtlas ? ' is-on' : ''}" data-action="toggle-skeleton-atlas">章法评点</button>` +
       `<button type="button" class="toggle-chip is-indigo${state.showQuotesAtlas ? ' is-on' : ''}" data-action="toggle-quotes-atlas">名句锚点</button>` +
       `<button type="button" class="toggle-chip is-action-accent" data-action="open-in-read">进入善本精读</button>` +
       `</div>` +
@@ -1442,19 +1578,40 @@
     }
   }
 
-  function jumpToQuoteParagraph(paraIndex) {
+  function jumpToParagraphRange(startIdx, endIdx, highlightClass) {
     closeGloss();
-    const target = document.querySelector(`.prose-para-block[data-para-index="${paraIndex}"]`);
-    if (!target) return;
-    document.querySelectorAll('.prose-para-block.is-quote-highlighted').forEach((el) => {
-      el.classList.remove('is-quote-highlighted');
-    });
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    target.classList.add('is-quote-highlighted');
+    const from = Math.min(startIdx, endIdx);
+    const to = Math.max(startIdx, endIdx);
+    const cls = highlightClass || 'is-move-highlighted';
+
+    document
+      .querySelectorAll('.prose-para-block.is-quote-highlighted, .prose-para-block.is-move-highlighted')
+      .forEach((el) => {
+        el.classList.remove('is-quote-highlighted', 'is-move-highlighted');
+      });
+
+    const targets = [];
+    for (let i = from; i <= to; i += 1) {
+      const node = document.querySelector(`.prose-para-block[data-para-index="${i}"]`);
+      if (node) targets.push(node);
+    }
+    if (targets.length === 0) return;
+
+    targets[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    for (const node of targets) {
+      node.classList.add(cls);
+    }
+
     if (highlightTimer) clearTimeout(highlightTimer);
     highlightTimer = setTimeout(() => {
-      target.classList.remove('is-quote-highlighted');
-    }, 2400);
+      for (const node of targets) {
+        node.classList.remove(cls);
+      }
+    }, 2800);
+  }
+
+  function jumpToQuoteParagraph(paraIndex) {
+    jumpToParagraphRange(paraIndex, paraIndex, 'is-quote-highlighted');
   }
 
   function switchView(nextView) {
@@ -1587,6 +1744,15 @@
       const pIdx = Number(target.getAttribute('data-para-index'));
       if (Number.isInteger(pIdx)) {
         jumpToQuoteParagraph(pIdx);
+      }
+      return;
+    }
+
+    if (action === 'jump-para-range') {
+      const startIdx = Number(target.getAttribute('data-para-start'));
+      const endIdx = Number(target.getAttribute('data-para-end'));
+      if (Number.isInteger(startIdx) && Number.isInteger(endIdx)) {
+        jumpToParagraphRange(startIdx, endIdx, 'is-move-highlighted');
       }
       return;
     }

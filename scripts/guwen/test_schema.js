@@ -508,4 +508,171 @@ runTest('validateCorpusDir checks disk presence and 150 KB cap for place media',
   }
 });
 
+runTest('validates full and partial work.critique objects cleanly', () => {
+  const bundle = makeValidBundle();
+  bundle.works[0].critique = {
+    wuOriginal: '范文正公以天下为己任，记楼而直写先忧后乐，气象阔大。',
+    thesis: '全文以“览物之情，得无异乎”为枢纽，破迁客悲喜而立古仁人忧乐主脑。',
+    moves: [
+      {
+        paragraphRange: [0, 0],
+        technique: '叙事起兴',
+        analysis: '先叙滕子京重修岳阳楼缘起，以简洁叙事蓄势伏脉。'
+      },
+      {
+        paragraphRange: [1, 1],
+        technique: '卒章显志',
+        analysis: '直出先天下之忧而忧、后天下之乐而乐，收束全篇并升华主旨。'
+      }
+    ],
+    genreCraft: '破传统亭台记只叙兴建游观之常格，以骈散兼行铸就议论化记体典范。',
+    classicalRefs: [
+      {
+        critic: '尹洙',
+        source: '与范仲淹书评',
+        point: '盛赞此记以传奇笔法出议论，开宋文新境。'
+      }
+    ],
+    frontierLens: '可结合庆历新政受挫后的政治语境，考察士大夫公共伦理的文体建构。',
+    furtherReading: '参读欧阳修《醉翁亭记》、苏辙《黄州快哉亭记》互校北宋亭台记传统。'
+  };
+  bundle.works[1].critique = {
+    wuOriginal: '以主客问答破贬谪郁结，水月之喻曲尽理趣。'
+  };
+
+  const res = validateCorpus(bundle);
+  assert.strictEqual(res.ok, true, res.errors.join('; '));
+});
+
+runTest('rejects malformed work.critique fields, out-of-bounds moves, invalid technique, and bad classicalRefs', () => {
+  const bundle = makeValidBundle();
+  bundle.works[0].critique = {
+    wuOriginal: '   ',
+    thesis: '',
+    moves: [
+      {
+        paragraphRange: [1, 0],
+        technique: '',
+        analysis: '起始段大于结束段且技法为空。'
+      },
+      {
+        paragraphRange: [0, 2],
+        technique: '一字',
+        analysis: '   '
+      }
+    ],
+    genreCraft: '',
+    classicalRefs: [
+      {
+        critic: '金圣叹',
+        source: '',
+        point: '缺少出处字段。'
+      },
+      {
+        critic: '',
+        source: '古文评点',
+        point: '缺少评点家字段。'
+      },
+      {
+        critic: '方苞',
+        source: '古文约选',
+        point: ''
+      },
+      {
+        critic: '姚鼐',
+        source: '古文辞类纂',
+        point: '超出三条上限。'
+      }
+    ],
+    frontierLens: ' ',
+    furtherReading: ''
+  };
+  bundle.works[1].critique = 'not-an-object';
+  bundle.works[2].critique = {
+    moves: [
+      {
+        paragraphRange: [0, 0],
+        technique: '这是一个超过十个字的超长技法名称',
+        analysis: '仅有一条机枢且技法名超长。'
+      }
+    ]
+  };
+
+  const res = validateCorpus(bundle);
+  assert.strictEqual(res.ok, false);
+  const joined = res.errors.join('\n');
+  assert.match(joined, /critique\.wuOriginal must be a non-empty string/);
+  assert.match(joined, /critique\.thesis must be a non-empty string/);
+  assert.match(joined, /critique\.moves\[0\]\.paragraphRange/);
+  assert.match(joined, /critique\.moves\[0\]\.technique must be a non-empty string/);
+  assert.match(joined, /critique\.moves\[1\]\.paragraphRange/);
+  assert.match(joined, /critique\.moves\[1\]\.analysis must be a non-empty string/);
+  assert.match(joined, /critique\.genreCraft must be a non-empty string/);
+  assert.match(joined, /critique\.classicalRefs must be an array of 0 to 3 objects/);
+  assert.match(joined, /critique\.frontierLens must be a non-empty string/);
+  assert.match(joined, /critique\.furtherReading must be a non-empty string/);
+  assert.match(joined, /works\[1\]\.critique must be a plain object/);
+  assert.match(joined, /works\[2\]\.critique\.moves must be an array of 2 to 7 objects/);
+
+  // Also test malformed classicalRefs item fields when array length is within 0..3
+  const refBundle = makeValidBundle();
+  refBundle.works[0].critique = {
+    classicalRefs: [
+      { critic: '林纾', source: '', point: '缺失来源' },
+      { critic: '吴汝纶', source: '古文辞类纂点勘', point: '  ' }
+    ]
+  };
+  const refRes = validateCorpus(refBundle);
+  assert.strictEqual(refRes.ok, false);
+  const refJoined = refRes.errors.join('\n');
+  assert.match(refJoined, /classicalRefs\[0\]\.source/);
+  assert.match(refJoined, /classicalRefs\[1\]\.point/);
+
+  // Also test overlong technique when moves length is valid (2)
+  const techBundle = makeValidBundle();
+  techBundle.works[0].critique = {
+    moves: [
+      { paragraphRange: [0, 0], technique: '单', analysis: '技法名不足两字。' },
+      { paragraphRange: [1, 1], technique: '一二三四五六七八九十一', analysis: '技法名超过十字。' }
+    ]
+  };
+  const techRes = validateCorpus(techBundle);
+  assert.strictEqual(techRes.ok, false);
+  assert.match(techRes.errors.join('\n'), /moves\[0\]\.technique must be 2 to 10 characters/);
+  assert.match(techRes.errors.join('\n'), /moves\[1\]\.technique must be 2 to 10 characters/);
+});
+
+runTest('hydrateWorks attaches critique onto slim works and updates search index', () => {
+  const fullBundle = makeValidBundle();
+  const critiqueObj = {
+    wuOriginal: '吴氏原评：篇法奇峭，气象宏阔。',
+    thesis: '以双峰对峙见先忧后乐之主脑。',
+    moves: [
+      { paragraphRange: [0, 0], technique: '蓄势伏脉', analysis: '首段由贬谪重修起笔，暗伏全文议论线索。' },
+      { paragraphRange: [1, 1], technique: '双峰对峙', analysis: '由阴晴二境翻出古仁人之心，点明全篇主旨。' }
+    ],
+    genreCraft: '骈散相间，音节铿锵。',
+    classicalRefs: [],
+    frontierLens: '可联系宋代士大夫政治文化史细读。',
+    furtherReading: '参读清吴楚材《古文观止》卷九评点。'
+  };
+  fullBundle.works[0].critique = critiqueObj;
+
+  const slimBundle = clone(fullBundle);
+  delete slimBundle.works[0].editorNote;
+  delete slimBundle.works[0].skeleton;
+  delete slimBundle.works[0].paragraphs;
+  delete slimBundle.works[0].critique;
+
+  const index = buildCorpusIndex(slimBundle);
+  assert.strictEqual(index.worksById.yueyanglou_ji.critique, undefined);
+
+  const count = index.hydrateWorks([fullBundle.works[0]]);
+  assert.strictEqual(count, 1);
+  assert.deepStrictEqual(index.worksById.yueyanglou_ji.critique, critiqueObj);
+
+  const searchHits = index.filterWorks({ query: '双峰对峙' });
+  assert.deepStrictEqual(searchHits.map((w) => w.id), ['yueyanglou_ji']);
+});
+
 console.log('ALL SCHEMA TESTS PASSED');

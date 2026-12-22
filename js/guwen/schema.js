@@ -383,6 +383,89 @@
             }
           });
         }
+
+        if (work.critique !== undefined) {
+          const cPrefix = `${prefix}.critique`;
+          if (!isPlainObject(work.critique)) {
+            errors.push(`${cPrefix} must be a plain object`);
+          } else {
+            const critique = work.critique;
+            if (critique.wuOriginal !== undefined && !isNonEmptyString(critique.wuOriginal)) {
+              errors.push(`${cPrefix}.wuOriginal must be a non-empty string`);
+            }
+            if (critique.thesis !== undefined && !isNonEmptyString(critique.thesis)) {
+              errors.push(`${cPrefix}.thesis must be a non-empty string`);
+            }
+            if (critique.moves !== undefined) {
+              if (!Array.isArray(critique.moves) || critique.moves.length < 2 || critique.moves.length > 7) {
+                errors.push(`${cPrefix}.moves must be an array of 2 to 7 objects`);
+              } else {
+                critique.moves.forEach((move, mIdx) => {
+                  const mPrefix = `${cPrefix}.moves[${mIdx}]`;
+                  if (!isPlainObject(move)) {
+                    errors.push(`${mPrefix} must be an object`);
+                    return;
+                  }
+                  if (
+                    !Array.isArray(move.paragraphRange) ||
+                    move.paragraphRange.length !== 2 ||
+                    !Number.isInteger(move.paragraphRange[0]) ||
+                    !Number.isInteger(move.paragraphRange[1]) ||
+                    move.paragraphRange[0] < 0 ||
+                    move.paragraphRange[0] > move.paragraphRange[1] ||
+                    move.paragraphRange[1] >= paragraphCount
+                  ) {
+                    errors.push(
+                      `${mPrefix}.paragraphRange (${JSON.stringify(move.paragraphRange)}) must be [startIdx, endIdx] within 0..${paragraphCount - 1}`
+                    );
+                  }
+                  if (!isNonEmptyString(move.technique)) {
+                    errors.push(`${mPrefix}.technique must be a non-empty string`);
+                  } else {
+                    const techLen = Array.from(move.technique.trim()).length;
+                    if (techLen < 2 || techLen > 10) {
+                      errors.push(`${mPrefix}.technique must be 2 to 10 characters (got ${techLen})`);
+                    }
+                  }
+                  if (!isNonEmptyString(move.analysis)) {
+                    errors.push(`${mPrefix}.analysis must be a non-empty string`);
+                  }
+                });
+              }
+            }
+            if (critique.genreCraft !== undefined && !isNonEmptyString(critique.genreCraft)) {
+              errors.push(`${cPrefix}.genreCraft must be a non-empty string`);
+            }
+            if (critique.classicalRefs !== undefined) {
+              if (!Array.isArray(critique.classicalRefs) || critique.classicalRefs.length > 3) {
+                errors.push(`${cPrefix}.classicalRefs must be an array of 0 to 3 objects`);
+              } else {
+                critique.classicalRefs.forEach((ref, rIdx) => {
+                  const rPrefix = `${cPrefix}.classicalRefs[${rIdx}]`;
+                  if (!isPlainObject(ref)) {
+                    errors.push(`${rPrefix} must be an object`);
+                    return;
+                  }
+                  if (!isNonEmptyString(ref.critic)) {
+                    errors.push(`${rPrefix}.critic must be a non-empty string`);
+                  }
+                  if (!isNonEmptyString(ref.source)) {
+                    errors.push(`${rPrefix}.source must be a non-empty string`);
+                  }
+                  if (!isNonEmptyString(ref.point)) {
+                    errors.push(`${rPrefix}.point must be a non-empty string`);
+                  }
+                });
+              }
+            }
+            if (critique.frontierLens !== undefined && !isNonEmptyString(critique.frontierLens)) {
+              errors.push(`${cPrefix}.frontierLens must be a non-empty string`);
+            }
+            if (critique.furtherReading !== undefined && !isNonEmptyString(critique.furtherReading)) {
+              errors.push(`${cPrefix}.furtherReading must be a non-empty string`);
+            }
+          }
+        }
       });
     }
 
@@ -549,6 +632,27 @@
         }
         if (p && p.translation) {
           parts.push(p.translation);
+        }
+      }
+    }
+    if (isPlainObject(work.critique)) {
+      const c = work.critique;
+      if (typeof c.wuOriginal === 'string') parts.push(c.wuOriginal);
+      if (typeof c.thesis === 'string') parts.push(c.thesis);
+      if (typeof c.genreCraft === 'string') parts.push(c.genreCraft);
+      if (typeof c.frontierLens === 'string') parts.push(c.frontierLens);
+      if (typeof c.furtherReading === 'string') parts.push(c.furtherReading);
+      if (Array.isArray(c.moves)) {
+        for (const m of c.moves) {
+          if (m && typeof m.technique === 'string') parts.push(m.technique);
+          if (m && typeof m.analysis === 'string') parts.push(m.analysis);
+        }
+      }
+      if (Array.isArray(c.classicalRefs)) {
+        for (const r of c.classicalRefs) {
+          if (r && typeof r.critic === 'string') parts.push(r.critic);
+          if (r && typeof r.source === 'string') parts.push(r.source);
+          if (r && typeof r.point === 'string') parts.push(r.point);
         }
       }
     }
@@ -738,6 +842,7 @@
         if (Array.isArray(full.skeleton)) target.skeleton = full.skeleton;
         if (Array.isArray(full.paragraphs)) target.paragraphs = full.paragraphs;
         if (Array.isArray(full.famousQuotes)) target.famousQuotes = full.famousQuotes;
+        if (isPlainObject(full.critique)) target.critique = full.critique;
         searchCache.set(full.id, extractSearchableText(target));
         updated += 1;
       }

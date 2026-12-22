@@ -368,8 +368,13 @@ function proofreadCorpusDir({ dataDir }) {
       canonicalTotal: v.workCount,
       canonicalAuthored: 0,
       supplementalAuthored: 0,
+      wuOriginalCount: 0,
+      deepCritiqueCount: 0,
     });
   }
+  let wuOriginalCanonical = 0;
+  let deepCritiqueCanonical = 0;
+  let deepCritiqueSupplemental = 0;
   const dynastyCounts = {};
   for (const d of taxonomy.dynasties || []) dynastyCounts[d.id] = 0;
   const genreCounts = {};
@@ -524,6 +529,71 @@ function proofreadCorpusDir({ dataDir }) {
       errors.push(`${tag}.editorNote contains forbidden clickbait phrase(s): ${cbHits.join(', ')}`);
     }
 
+    // Critique checks (em dashes, forbidden clickbait, coverage counts)
+    if (work.critique && typeof work.critique === 'object' && !Array.isArray(work.critique)) {
+      const c = work.critique;
+      const checkCritiqueText = (val, fieldLabel) => {
+        if (typeof val !== 'string' || !val) return;
+        checkNoEmDash(val, `${tag}.critique.${fieldLabel}`, errors);
+        const hits = findClickbait(val);
+        if (hits.length > 0) {
+          errors.push(`${tag}.critique.${fieldLabel} contains forbidden clickbait phrase(s): ${hits.join(', ')}`);
+        }
+      };
+
+      checkCritiqueText(c.wuOriginal, 'wuOriginal');
+      checkCritiqueText(c.thesis, 'thesis');
+      checkCritiqueText(c.genreCraft, 'genreCraft');
+      checkCritiqueText(c.frontierLens, 'frontierLens');
+      checkCritiqueText(c.furtherReading, 'furtherReading');
+
+      if (Array.isArray(c.moves)) {
+        for (let mIdx = 0; mIdx < c.moves.length; mIdx += 1) {
+          const mv = c.moves[mIdx];
+          if (!mv || typeof mv !== 'object') continue;
+          checkCritiqueText(mv.technique, `moves[${mIdx}].technique`);
+          checkCritiqueText(mv.analysis, `moves[${mIdx}].analysis`);
+        }
+      }
+      if (Array.isArray(c.classicalRefs)) {
+        for (let rIdx = 0; rIdx < c.classicalRefs.length; rIdx += 1) {
+          const ref = c.classicalRefs[rIdx];
+          if (!ref || typeof ref !== 'object') continue;
+          checkCritiqueText(ref.critic, `classicalRefs[${rIdx}].critic`);
+          checkCritiqueText(ref.source, `classicalRefs[${rIdx}].source`);
+          checkCritiqueText(ref.point, `classicalRefs[${rIdx}].point`);
+        }
+      }
+
+      const hasWu = typeof c.wuOriginal === 'string' && c.wuOriginal.trim().length > 0;
+      const hasDeep =
+        typeof c.thesis === 'string' &&
+        c.thesis.trim().length > 0 &&
+        Array.isArray(c.moves) &&
+        c.moves.length >= 2 &&
+        typeof c.genreCraft === 'string' &&
+        c.genreCraft.trim().length > 0 &&
+        typeof c.frontierLens === 'string' &&
+        c.frontierLens.trim().length > 0;
+
+      if (cat) {
+        const isSup = supplementalById.has(work.id);
+        const vs = volumeStats.get(cat.volumeId);
+        if (!isSup) {
+          if (hasWu) {
+            wuOriginalCanonical += 1;
+            if (vs) vs.wuOriginalCount += 1;
+          }
+          if (hasDeep) {
+            deepCritiqueCanonical += 1;
+            if (vs) vs.deepCritiqueCount += 1;
+          }
+        } else if (hasDeep) {
+          deepCritiqueSupplemental += 1;
+        }
+      }
+    }
+
     // Graph degree >= 1 (zero orphans)
     const deg = degreeByWork.get(work.id) || 0;
     if (deg < 1) {
@@ -540,6 +610,9 @@ function proofreadCorpusDir({ dataDir }) {
       canonicalAuthored: Array.from(volumeStats.values()).reduce((a, v) => a + v.canonicalAuthored, 0),
       canonicalTotal: catalog.entries.length,
       supplementalAuthored: Array.from(volumeStats.values()).reduce((a, v) => a + v.supplementalAuthored, 0),
+      wuOriginalCoverage: wuOriginalCanonical,
+      deepCritiqueCoverage: deepCritiqueCanonical,
+      deepCritiqueSupplemental,
       volumes: Array.from(volumeStats.values()),
       dynastyCounts,
       genreCounts,
@@ -570,12 +643,18 @@ function printReport(report, notices) {
       (report.supplementalAuthored > 0 ? ` + ${report.supplementalAuthored} supplemental` : '') +
       ` | Total Authored: ${report.totalWorks}`
   );
+  console.log(
+    `wuOriginalCoverage: ${report.wuOriginalCoverage} / ${report.canonicalTotal} | ` +
+      `deepCritiqueCoverage: ${report.deepCritiqueCoverage} / ${report.canonicalTotal}` +
+      (report.deepCritiqueSupplemental > 0 ? ` (+${report.deepCritiqueSupplemental} sup)` : '')
+  );
   console.log('\nBy Volume:');
   for (const v of report.volumes) {
     const pct = ((v.canonicalAuthored / v.canonicalTotal) * 100).toFixed(1).padStart(5);
     const sup = v.supplementalAuthored > 0 ? ` (+${v.supplementalAuthored} sup)` : '';
+    const deep = ` | wu=${String(v.wuOriginalCount).padStart(2)}/${String(v.canonicalTotal).padStart(2)}, deep=${String(v.deepCritiqueCount).padStart(2)}/${String(v.canonicalTotal).padStart(2)}`;
     console.log(
-      `  ${v.volumeId} ${v.volumeTitle.padEnd(8, '　')} : ${String(v.canonicalAuthored).padStart(2)}/${String(v.canonicalTotal).padStart(2)} (${pct}%)${sup}`
+      `  ${v.volumeId} ${v.volumeTitle.padEnd(8, '　')} : ${String(v.canonicalAuthored).padStart(2)}/${String(v.canonicalTotal).padStart(2)} (${pct}%)${sup}${deep}`
     );
   }
 

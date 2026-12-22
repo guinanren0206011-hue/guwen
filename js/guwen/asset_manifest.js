@@ -2,23 +2,23 @@
 'use strict';
 
 window.__GUWEN_ASSET_MANIFEST__ = Object.freeze({
-  "data/boot_bundle.json": "3d37a350",
+  "data/boot_bundle.json": "559acc0f",
   "data/taxonomy.json": "7eb151a2",
   "data/anthologies.json": "be5da153",
   "data/editions.json": "a773e827",
   "data/places_sample.json": "69b81482",
-  "data/works_sample.json": "4e5d1dc9",
+  "data/works_sample.json": "952e0331",
   "data/relations_sample.json": "f7d635a9",
-  "data/volumes/vol_01.json": "599122a5",
-  "data/volumes/vol_02.json": "cc792bb8",
-  "data/volumes/vol_03.json": "8c93ad4f",
-  "data/volumes/vol_04.json": "17f0301c",
-  "data/volumes/vol_05.json": "c5c78c41",
-  "data/volumes/vol_06.json": "bdc436de",
-  "data/volumes/vol_07.json": "fd3a0616",
-  "data/volumes/vol_08.json": "2a103125",
-  "data/volumes/vol_09.json": "fd9e7969",
-  "data/volumes/vol_10.json": "e78fe5c6",
-  "data/volumes/vol_11.json": "3cfce59b",
-  "data/volumes/vol_12.json": "8807722f"
+  "data/volumes/vol_01.json": "fe21723e",
+  "data/volumes/vol_02.json": "1f2d4a7f",
+  "data/volumes/vol_03.json": "f67eec1d",
+  "data/volumes/vol_04.json": "002b882e",
+  "data/volumes/vol_05.json": "36f646d4",
+  "data/volumes/vol_06.json": "6fbb06d8",
+  "data/volumes/vol_07.json": "be7565ea",
+  "data/volumes/vol_08.json": "9562e3e1",
+  "data/volumes/vol_09.json": "4261a140",
+  "data/volumes/vol_10.json": "151df481",
+  "data/volumes/vol_11.json": "d19d4795",
+  "data/volumes/vol_12.json": "d4eae121"
 });

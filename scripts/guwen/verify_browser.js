@@ -671,7 +671,88 @@ async function main() {
 
     await runUiFitAudit('read', '1440x900');
 
-    // 1b. Read view 1280x800 overflow + UI-fit audit
+    // 1a. Switch to 章法评点 studio tab on default work (w_yueyanglouji) and verify critique UI & paragraph jump
+    const critiqueCheck = await evalJs(`(() => {
+      const tabBtn = document.querySelector('[data-action="set-studio-tab"][data-tab="skeleton"]');
+      const tabLabel = tabBtn ? (tabBtn.textContent || '').trim() : '';
+      if (tabBtn) tabBtn.click();
+      return { tabFound: Boolean(tabBtn), tabLabel };
+    })()`);
+    await sleep(180);
+
+    const critiqueDom = await evalJs(`(() => {
+      const thesisEl = document.querySelector('.critique-thesis-box');
+      const wuEl = document.querySelector('.critique-wu-box');
+      const moveBtns = Array.from(document.querySelectorAll('.critique-move-btn'));
+      const thesisText = thesisEl ? (thesisEl.textContent || '').trim() : '';
+      const wuText = wuEl ? (wuEl.textContent || '').trim() : '';
+      let clickedMove = false;
+      let targetStart = null;
+      let targetEnd = null;
+      let highlightedIndices = [];
+      let allRangeHighlighted = false;
+
+      if (moveBtns.length > 0) {
+        const btn = moveBtns[0];
+        targetStart = Number(btn.getAttribute('data-para-start'));
+        targetEnd = Number(btn.getAttribute('data-para-end'));
+        btn.click();
+        clickedMove = true;
+        const hlNodes = Array.from(document.querySelectorAll('.prose-para-block.is-move-highlighted'));
+        highlightedIndices = hlNodes.map((n) => Number(n.getAttribute('data-para-index')));
+        if (Number.isInteger(targetStart) && Number.isInteger(targetEnd)) {
+          allRangeHighlighted = true;
+          for (let i = targetStart; i <= targetEnd; i += 1) {
+            if (!highlightedIndices.includes(i)) {
+              allRangeHighlighted = false;
+              break;
+            }
+          }
+        }
+      }
+
+      return {
+        hasThesisBox: Boolean(thesisEl),
+        thesisNonEmpty: thesisText.length > 0,
+        movesCount: moveBtns.length,
+        hasWuBox: Boolean(wuEl),
+        wuNonEmpty: wuText.length > 0,
+        clickedMove,
+        targetStart,
+        targetEnd,
+        highlightedIndices,
+        allRangeHighlighted,
+        overflow1440ReadCritique: document.documentElement.scrollWidth > window.innerWidth,
+      };
+    })()`);
+
+    report.checks.critiquePanel = Object.assign({}, critiqueCheck, critiqueDom);
+    if (!critiqueCheck.tabFound || critiqueCheck.tabLabel !== '章法评点') {
+      report.failures.push(
+        `Read View studio tab expected label "章法评点", got "${critiqueCheck.tabLabel}" (found=${critiqueCheck.tabFound})`
+      );
+    }
+    if (!critiqueDom.hasThesisBox || !critiqueDom.thesisNonEmpty) {
+      report.failures.push('Critique check failed: .critique-thesis-box missing or empty on default work');
+    }
+    if (critiqueDom.movesCount < 3) {
+      report.failures.push(`Critique check failed: expected >= 3 .critique-move-btn items, got ${critiqueDom.movesCount}`);
+    }
+    if (!critiqueDom.hasWuBox || !critiqueDom.wuNonEmpty) {
+      report.failures.push('Critique check failed: .critique-wu-box missing or empty on default work');
+    }
+    if (!critiqueDom.clickedMove || !critiqueDom.allRangeHighlighted) {
+      report.failures.push(
+        `Critique move jump failed: range=[${critiqueDom.targetStart},${critiqueDom.targetEnd}], highlighted=[${critiqueDom.highlightedIndices.join(',')}]`
+      );
+    }
+    if (critiqueDom.overflow1440ReadCritique) {
+      report.failures.push('Horizontal overflow detected in read view (章法评点 tab) at 1440x900');
+    }
+
+    await runUiFitAudit('read_critique', '1440x900');
+
+    // 1b. Read view 1280x800 overflow + UI-fit audit (with 章法评点 tab open)
     await send('Emulation.setDeviceMetricsOverride', {
       width: 1280,
       height: 800,
@@ -687,6 +768,22 @@ async function main() {
       report.failures.push('Horizontal overflow detected in read view at 1280x800');
     }
     await runUiFitAudit('read', '1280x800');
+
+    // 1c. Read view 390x844 overflow check (with 章法评点 tab open)
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: 390,
+      height: 844,
+      deviceScaleFactor: 2,
+      mobile: true,
+    });
+    await sleep(220);
+    const overflow390Read = await evalJs(
+      `document.documentElement.scrollWidth > window.innerWidth`
+    );
+    report.checks.overflow390Read = overflow390Read;
+    if (overflow390Read) {
+      report.failures.push('Horizontal overflow detected in read view (章法评点 tab) at 390x844');
+    }
 
     // Restore 1440x900 before Atlas checks & screenshot
     await send('Emulation.setDeviceMetricsOverride', {

@@ -986,6 +986,22 @@ button {
   border-left-color: var(--seal-cinnabar);
 }
 
+.prose-para-block.is-move-highlighted {
+  background-color: rgba(158, 59, 51, 0.09);
+  border-left-color: var(--seal-cinnabar);
+  box-shadow: inset 0 0 0 1px rgba(158, 59, 51, 0.14);
+  animation: critiqueMovePulse 0.65s ease-out;
+}
+
+@keyframes critiqueMovePulse {
+  0% {
+    background-color: rgba(158, 59, 51, 0.18);
+  }
+  100% {
+    background-color: rgba(158, 59, 51, 0.09);
+  }
+}
+
 .prose-original {
   margin: 0;
   font-family: var(--font-serif);
@@ -1542,6 +1558,271 @@ button {
   color: var(--bronze);
   letter-spacing: 0.08em;
   margin: 0 0 8px;
+}
+
+/* =========================================================
+   Critique Panel: 章法评点 (Archival Scholarly Cards)
+   ========================================================= */
+.critique-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+.critique-panel.is-compact {
+  gap: 9px;
+}
+
+.critique-atlas-drawer {
+  padding: 13px 14px;
+  border-left: 3px solid var(--seal-cinnabar);
+  background: var(--bg-surface);
+}
+
+.critique-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xs);
+  padding: 12px 13px;
+  min-width: 0;
+}
+
+.critique-panel.is-compact .critique-card {
+  padding: 10px 12px;
+}
+
+.critique-thesis-box {
+  border-left: 3px solid var(--seal-cinnabar);
+  background: linear-gradient(180deg, #FFFDF8 0%, #FAF4E8 100%);
+}
+
+.critique-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--bronze);
+  letter-spacing: 0.09em;
+  margin: 0 0 8px;
+}
+
+.critique-kicker-hint {
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.critique-thesis-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.78;
+  color: var(--ink-primary);
+}
+
+.critique-moves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.critique-move-btn {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 11px;
+  border: 1px solid var(--hairline);
+  border-left: 2.5px solid var(--hairline-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bg-paper);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.critique-move-btn:hover {
+  border-color: var(--seal-cinnabar-border);
+  border-left-color: var(--seal-cinnabar);
+  background: var(--bg-elevated);
+  box-shadow: 0 1px 5px rgba(31, 29, 26, 0.06);
+}
+
+.critique-move-btn:focus-visible {
+  outline: 2px solid var(--seal-cinnabar);
+  outline-offset: 1px;
+}
+
+.critique-move-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.critique-stage-num {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  border: 1px solid var(--seal-cinnabar-border);
+  border-radius: 2px;
+  background: var(--seal-cinnabar-bg);
+  color: var(--seal-cinnabar);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.critique-tech-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 2px;
+  background: var(--mineral-indigo-bg);
+  border: 1px solid rgba(46, 91, 107, 0.28);
+  color: var(--mineral-indigo);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.critique-range-badge {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-faint);
+  padding: 1px 6px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  white-space: nowrap;
+}
+
+.critique-move-analysis {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.critique-craft-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.78;
+  color: var(--ink-secondary);
+}
+
+.critique-wu-box {
+  margin: 0;
+  padding: 10px 12px;
+  background: #F4ECE0;
+  border: 1px solid #DFD3BF;
+  border-left: 2.5px solid var(--bronze);
+  border-radius: var(--radius-xs);
+}
+
+.critique-wu-source {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bronze);
+  letter-spacing: 0.06em;
+  margin-bottom: 5px;
+}
+
+.critique-wu-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.82;
+  color: var(--ink-primary);
+  letter-spacing: 0.02em;
+}
+
+.critique-classical-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.critique-classical-item {
+  padding: 8px 10px;
+  background: var(--bg-paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xs);
+}
+
+.critique-ref-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mineral-indigo);
+  background: var(--mineral-indigo-bg);
+  border: 1px solid rgba(46, 91, 107, 0.22);
+  border-radius: 2px;
+  padding: 1px 7px;
+  margin-bottom: 5px;
+}
+
+.critique-ref-point {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.critique-frontier-box {
+  border-left: 2.5px solid var(--celadon);
+}
+
+.critique-frontier-text {
+  margin: 0 0 9px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.critique-reading-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 8px;
+  border-top: 1px dotted var(--hairline);
+}
+
+.critique-reading-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--celadon);
+  letter-spacing: 0.08em;
+}
+
+.critique-reading-text {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-muted);
 }
 
 .tax-pill-group {
