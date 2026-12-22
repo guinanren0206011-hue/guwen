@@ -13,6 +13,8 @@
  *   - Atlas view edition tab count === editions.length + 1
  *   - Last curated edition node count, edge count >= 1, and hover-sweep non-hijack of evidence bar
  *   - Focused single-work star graph hairball cap (1..11 nodes when works.length > 12)
+ *   - Filter <select> text fit (selected + longest option <= innerW), edition-tabs vertical non-clipping,
+ *     and visible button/pill horizontal non-overflow in both Read and Atlas views at 1440x900 & 1280x800
  *   - Zero horizontal overflow at 1440x900, 1280x800, and 390x844
  *
  * Usage:
@@ -372,6 +374,149 @@ async function main() {
       return false;
     };
 
+    const runUiFitAudit = async (viewName, viewportLabel) => {
+      const audit = await evalJs(`(() => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const isVisible = (el) => {
+          if (!el) return false;
+          const cs = window.getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
+            return false;
+          }
+          const rect = el.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0;
+        };
+
+        const selects = [];
+        const selectFailures = [];
+        for (const sel of Array.from(document.querySelectorAll('select'))) {
+          if (!isVisible(sel)) continue;
+          const rect = sel.getBoundingClientRect();
+          const cs = window.getComputedStyle(sel);
+          const padL = parseFloat(cs.paddingLeft) || 0;
+          const padR = parseFloat(cs.paddingRight) || 0;
+          const borderL = parseFloat(cs.borderLeftWidth) || 0;
+          const borderR = parseFloat(cs.borderRightWidth) || 0;
+          const innerW = Math.max(0, rect.width - padL - padR - borderL - borderR);
+          ctx.font = [
+            cs.fontStyle || 'normal',
+            cs.fontWeight || '400',
+            cs.fontSize || '12px',
+            cs.fontFamily || 'sans-serif',
+          ].join(' ');
+
+          const selectedOpt = sel.options[sel.selectedIndex];
+          const selectedText = selectedOpt ? (selectedOpt.textContent || '').trim() : '';
+          const selectedTextWidth = Number(ctx.measureText(selectedText).width.toFixed(2));
+
+          let longestOptionText = '';
+          let longestOptionWidth = 0;
+          for (const opt of Array.from(sel.options)) {
+            const txt = (opt.textContent || '').trim();
+            const w = ctx.measureText(txt).width;
+            if (w > longestOptionWidth) {
+              longestOptionWidth = w;
+              longestOptionText = txt;
+            }
+          }
+          longestOptionWidth = Number(longestOptionWidth.toFixed(2));
+          const roundedInnerW = Number(innerW.toFixed(2));
+          const filterName = sel.getAttribute('data-filter') || sel.getAttribute('aria-label') || 'select';
+          const selectedFits = selectedTextWidth <= innerW;
+          const longestFits = longestOptionWidth <= innerW;
+
+          const entry = {
+            filter: filterName,
+            boxW: Number(rect.width.toFixed(2)),
+            innerW: roundedInnerW,
+            selectedText,
+            selectedTextWidth,
+            selectedFits,
+            longestOptionText,
+            longestOptionWidth,
+            longestFits,
+          };
+          selects.push(entry);
+          if (!selectedFits) {
+            selectFailures.push(
+              \`select[\${filterName}] selected "\${selectedText}" (\${selectedTextWidth}px) > innerW (\${roundedInnerW}px)\`
+            );
+          }
+          if (!longestFits) {
+            selectFailures.push(
+              \`select[\${filterName}] longest option "\${longestOptionText}" (\${longestOptionWidth}px) > innerW (\${roundedInnerW}px)\`
+            );
+          }
+        }
+
+        let editionTabs = null;
+        const tabsEl = document.querySelector('.edition-tabs');
+        if (tabsEl && isVisible(tabsEl)) {
+          editionTabs = {
+            scrollHeight: tabsEl.scrollHeight,
+            clientHeight: tabsEl.clientHeight,
+            clipped: tabsEl.scrollHeight > tabsEl.clientHeight + 1,
+          };
+        }
+
+        const clippedControls = [];
+        const controlSelector =
+          'button, .micro-badge, .tax-pill, .volume-seal, .curriculum-tag, .mode-pill-static, .rel-badge';
+        for (const el of Array.from(document.querySelectorAll(controlSelector))) {
+          if (!isVisible(el)) continue;
+          if (el.scrollWidth > el.clientWidth + 2) {
+            clippedControls.push({
+              tag: el.tagName.toLowerCase(),
+              className: typeof el.className === 'string' ? el.className : '',
+              text: (el.textContent || '').trim().slice(0, 40),
+              scrollWidth: el.scrollWidth,
+              clientWidth: el.clientWidth,
+            });
+          }
+        }
+
+        return {
+          selectsCount: selects.length,
+          selects,
+          selectFailures,
+          editionTabs,
+          clippedControlsCount: clippedControls.length,
+          clippedControls,
+        };
+      })()`);
+
+      const key = `${viewName}_${viewportLabel}`;
+      report.checks.uiFit = report.checks.uiFit || {};
+      report.checks.uiFit[key] = {
+        selectsCount: audit.selectsCount,
+        allSelectsFit: audit.selectFailures.length === 0,
+        editionTabs: audit.editionTabs,
+        clippedControlsCount: audit.clippedControlsCount,
+      };
+      if (audit.selectsCount === 0) {
+        report.failures.push(`[${key}] Expected visible <select> controls, found 0`);
+      }
+      for (const msg of audit.selectFailures) {
+        report.failures.push(`[${key}] ${msg}`);
+      }
+      if (viewName === 'atlas') {
+        if (!audit.editionTabs) {
+          report.failures.push(`[${key}] Missing visible .edition-tabs container`);
+        } else if (audit.editionTabs.clipped) {
+          report.failures.push(
+            `[${key}] .edition-tabs vertical clipping: scrollHeight=${audit.editionTabs.scrollHeight} > clientHeight=${audit.editionTabs.clientHeight}`
+          );
+        }
+      }
+      for (const ctrl of audit.clippedControls) {
+        report.failures.push(
+          `[${key}] Control overflow (${ctrl.tag}.${ctrl.className} "${ctrl.text}"): scrollWidth=${ctrl.scrollWidth} > clientWidth=${ctrl.clientWidth}`
+        );
+      }
+      return audit;
+    };
+
     await send('Page.enable');
     await send('Runtime.enable');
     await send('Network.enable');
@@ -447,6 +592,34 @@ async function main() {
       report.failures.push('Horizontal overflow detected in read view at 1440x900');
     }
 
+    await runUiFitAudit('read', '1440x900');
+
+    // 1b. Read view 1280x800 overflow + UI-fit audit
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: 1280,
+      height: 800,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await sleep(200);
+    const overflow1280Read = await evalJs(
+      `document.documentElement.scrollWidth > window.innerWidth`
+    );
+    report.checks.overflow1280Read = overflow1280Read;
+    if (overflow1280Read) {
+      report.failures.push('Horizontal overflow detected in read view at 1280x800');
+    }
+    await runUiFitAudit('read', '1280x800');
+
+    // Restore 1440x900 before Atlas checks & screenshot
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: 1440,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await sleep(200);
+
     // 2. Switch to Atlas view
     await evalJs(`document.querySelector('[data-view="atlas"]').click();`);
     await waitForCondition(`document.querySelectorAll('.edition-tabs button').length > 0`, 5000);
@@ -519,6 +692,8 @@ async function main() {
       report.failures.push('Horizontal overflow detected in atlas view at 1440x900');
     }
 
+    await runUiFitAudit('atlas', '1440x900');
+
     // 4. Optional --edition override for screenshot
     if (opts.edition && opts.edition !== lastEdition.title && opts.edition !== lastEdition.id) {
       const overrideClick = await evalJs(`(() => {
@@ -584,6 +759,7 @@ async function main() {
     if (overflow1280) {
       report.failures.push('Horizontal overflow detected at 1280x800');
     }
+    await runUiFitAudit('atlas', '1280x800');
 
     await send('Emulation.setDeviceMetricsOverride', {
       width: 390,

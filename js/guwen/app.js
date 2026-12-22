@@ -392,19 +392,26 @@
         ? `<div class="work-places-row">${placePills}${atlasJumpBtn}</div>`
         : '';
 
+    const dynastyLabel = dynasty ? dynasty.label : work.dynastyId;
+    const yearText = work.yearLabel || '';
+    const eraLabel =
+      dynastyLabel && yearText
+        ? yearText.startsWith(dynastyLabel)
+          ? yearText
+          : `${dynastyLabel} · ${yearText}`
+        : dynastyLabel || yearText;
+
     return (
       `<header class="work-header">` +
       `<div class="work-header-top">${sealHtml}${currHtml}</div>` +
       `<h1 class="work-title">${esc(work.title)}</h1>` +
       `<div class="work-meta-line">` +
       `<span class="work-author">${esc(work.author)}</span>` +
-      `<span class="meta-divider">·</span>` +
-      `<span>${esc(dynasty ? dynasty.label : work.dynastyId)} · ${esc(work.yearLabel)}</span>` +
-      `<span class="meta-divider">·</span>` +
-      `<span>${esc(work.charCount)} 字</span>` +
-      (genre ? `<span class="meta-divider">·</span><span>${esc(genre.label)}</span>` : '') +
-      (difficulty ? `<span class="meta-divider">·</span><span>${esc(difficulty.label)}</span>` : '') +
-      (work.eventLabel ? `<span class="meta-divider">·</span><span>史事：${esc(work.eventLabel)}</span>` : '') +
+      (eraLabel ? `<span class="work-meta-item">${esc(eraLabel)}</span>` : '') +
+      `<span class="work-meta-item">${esc(work.charCount)} 字</span>` +
+      (genre ? `<span class="work-meta-item">${esc(genre.label)}</span>` : '') +
+      (difficulty ? `<span class="work-meta-item">${esc(difficulty.label)}</span>` : '') +
+      (work.eventLabel ? `<span class="work-meta-item is-event">史事：${esc(work.eventLabel)}</span>` : '') +
       `</div>` +
       actionsRow +
       `</header>`
@@ -746,7 +753,7 @@
       `</div>` +
       `<div class="facet-field">` +
       `<select class="facet-select${f.purposeId ? ' is-filtered' : ''}" data-filter="purposeId" aria-label="按写作意图筛选">` +
-      renderSelectOptions(tax.purposes, f.purposeId, '写作意图：全部') +
+      renderSelectOptions(tax.purposes, f.purposeId, '意图：全部') +
       `</select>` +
       `</div>` +
       `<div class="facet-field">` +
@@ -754,12 +761,12 @@
       renderSelectOptions(tax.topics, f.topicId, '话题：全部') +
       `</select>` +
       `</div>` +
-      `<div class="facet-field">` +
+      `<div class="facet-field is-full facet-field-wide">` +
       `<select class="facet-select${f.placeId ? ' is-filtered' : ''}" data-filter="placeId" aria-label="按地标筛选">` +
       renderSelectOptions(state.bundle.places, f.placeId, '地标：全部') +
       `</select>` +
       `</div>` +
-      `<div class="facet-field">` +
+      `<div class="facet-field is-full facet-field-wide">` +
       `<select class="facet-select${f.lengthBandId ? ' is-filtered' : ''}" data-filter="lengthBandId" aria-label="按篇幅筛选">` +
       renderSelectOptions(tax.lengthBands, f.lengthBandId, '篇幅：全部') +
       `</select>` +
@@ -1070,19 +1077,19 @@
       `</div>` +
       `<div class="atlas-ribbon-controls">` +
       `<div class="atlas-facets">` +
-      `<select class="facet-select${f.dynastyId ? ' is-filtered' : ''}" data-filter="dynastyId" aria-label="朝代">` +
+      `<select class="facet-select atlas-select${f.dynastyId ? ' is-filtered' : ''}" data-filter="dynastyId" aria-label="朝代">` +
       renderSelectOptions(tax.dynasties, f.dynastyId, '朝代') +
       `</select>` +
-      `<select class="facet-select${f.genreId ? ' is-filtered' : ''}" data-filter="genreId" aria-label="文体">` +
+      `<select class="facet-select atlas-select${f.genreId ? ' is-filtered' : ''}" data-filter="genreId" aria-label="文体">` +
       renderSelectOptions(tax.genres, f.genreId, '文体') +
       `</select>` +
-      `<select class="facet-select${f.purposeId ? ' is-filtered' : ''}" data-filter="purposeId" aria-label="写作意图">` +
+      `<select class="facet-select atlas-select${f.purposeId ? ' is-filtered' : ''}" data-filter="purposeId" aria-label="写作意图">` +
       renderSelectOptions(tax.purposes, f.purposeId, '写作意图') +
       `</select>` +
-      `<select class="facet-select${f.topicId ? ' is-filtered' : ''}" data-filter="topicId" aria-label="话题">` +
+      `<select class="facet-select atlas-select${f.topicId ? ' is-filtered' : ''}" data-filter="topicId" aria-label="话题">` +
       renderSelectOptions(tax.topics, f.topicId, '话题') +
       `</select>` +
-      `<select class="facet-select${f.placeId ? ' is-filtered' : ''}" data-filter="placeId" aria-label="地标">` +
+      `<select class="facet-select atlas-select${f.placeId ? ' is-filtered' : ''}" data-filter="placeId" aria-label="地标">` +
       renderSelectOptions(state.bundle.places, f.placeId, '地标') +
       `</select>` +
       `<input type="text" class="atlas-search-input" data-role="search-input" placeholder="检索篇目…" value="${esc(f.query)}">` +

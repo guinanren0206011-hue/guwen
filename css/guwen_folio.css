@@ -365,7 +365,7 @@ button {
    ========================================================= */
 .view-read {
   display: grid;
-  grid-template-columns: 276px minmax(0, 1fr) 372px;
+  grid-template-columns: 292px minmax(0, 1fr) 372px;
   width: 100%;
   height: 100%;
   min-width: 0;
@@ -398,7 +398,7 @@ button {
 }
 
 .read-filter-box {
-  padding: 12px 12px 10px;
+  padding: 10px 12px 9px;
   border-bottom: 1px solid var(--hairline);
   background: var(--bg-surface);
   flex-shrink: 0;
@@ -406,7 +406,7 @@ button {
 
 .search-wrap {
   position: relative;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .search-icon {
@@ -422,7 +422,7 @@ button {
 
 .search-input {
   width: 100%;
-  height: 31px;
+  height: 30px;
   padding: 4px 26px 4px 28px;
   background: var(--bg-paper);
   border: 1px solid var(--hairline);
@@ -471,24 +471,27 @@ button {
   min-width: 0;
 }
 
-.facet-field.is-full {
+.facet-field.is-full,
+.facet-field.facet-field-wide {
   grid-column: 1 / -1;
 }
 
 .facet-select {
   width: 100%;
+  min-width: 0;
   height: 27px;
-  padding: 0 20px 0 7px;
+  padding: 4px 26px 4px 9px;
   background-color: var(--bg-paper);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-xs);
-  font-size: 12px;
+  font-size: 12.5px;
+  line-height: 1.3;
   color: var(--ink-secondary);
   outline: none;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235E574E' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 7px center;
+  background-position: right 9px center;
   cursor: pointer;
   text-overflow: ellipsis;
 }
@@ -508,7 +511,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 7px;
   padding-top: 6px;
   border-top: 1px dotted var(--hairline);
   font-size: 11.5px;
@@ -814,7 +817,7 @@ button {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 7px 12px;
+  gap: 6px 8px;
   font-size: 13px;
   color: var(--ink-muted);
 }
@@ -824,10 +827,33 @@ button {
   font-size: 14.5px;
   font-weight: 700;
   color: var(--ink-primary);
+  margin-right: 2px;
 }
 
-.meta-divider {
-  color: var(--hairline-strong);
+.work-meta-item {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 1px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.atlas-sheet-scroll .work-meta-item {
+  background: var(--bg-paper);
+}
+
+.work-meta-item.is-event {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--hairline-strong);
+  border-radius: 0;
+  padding: 0 0 0 8px;
+  color: var(--ink-secondary);
 }
 
 .work-places-row {
@@ -1564,7 +1590,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 14px;
+  gap: 6px 14px;
   flex-wrap: wrap;
   min-width: 0;
   max-width: 100%;
@@ -1573,15 +1599,13 @@ button {
 .edition-tabs {
   display: flex;
   align-items: center;
-  gap: 5px;
-  flex: 0 1 auto;
+  gap: 5px 6px;
+  flex: 1 1 100%;
   min-width: 0;
   max-width: 100%;
   flex-wrap: wrap;
-  max-height: 112px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--hairline-strong) transparent;
+  max-height: none;
+  overflow: visible;
 }
 
 .edition-tab-btn {
@@ -1589,9 +1613,10 @@ button {
   background: var(--bg-paper);
   color: var(--ink-secondary);
   font-family: var(--font-serif);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 3px 9px;
+  line-height: 1.35;
+  padding: 3px 8px;
   border-radius: var(--radius-xs);
   transition: all 0.14s;
   white-space: nowrap;
@@ -1628,33 +1653,57 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px 12px;
   flex-wrap: wrap;
 }
 
 .atlas-facets {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 6px 8px;
   flex-wrap: wrap;
   min-width: 0;
 }
 
-.atlas-facets .facet-select {
+.atlas-facets .facet-select,
+.atlas-select {
   width: auto;
-  min-width: 78px;
-  max-width: 118px;
-  height: 26px;
+  min-width: 82px;
+  max-width: 100%;
+  height: 27px;
+  padding: 4px 26px 4px 9px;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.atlas-facets .facet-select[data-filter="dynastyId"] {
+  min-width: 112px;
+}
+
+.atlas-facets .facet-select[data-filter="genreId"] {
+  min-width: 82px;
+}
+
+.atlas-facets .facet-select[data-filter="purposeId"] {
+  min-width: 102px;
+}
+
+.atlas-facets .facet-select[data-filter="topicId"] {
+  min-width: 112px;
+}
+
+.atlas-facets .facet-select[data-filter="placeId"] {
+  min-width: 168px;
 }
 
 .atlas-search-input {
-  width: 124px;
-  height: 26px;
-  padding: 2px 8px;
+  width: 128px;
+  height: 27px;
+  padding: 2px 9px;
   background: var(--bg-paper);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-xs);
-  font-size: 12px;
+  font-size: 12.5px;
   outline: none;
 }
 
@@ -2151,7 +2200,7 @@ button {
    ========================================================= */
 @media (max-width: 1320px) {
   .view-read {
-    grid-template-columns: 256px minmax(0, 1fr) 344px;
+    grid-template-columns: 276px minmax(0, 1fr) 344px;
   }
   .reading-scroll {
     padding: 22px 24px 48px;
@@ -2285,8 +2334,13 @@ button {
     overflow-y: hidden;
     max-height: none;
     width: 100%;
-    padding-bottom: 3px;
+    padding-bottom: 2px;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .edition-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .edition-colophon {
@@ -2355,7 +2409,12 @@ button {
 
   .atlas-facets .facet-select {
     flex: 1 1 42%;
+    min-width: 0;
     max-width: none;
+  }
+
+  .atlas-facets .facet-select[data-filter="placeId"] {
+    flex: 1 1 100%;
   }
 
   .atlas-search-input {
