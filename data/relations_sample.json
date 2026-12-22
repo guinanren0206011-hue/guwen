@@ -1042,5 +1042,239 @@
     "toWorkId": "w_v11_16",
     "kind": "genre_lineage",
     "evidence": "树唐代墓志铭叙事与议论典范，为曾巩王安石铭文所宗法"
+  },
+  {
+    "fromWorkId": "w_v09_01",
+    "toWorkId": "w_v08_04",
+    "kind": "genre_lineage",
+    "evidence": "与韩愈讳辩同为中唐礼法驳议名篇，辨析礼经与王法之界"
+  },
+  {
+    "fromWorkId": "w_v09_01",
+    "toWorkId": "w_v09_02",
+    "kind": "echoes_motif",
+    "evidence": "同以精密逻辑驳正旧说，一辨礼刑分际一辨君臣戏言不可为训"
+  },
+  {
+    "fromWorkId": "w_v09_02",
+    "toWorkId": "w_v11_18",
+    "kind": "genre_lineage",
+    "evidence": "开创唐宋短小精悍史事翻案辨体，下启王安石读孟尝君传风气"
+  },
+  {
+    "fromWorkId": "w_v09_02",
+    "toWorkId": "w_v01_06",
+    "kind": "echoes_motif",
+    "evidence": "同重先王礼度与史官直笔，反驳以天子无戏言曲护君过之论"
+  },
+  {
+    "fromWorkId": "w_v09_03",
+    "toWorkId": "w_v11_07",
+    "kind": "genre_lineage",
+    "evidence": "与苏轼韩文公庙碑同属唐宋大碑名作，皆以三德立论赞颂圣贤"
+  },
+  {
+    "fromWorkId": "w_v09_03",
+    "toWorkId": "w_v09_15",
+    "kind": "echoes_motif",
+    "evidence": "一赞箕子明夷守道，一颂严光高风全节，皆托古贤励士风"
+  },
+  {
+    "fromWorkId": "w_v09_05",
+    "toWorkId": "w_v08_03",
+    "kind": "genre_lineage",
+    "evidence": "与韩愈圬者王承福传并称唐代寓言传记双璧，借工匠阐发治道"
+  },
+  {
+    "fromWorkId": "w_v09_05",
+    "toWorkId": "w_v09_04",
+    "kind": "echoes_motif",
+    "evidence": "同刺中唐烦令扰民之弊，一以顺天致性设喻一以苛税捕蛇纪实"
+  },
+  {
+    "fromWorkId": "w_v09_06",
+    "toWorkId": "w_v09_05",
+    "kind": "genre_lineage",
+    "evidence": "同为柳宗元托传讽世杰作，由郭橐驼顺民推至梓人善任群材"
+  },
+  {
+    "fromWorkId": "w_v09_06",
+    "toWorkId": "w_v08_03",
+    "kind": "responds_to",
+    "evidence": "韩借圬者叹食力之职，柳借梓人论执要治国，同体而立意互补"
+  },
+  {
+    "fromWorkId": "w_v09_07",
+    "toWorkId": "w_v09_10",
+    "kind": "same_event",
+    "evidence": "同作于柳宗元永州贬所，自号愚溪与小石城山皆寓孤愤"
+  },
+  {
+    "fromWorkId": "w_v09_07",
+    "toWorkId": "w_v08_02",
+    "kind": "echoes_motif",
+    "evidence": "同以反语自嘲抒怀，韩愈自解顽钝柳宗元遍以愚字名山水"
+  },
+  {
+    "fromWorkId": "w_v09_08",
+    "toWorkId": "w_v09_09",
+    "kind": "same_event",
+    "evidence": "同记永州辟秽开胜之景，一赞贤守治堂一写贬臣买丘自慰"
+  },
+  {
+    "fromWorkId": "w_v09_08",
+    "toWorkId": "w_v11_02",
+    "kind": "genre_lineage",
+    "evidence": "以兴建堂宇寄托循吏惠政之望，开北宋喜雨亭记等厅堂记体范式"
+  },
+  {
+    "fromWorkId": "w_v09_09",
+    "toWorkId": "w_v09_10",
+    "kind": "same_event",
+    "evidence": "同属永州八记核心名篇，由四百钱购弃丘铺垫至小石城山奇愤"
+  },
+  {
+    "fromWorkId": "w_v09_09",
+    "toWorkId": "w_v07_19",
+    "kind": "echoes_motif",
+    "evidence": "叹小丘置澧镐必争千金而在永州弃掷，与千里马不遇伯乐同慨"
+  },
+  {
+    "fromWorkId": "w_v09_11",
+    "toWorkId": "w_v09_07",
+    "kind": "same_event",
+    "evidence": "柳宗元贬居永州致书吊贺友人，自叹身处罪累仍关切寒士出处"
+  },
+  {
+    "fromWorkId": "w_v09_11",
+    "toWorkId": "w_v08_08",
+    "kind": "genre_lineage",
+    "evidence": "同属中唐士人举荐书牍，韩以求荐自陈柳以贺失火反笔扬才"
+  },
+  {
+    "fromWorkId": "w_v09_12",
+    "toWorkId": "w_v09_17",
+    "kind": "genre_lineage",
+    "evidence": "与司马光谏院题名记前后辉映，皆借官署壁记垂范北宋朝臣气节"
+  },
+  {
+    "fromWorkId": "w_v09_12",
+    "toWorkId": "w_v09_06",
+    "kind": "echoes_motif",
+    "evidence": "同论宰相之责，柳宗元借梓人言统筹群材，王禹偁以待漏辨贤奸"
+  },
+  {
+    "fromWorkId": "w_v09_13",
+    "toWorkId": "w_v11_15",
+    "kind": "same_event",
+    "evidence": "同写贬谪黄州江畔楼亭，王禹偁竹楼听雨启苏轼苏辙黄州清兴"
+  },
+  {
+    "fromWorkId": "w_v09_13",
+    "toWorkId": "w_loushiming",
+    "kind": "echoes_motif",
+    "evidence": "同于贬所居简陋屋宇而心境澄明，以雅趣远俗自安平生"
+  },
+  {
+    "fromWorkId": "w_v09_14",
+    "toWorkId": "w_v12_14",
+    "kind": "echoes_motif",
+    "evidence": "皆借名园亭台之兴废观照天下盛衰，由洛阳繁华推及国家安危"
+  },
+  {
+    "fromWorkId": "w_v09_14",
+    "toWorkId": "w_lingguanzhuanxu",
+    "kind": "echoes_motif",
+    "evidence": "同寓居安思危史鉴，李格非由园林废兴预见北宋盛极而衰之机"
+  },
+  {
+    "fromWorkId": "w_v09_15",
+    "toWorkId": "w_yueyanglouji",
+    "kind": "same_event",
+    "evidence": "同出范仲淹之手，一以云山江水颂高隐名节一以先忧后乐立庙堂之志"
+  },
+  {
+    "fromWorkId": "w_v09_15",
+    "toWorkId": "w_v07_05",
+    "kind": "echoes_motif",
+    "evidence": "同彰不慕荣利之隐逸标格，陶渊明自传写高情范仲淹立祠励风教"
+  },
+  {
+    "fromWorkId": "w_v09_17",
+    "toWorkId": "w_v08_05",
+    "kind": "echoes_motif",
+    "evidence": "皆严责谏官职守，韩愈抨击阳城缄默，司马光以石刻名姓警示后世"
+  },
+  {
+    "fromWorkId": "w_v09_17",
+    "toWorkId": "w_v09_20",
+    "kind": "same_event",
+    "evidence": "同作于北宋庆历前后朝政论争期，共塑宋代台谏直道精神"
+  },
+  {
+    "fromWorkId": "w_v09_18",
+    "toWorkId": "w_yueyanglouji",
+    "kind": "same_event",
+    "evidence": "详记范仲淹置义田赡族善举，与岳阳楼记先忧后乐之志互为表里"
+  },
+  {
+    "fromWorkId": "w_v09_18",
+    "toWorkId": "w_v11_11",
+    "kind": "genre_lineage",
+    "evidence": "同为北宋记述世家积德行义之名作，由范氏义田见王氏三槐遗风"
+  },
+  {
+    "fromWorkId": "w_v09_19",
+    "toWorkId": "w_v08_01",
+    "kind": "echoes_motif",
+    "evidence": "同重师道与教化，韩愈痛陈耻学于师，李觏阐明兴办州学育材之本"
+  },
+  {
+    "fromWorkId": "w_v09_19",
+    "toWorkId": "w_v11_17",
+    "kind": "genre_lineage",
+    "evidence": "与曾巩赠黎安二生序同属北宋兴学劝学名篇，共倡以礼义化民"
+  },
+  {
+    "fromWorkId": "w_v09_20",
+    "toWorkId": "w_yueyanglouji",
+    "kind": "same_event",
+    "evidence": "同值庆历新政风波，欧阳修进朋党论力挺范仲淹等改革同道"
+  },
+  {
+    "fromWorkId": "w_v09_20",
+    "toWorkId": "w_lingguanzhuanxu",
+    "kind": "echoes_motif",
+    "evidence": "同出欧阳修史论手笔，借历代兴亡辨君子同道与小人同利之分"
+  },
+  {
+    "fromWorkId": "w_v09_21",
+    "toWorkId": "w_v09_20",
+    "kind": "genre_lineage",
+    "evidence": "欧阳修议论文双璧，朋党论以史明道纵囚论以情理翻案破伪善"
+  },
+  {
+    "fromWorkId": "w_v09_21",
+    "toWorkId": "w_v07_07",
+    "kind": "same_event",
+    "evidence": "同涉唐太宗贞观治绩，魏徵正面进谏十思欧阳修反笔揭纵囚矫情"
+  },
+  {
+    "fromWorkId": "w_v09_22",
+    "toWorkId": "w_zuiwengtingji",
+    "kind": "echoes_motif",
+    "evidence": "同展欧阳修苍凉深挚情致，写奇士秘演与曼卿死生聚散之慨"
+  },
+  {
+    "fromWorkId": "w_v09_22",
+    "toWorkId": "w_v08_11",
+    "kind": "genre_lineage",
+    "evidence": "承韩愈赠序抒写奇才不遇传统，叹秘演石曼卿抱负难展而托于诗酒"
+  },
+  {
+    "fromWorkId": "w_v09_22",
+    "toWorkId": "w_v11_12",
+    "kind": "echoes_motif",
+    "evidence": "同写隐逸豪俊奇士，欧阳修序石曼卿秘演，苏轼传方山子风骨一脉"
   }
 ]
