@@ -655,7 +655,7 @@ def fetch_and_cache_entries(entries: list[dict[str, Any]]) -> dict[str, Path]:
 
         is_volume_page = page.startswith("古文觀止/卷")
         sections_map = split_volume_html_by_h2(page_html) if is_volume_page else {}
-        variant_table = str.maketrans("爲羣衆眞峯裏啓敍遊喫纔", "為群眾真峰裡啟敘游吃才")
+        variant_table = str.maketrans("爲羣衆眞峯裏啓敍遊喫纔於臺", "為群眾真峰裡啟敘游吃才于台")
 
         def normalize_anchor_key(raw_key: str) -> str:
             cleaned = re.sub(r"[〈（(][^〉）)]*[〉）)]", "", raw_key)

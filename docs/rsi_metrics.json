@@ -112,6 +112,21 @@
       "distilledToolsOrRules": [
         "data/philology_rules.json v1.2 (+3 char rules, +5 phrase rules, regressed cleanly across all 143 works)"
       ]
+    },
+    {
+      "batchId": "batch_vol_02",
+      "volumeId": "vol_02",
+      "worksAdded": 15,
+      "totalWorks": 158,
+      "keyFindings": [
+        "Completed Volume 2 (16/16) Zuo Zhuan mid-to-late Spring and Autumn prose, reaching 71.2% (158/222) with 8/12 volumes complete.",
+        "Fixed anchor variant mismatch (於->于) in build_volume.py so Wikisource heading variants normalize automatically.",
+        "Detected recurring stray Wikisource angle-bracket commentary artifacts (〈 / 〉) across Vol 2 raw texts and promoted them into hard suspectPatterns alongside 犂->犁, 鯈->鲦, 逷->逖 and GB18030 whitelist entries 𫮃 and 𬩽."
+      ],
+      "distilledToolsOrRules": [
+        "scripts/guwen/build_volume.py (added 於->于, 臺->台 to anchor normalization table)",
+        "data/philology_rules.json v1.3 (+3 char rules, +2 stray-bracket gates, +2 GB18030 non-BMP whitelist entries, regressed cleanly across all 158 works)"
+      ]
     }
   ]
 }

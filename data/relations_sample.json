@@ -1636,5 +1636,179 @@
     "toWorkId": "w_v12_12",
     "kind": "same_event",
     "evidence": "互证中晚明政局腐败与抗争，宗臣刺严嵩当道张溥记抗击魏忠贤"
+  },
+  {
+    "fromWorkId": "w_v02_01",
+    "toWorkId": "w_v01_17",
+    "kind": "genre_lineage",
+    "evidence": "承烛之武辞令风范，郑子家致书晋相赵宣子以小事大不卑不亢"
+  },
+  {
+    "fromWorkId": "w_v02_01",
+    "toWorkId": "w_v02_08",
+    "kind": "echoes_motif",
+    "evidence": "同为郑国致晋执政外交书信，由子家诉委屈演至子产论轻币"
+  },
+  {
+    "fromWorkId": "w_v02_03",
+    "toWorkId": "w_v01_16",
+    "kind": "echoes_motif",
+    "evidence": "皆写齐国使臣临危抗命，展喜折服鲁师国佐以背城借一慑晋军"
+  },
+  {
+    "fromWorkId": "w_v02_03",
+    "toWorkId": "w_v02_11",
+    "kind": "genre_lineage",
+    "evidence": "同为左传外交折冲名篇，国佐拒无礼之求子产坏馆垣折晋威"
+  },
+  {
+    "fromWorkId": "w_v02_04",
+    "toWorkId": "w_v02_02",
+    "kind": "echoes_motif",
+    "evidence": "同见楚晋君臣对话气度，王孙满论德重于鼎知罃不卑不亢对楚王"
+  },
+  {
+    "fromWorkId": "w_v02_04",
+    "toWorkId": "w_v01_12",
+    "kind": "echoes_motif",
+    "evidence": "同写晋臣被俘面对敌国君主之从容应对，阴饴甥智对秦伯知罃对楚"
+  },
+  {
+    "fromWorkId": "w_v02_05",
+    "toWorkId": "w_v01_18",
+    "kind": "same_event",
+    "evidence": "吕相数秦罪状溯及崤之战与晋秦世仇，与蹇叔哭师史事直接相承"
+  },
+  {
+    "fromWorkId": "w_v02_05",
+    "toWorkId": "w_v07_08",
+    "kind": "genre_lineage",
+    "evidence": "被誉千古绝交檄文之祖，铺陈罪状雄辩滔滔，下开骆宾王讨武曌檄"
+  },
+  {
+    "fromWorkId": "w_v02_06",
+    "toWorkId": "w_v02_05",
+    "kind": "same_event",
+    "evidence": "同关涉晋秦伐戎盟会史事，吕相代表霸主绝秦驹支以姜戎抗辩晋执政"
+  },
+  {
+    "fromWorkId": "w_v02_06",
+    "toWorkId": "w_v02_03",
+    "kind": "echoes_motif",
+    "evidence": "同写弱势使臣面对晋国傲慢责难，据史实理据凛然不屈折服霸主"
+  },
+  {
+    "fromWorkId": "w_v02_07",
+    "toWorkId": "w_v01_06",
+    "kind": "echoes_motif",
+    "evidence": "同彰春秋公忠直谏风节，祁奚不避亲仇乘驿赴晋廷力救贤臣叔向"
+  },
+  {
+    "fromWorkId": "w_v02_07",
+    "toWorkId": "w_v02_09",
+    "kind": "echoes_motif",
+    "evidence": "同写春秋贤士临大节而不苟，祁奚仗义救友晏子枕尸哭君不死私难"
+  },
+  {
+    "fromWorkId": "w_v02_08",
+    "toWorkId": "w_v02_11",
+    "kind": "same_event",
+    "evidence": "同为郑相子产折冲晋国名辞，先致书谏轻币再坏馆垣争礼度"
+  },
+  {
+    "fromWorkId": "w_v02_08",
+    "toWorkId": "w_v01_07",
+    "kind": "echoes_motif",
+    "evidence": "同阐德政令名重于财货之理，季梁言民为神主子产言德为国家之基"
+  },
+  {
+    "fromWorkId": "w_v02_09",
+    "toWorkId": "w_v01_04",
+    "kind": "echoes_motif",
+    "evidence": "同辨君臣礼义与社稷公私之界，晏子明立君为社稷而非私宠"
+  },
+  {
+    "fromWorkId": "w_v02_09",
+    "toWorkId": "w_v12_06",
+    "kind": "responds_to",
+    "evidence": "晏子辨死社稷与死私恩之别，正是方孝孺豫让论批判国士私恩之源"
+  },
+  {
+    "fromWorkId": "w_v02_10",
+    "toWorkId": "w_v01_09",
+    "kind": "same_event",
+    "evidence": "季札观鲁国周乐遍评列国风雅兴衰，印证春秋齐晋秦楚霸业气象"
+  },
+  {
+    "fromWorkId": "w_v02_10",
+    "toWorkId": "w_v10_02",
+    "kind": "genre_lineage",
+    "evidence": "开中国古代以声乐察政风与人心批评传统，下启欧阳修送杨寘序"
+  },
+  {
+    "fromWorkId": "w_v02_11",
+    "toWorkId": "w_v01_17",
+    "kind": "genre_lineage",
+    "evidence": "并称左传郑国弱小自存外交双绝，烛之武退秦师子产坏馆垣折晋"
+  },
+  {
+    "fromWorkId": "w_v02_12",
+    "toWorkId": "w_v02_15",
+    "kind": "same_event",
+    "evidence": "同出郑相子产论政名言，先以制锦喻慎用人再临终遗言论宽猛相济"
+  },
+  {
+    "fromWorkId": "w_v02_12",
+    "toWorkId": "w_v09_05",
+    "kind": "echoes_motif",
+    "evidence": "皆借日常技艺设喻论治道，子产喻美锦不可学制柳宗元喻种树顺性"
+  },
+  {
+    "fromWorkId": "w_v02_13",
+    "toWorkId": "w_v02_11",
+    "kind": "same_event",
+    "evidence": "同显子产外交刚柔并济手腕，对晋坏馆垣争礼对楚陈兵防袭"
+  },
+  {
+    "fromWorkId": "w_v02_13",
+    "toWorkId": "w_v01_16",
+    "kind": "echoes_motif",
+    "evidence": "同以先发制人戒备与礼辞折服强邻侵逼，化兵祸于无形"
+  },
+  {
+    "fromWorkId": "w_v02_14",
+    "toWorkId": "w_v01_04",
+    "kind": "genre_lineage",
+    "evidence": "承春秋史官直谏讽喻之脉，子革借祈招之诗令骄横楚灵王寝食难安"
+  },
+  {
+    "fromWorkId": "w_v02_14",
+    "toWorkId": "w_v02_16",
+    "kind": "echoes_motif",
+    "evidence": "同警霸主骄盈失德致亡，楚灵王骄侈溃败于干溪吴王夫差纵越终亡"
+  },
+  {
+    "fromWorkId": "w_v02_15",
+    "toWorkId": "w_v01_08",
+    "kind": "echoes_motif",
+    "evidence": "同为先秦治国名论，曹刿论取信于民子产以水火喻宽猛相济治道"
+  },
+  {
+    "fromWorkId": "w_v02_15",
+    "toWorkId": "w_v10_15",
+    "kind": "responds_to",
+    "evidence": "子产言唯有德者能以宽服民、其次莫如猛，与苏轼刑赏忠厚论互参"
+  },
+  {
+    "fromWorkId": "w_v02_16",
+    "toWorkId": "w_v01_10",
+    "kind": "echoes_motif",
+    "evidence": "同写忠臣痛谏不纳终致亡国，宫之奇谏假道伍子胥谏吴许越成"
+  },
+  {
+    "fromWorkId": "w_v02_16",
+    "toWorkId": "w_v12_05",
+    "kind": "echoes_motif",
+    "evidence": "伍子胥以树德莫如滋去疾莫如尽警吴王，正合方孝孺深虑论史鉴"
   }
 ]
