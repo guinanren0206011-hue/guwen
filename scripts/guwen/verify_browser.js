@@ -229,10 +229,15 @@ async function main() {
     (Array.isArray(catalog.volumes) ? catalog.volumes : []).map((v) => [v.volumeId, v])
   );
   const primaryAnth = Array.isArray(anthologies) && anthologies.length > 0 ? anthologies[0] : null;
+  const workVolumeById = new Map();
   const completeVolumes = [];
   if (primaryAnth && Array.isArray(primaryAnth.volumes)) {
     for (const vol of primaryAnth.volumes) {
-      const authoredCount = (Array.isArray(vol.workIds) ? vol.workIds : []).filter((id) =>
+      const volWorkIds = Array.isArray(vol.workIds) ? vol.workIds : [];
+      for (const wid of volWorkIds) {
+        workVolumeById.set(wid, vol.id);
+      }
+      const authoredCount = volWorkIds.filter((id) =>
         worksById.has(id)
       ).length;
       const catVol = catalogVolById.get(vol.id);
@@ -247,6 +252,13 @@ async function main() {
   }
 
   const lastEdition = editions[editions.length - 1];
+  const lastEditionFirstWorkId =
+    Array.isArray(lastEdition.orderedWorkIds) && lastEdition.orderedWorkIds.length > 0
+      ? lastEdition.orderedWorkIds[0]
+      : null;
+  const lastEditionFirstVolumeId = lastEditionFirstWorkId
+    ? workVolumeById.get(lastEditionFirstWorkId) || null
+    : null;
   const snapshotTargetTitle = opts.edition ? opts.edition : lastEdition.title;
   const screenshotPath = path.isAbsolute(opts.screenshot)
     ? opts.screenshot
@@ -285,6 +297,8 @@ async function main() {
       completeVolumesCount: completeVolumes.length,
     },
     consoleErrors: [],
+    consoleWarnings: [],
+    preloadWarnings: [],
     exceptions: [],
     failedRequests: [],
     cspLogs: [],
@@ -319,6 +333,7 @@ async function main() {
 
     let msgId = 0;
     const pending = new Map();
+    const requestedPaths = [];
     ws.addEventListener('message', (ev) => {
       const m = JSON.parse(String(ev.data));
       if (m.id && pending.has(m.id)) {
@@ -330,10 +345,37 @@ async function main() {
       } else if (m.method === 'Runtime.consoleAPICalled' && m.params && m.params.type === 'error') {
         const txt = (m.params.args || []).map((a) => a.value || a.description || '').join(' ');
         report.consoleErrors.push(txt);
+      } else if (m.method === 'Runtime.consoleAPICalled' && m.params && m.params.type === 'warning') {
+        const txt = (m.params.args || []).map((a) => a.value || a.description || '').join(' ');
+        report.consoleWarnings.push(txt);
+        if (/preload/i.test(txt)) {
+          report.preloadWarnings.push(txt);
+        }
       } else if (m.method === 'Log.entryAdded') {
-        const txt = (m.params && m.params.entry && m.params.entry.text) || '';
+        const entry = (m.params && m.params.entry) || {};
+        const txt = entry.text || '';
         if (/Content Security Policy|Refused to/i.test(txt)) {
           report.cspLogs.push(txt);
+        } else if (entry.level === 'warning') {
+          if (/Permissions-Policy header:\s*Unrecognized feature:\s*'interest-cohort'/i.test(txt)) {
+            return;
+          }
+          report.consoleWarnings.push(txt);
+          if (/preload/i.test(txt)) {
+            report.preloadWarnings.push(txt);
+          }
+        }
+      } else if (
+        m.method === 'Network.requestWillBeSent' &&
+        m.params &&
+        m.params.request &&
+        m.params.request.url
+      ) {
+        try {
+          const parsedUrl = new URL(m.params.request.url);
+          requestedPaths.push(parsedUrl.pathname);
+        } catch (_err) {
+          requestedPaths.push(String(m.params.request.url));
         }
       } else if (
         m.method === 'Network.responseReceived' &&
@@ -541,6 +583,41 @@ async function main() {
     }
     await sleep(300);
 
+    // 0. Fast-boot check: data/boot_bundle.json loaded once, 2MB works_sample.json NOT loaded on boot
+    const initialDataPaths = requestedPaths.filter((p) => p.includes('/data/'));
+    const bootBundleRequests = initialDataPaths.filter((p) => p.endsWith('/data/boot_bundle.json')).length;
+    const worksMonolithOnBoot = initialDataPaths.some((p) => p.endsWith('/data/works_sample.json'));
+    const initialReadProse = await evalJs(`({
+      proseParas: document.querySelectorAll('.prose-para-block').length,
+      loadingPlaceholders: document.querySelectorAll('.prose-loading').length
+    })`);
+    report.checks.fastBoot = {
+      initialDataPaths,
+      bootBundleLoaded: bootBundleRequests >= 1,
+      bootBundleRequests,
+      monolithAvoidedOnBoot: !worksMonolithOnBoot,
+      initialProseParas: initialReadProse.proseParas,
+      initialLoadingPlaceholders: initialReadProse.loadingPlaceholders,
+    };
+    if (bootBundleRequests < 1) {
+      report.failures.push('Fast-boot check failed: data/boot_bundle.json was not fetched on boot');
+    }
+    if (bootBundleRequests > 1) {
+      report.failures.push(
+        `Fast-boot preload check failed: data/boot_bundle.json fetched ${bootBundleRequests} times (preload not consumed)`
+      );
+    }
+    if (worksMonolithOnBoot) {
+      report.failures.push(
+        'Fast-boot check failed: monolithic data/works_sample.json should not be fetched on initial boot'
+      );
+    }
+    if (initialReadProse.proseParas === 0 || initialReadProse.loadingPlaceholders > 0) {
+      report.failures.push(
+        `Fast-boot prose check failed: expected hydrated default work prose on boot (paras=${initialReadProse.proseParas}, loading=${initialReadProse.loadingPlaceholders})`
+      );
+    }
+
     // 1. Header counts, complete volume options, and read-view 1440x900 overflow check
     const readCheck = await evalJs(`(() => {
       const headerText = (document.querySelector('header') || {}).textContent || '';
@@ -646,7 +723,11 @@ async function main() {
       if (btn) btn.click();
       return { clicked: Boolean(btn) };
     })()`);
-    await sleep(400);
+    await waitForCondition(
+      `document.querySelectorAll('.atlas-reading-sheet .prose-para-block').length > 0 && document.querySelectorAll('.atlas-reading-sheet .prose-loading').length === 0`,
+      4000
+    );
+    await sleep(250);
 
     const lastEditionState = await evalJs(`(() => {
       const nodes = document.querySelectorAll('svg [data-node-id]').length;
@@ -658,14 +739,45 @@ async function main() {
         el.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
       }
       const evAfter = evBar ? (evBar.textContent || '').trim() : '';
+      const sheetProseParas = document.querySelectorAll('.atlas-reading-sheet .prose-para-block').length;
+      const sheetLoadingCount = document.querySelectorAll('.atlas-reading-sheet .prose-loading').length;
       return {
         nodes,
         edges: edgeHits.length,
         evidenceNonEmpty: evBefore.length > 0,
         hoverNoHijack: evBefore.length > 0 && evBefore === evAfter,
+        sheetProseParas,
+        sheetLoadingCount,
         overflow1440Atlas: document.documentElement.scrollWidth > window.innerWidth,
       };
     })()`);
+
+    const expectedVolPath = lastEditionFirstVolumeId
+      ? `/data/volumes/${lastEditionFirstVolumeId}.json`
+      : null;
+    const expectedVolFetched = expectedVolPath
+      ? requestedPaths.some((p) => p.endsWith(expectedVolPath))
+      : true;
+
+    report.checks.onDemandHydration = {
+      editionId: lastEdition.id,
+      firstWorkId: lastEditionFirstWorkId,
+      expectedVolumeId: lastEditionFirstVolumeId,
+      expectedVolumeFetched: expectedVolFetched,
+      sheetProseParas: lastEditionState.sheetProseParas,
+      sheetLoadingCount: lastEditionState.sheetLoadingCount,
+    };
+
+    if (!expectedVolFetched) {
+      report.failures.push(
+        `On-demand hydration failed: expected ${expectedVolPath} to be dynamically fetched for "${lastEdition.title}"`
+      );
+    }
+    if (lastEditionState.sheetProseParas === 0 || lastEditionState.sheetLoadingCount > 0) {
+      report.failures.push(
+        `On-demand hydration prose failed for "${lastEdition.title}" (paras=${lastEditionState.sheetProseParas}, loading=${lastEditionState.sheetLoadingCount})`
+      );
+    }
 
     report.checks.lastEdition = Object.assign(
       { id: lastEdition.id, title: lastEdition.title, clicked: clickLastRes.clicked },
@@ -780,6 +892,9 @@ async function main() {
 
     if (report.consoleErrors.length > 0) {
       report.failures.push(`Console errors: ${report.consoleErrors.length}`);
+    }
+    if (report.consoleWarnings.length > 0) {
+      report.failures.push(`Console warnings: ${report.consoleWarnings.length}`);
     }
     if (report.exceptions.length > 0) {
       report.failures.push(`Runtime exceptions: ${report.exceptions.length}`);

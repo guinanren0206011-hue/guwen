@@ -727,6 +727,23 @@
       return { place, works: relatedWorks };
     }
 
+    function hydrateWorks(fullWorks) {
+      if (!Array.isArray(fullWorks)) return 0;
+      let updated = 0;
+      for (const full of fullWorks) {
+        if (!isPlainObject(full) || !isNonEmptyString(full.id)) continue;
+        const target = worksByIdRaw[full.id];
+        if (!target) continue;
+        if (typeof full.editorNote === 'string') target.editorNote = full.editorNote;
+        if (Array.isArray(full.skeleton)) target.skeleton = full.skeleton;
+        if (Array.isArray(full.paragraphs)) target.paragraphs = full.paragraphs;
+        if (Array.isArray(full.famousQuotes)) target.famousQuotes = full.famousQuotes;
+        searchCache.set(full.id, extractSearchableText(target));
+        updated += 1;
+      }
+      return updated;
+    }
+
     return Object.freeze({
       worksById,
       placesById,
@@ -735,7 +752,8 @@
       filterWorks,
       getEgoGraph,
       getEditionGraph,
-      getPlaceWithWorks
+      getPlaceWithWorks,
+      hydrateWorks
     });
   }
 

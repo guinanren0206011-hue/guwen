@@ -38,7 +38,31 @@ RAW_TEXTS_DIR = DATA_DIR / "raw_texts"
 WORKS_PATH = DATA_DIR / "works_sample.json"
 ANTHOLOGIES_PATH = DATA_DIR / "anthologies.json"
 TAXONOMY_PATH = DATA_DIR / "taxonomy.json"
+EDITIONS_PATH = DATA_DIR / "editions.json"
+PLACES_PATH = DATA_DIR / "places_sample.json"
+RELATIONS_PATH = DATA_DIR / "relations_sample.json"
+BOOT_BUNDLE_PATH = DATA_DIR / "boot_bundle.json"
 PROMPT_TEMPLATE_PATH = REPO_ROOT / "scripts" / "guwen" / "prompts" / "annotate_work.md"
+
+BOOT_DEFAULT_WORK_ID = "w_yueyanglouji"
+BOOT_SLIM_WORK_KEYS: tuple[str, ...] = (
+    "id",
+    "title",
+    "author",
+    "dynastyId",
+    "genreId",
+    "purposeIds",
+    "topicIds",
+    "difficultyId",
+    "lengthBandId",
+    "placeIds",
+    "yearLabel",
+    "yearApprox",
+    "eventLabel",
+    "charCount",
+    "curriculumTag",
+    "famousQuotes",
+)
 
 WIKISOURCE_API = "https://zh.wikisource.org/w/api.php"
 WIKIPEDIA_API = "https://zh.wikipedia.org/w/api.php"
@@ -152,6 +176,12 @@ SPACE_AFTER_CJK_RE = re.compile(rf"(?<=[{CJK_PUNCT_CLASS}])[ \t]+")
 def write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def write_compact_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
@@ -1153,11 +1183,40 @@ def cmd_compile() -> int:
         "subtitle": "清·吴楚材、吴调侯编选（十二卷本）",
         "volumes": anthology_volumes,
     }
-    write_json(ANTHOLOGIES_PATH, [guwen_anthology, *other_anthologies])
+    anthologies_out = [guwen_anthology, *other_anthologies]
+    write_json(ANTHOLOGIES_PATH, anthologies_out)
+
+    # 生成首屏轻量聚合包 data/boot_bundle.json（含默认精读篇完整正文，其余篇目保留索引元数据）
+    taxonomy = read_json(TAXONOMY_PATH)
+    editions = read_json(EDITIONS_PATH)
+    places = read_json(PLACES_PATH)
+    relations = read_json(RELATIONS_PATH)
+
+    boot_work_id = BOOT_DEFAULT_WORK_ID if BOOT_DEFAULT_WORK_ID in seen_ids else compiled_works[0]["id"]
+    slim_works: list[dict[str, Any]] = []
+    for w in compiled_works:
+        if w["id"] == boot_work_id:
+            slim_works.append(w)
+        else:
+            slim_works.append({k: w[k] for k in BOOT_SLIM_WORK_KEYS if k in w})
+
+    boot_bundle = {
+        "version": 1,
+        "bootWorkIds": [boot_work_id],
+        "taxonomy": taxonomy,
+        "anthologies": anthologies_out,
+        "editions": editions,
+        "places": places,
+        "relations": relations,
+        "works": slim_works,
+    }
+    write_compact_json(BOOT_BUNDLE_PATH, boot_bundle)
+    boot_bytes = BOOT_BUNDLE_PATH.stat().st_size
 
     print(
         f"Compiled {len(compiled_works)} work(s) across {len(anthology_volumes)} non-empty volume(s) -> "
-        f"{WORKS_PATH.relative_to(REPO_ROOT)} & {ANTHOLOGIES_PATH.relative_to(REPO_ROOT)}"
+        f"{WORKS_PATH.relative_to(REPO_ROOT)}, {ANTHOLOGIES_PATH.relative_to(REPO_ROOT)}, "
+        f"& {BOOT_BUNDLE_PATH.relative_to(REPO_ROOT)} ({boot_bytes:,} bytes)"
     )
     return 0
 

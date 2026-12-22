@@ -5,6 +5,8 @@
   const Graph = window.GuwenGraph;
   const esc = Schema ? Schema.escapeHtml : function (s) { return String(s || ''); };
 
+  const BOOT_BUNDLE_PATH = 'data/boot_bundle.json';
+
   const DEFAULT_DATA_PATHS = {
     taxonomy: 'data/taxonomy.json',
     anthologies: 'data/anthologies.json',
@@ -26,7 +28,14 @@
     stats: null,
     anthologyByWorkId: Object.create(null),
     volumeWorkIdsById: Object.create(null),
+    workVolumeMap: new Map(),
     editionsByWorkId: Object.create(null),
+
+    hydratedWorkIds: new Set(),
+    loadedVolumes: new Set(),
+    inFlightVolumes: new Map(),
+    fullSearchHydrated: false,
+    fullSearchPromise: null,
 
     view: DEFAULT_VIEW,
     activeWorkId: DEFAULT_WORK_ID,
@@ -76,6 +85,92 @@
       }
     }
     return logicalPath;
+  }
+
+  function isWorkHydrated(work) {
+    return Boolean(work && Array.isArray(work.paragraphs) && work.paragraphs.length > 0);
+  }
+
+  function ensureFullCorpusHydrated() {
+    if (state.fullSearchHydrated) return Promise.resolve(true);
+    if (state.fullSearchPromise) return state.fullSearchPromise;
+
+    state.fullSearchPromise = fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.works, 'works'))
+      .then((allWorks) => {
+        if (Array.isArray(allWorks) && state.index) {
+          state.index.hydrateWorks(allWorks);
+          for (const w of allWorks) {
+            if (w && w.id && isWorkHydrated(state.index.worksById[w.id])) {
+              state.hydratedWorkIds.add(w.id);
+            }
+          }
+          state.fullSearchHydrated = true;
+          renderApp({ preserveReadingScroll: true, preserveSearchFocus: true });
+          return true;
+        }
+        return false;
+      })
+      .catch(() => false)
+      .finally(() => {
+        state.fullSearchPromise = null;
+      });
+
+    return state.fullSearchPromise;
+  }
+
+  function ensureWorkHydrated(workId) {
+    if (!workId || !state.index) return Promise.resolve(false);
+    const work = state.index.worksById[workId];
+    if (!work) return Promise.resolve(false);
+    if (isWorkHydrated(work)) {
+      state.hydratedWorkIds.add(workId);
+      return Promise.resolve(true);
+    }
+
+    const volInfo = state.workVolumeMap.get(workId);
+    if (!volInfo || !volInfo.volumeId) {
+      return ensureFullCorpusHydrated();
+    }
+
+    const volId = volInfo.volumeId;
+    if (state.loadedVolumes.has(volId)) {
+      return ensureFullCorpusHydrated();
+    }
+
+    if (state.inFlightVolumes.has(volId)) {
+      return state.inFlightVolumes.get(volId);
+    }
+
+    const logicalPath = `data/volumes/${volId}.json`;
+    const req = fetchJson(resolveAssetUrl(logicalPath, volId))
+      .then((volWorks) => {
+        if (Array.isArray(volWorks) && state.index) {
+          state.index.hydrateWorks(volWorks);
+          for (const w of volWorks) {
+            if (w && w.id && isWorkHydrated(state.index.worksById[w.id])) {
+              state.hydratedWorkIds.add(w.id);
+            }
+          }
+          state.loadedVolumes.add(volId);
+          const active = state.index.worksById[state.activeWorkId];
+          const activeVol = state.workVolumeMap.get(state.activeWorkId);
+          if (
+            (active && isWorkHydrated(active) && activeVol && activeVol.volumeId === volId) ||
+            state.activeWorkId === workId
+          ) {
+            renderApp({ preserveReadingScroll: true, preserveSearchFocus: true });
+          }
+          return true;
+        }
+        return false;
+      })
+      .catch(() => ensureFullCorpusHydrated())
+      .finally(() => {
+        state.inFlightVolumes.delete(volId);
+      });
+
+    state.inFlightVolumes.set(volId, req);
+    return req;
   }
 
   function hasActiveFilters(includeEdition) {
@@ -174,6 +269,7 @@
     state.anthologyByWorkId = anthMap;
 
     const volWorkMap = Object.create(null);
+    const workVolMap = new Map();
     const primaryAnth = Array.isArray(bundle.anthologies) && bundle.anthologies.length > 0
       ? bundle.anthologies[0]
       : null;
@@ -181,10 +277,17 @@
       for (const vol of primaryAnth.volumes) {
         if (vol && vol.id && Array.isArray(vol.workIds)) {
           volWorkMap[vol.id] = new Set(vol.workIds);
+          for (const wid of vol.workIds) {
+            workVolMap.set(wid, {
+              volumeId: vol.id,
+              volumeTitle: vol.title || ''
+            });
+          }
         }
       }
     }
     state.volumeWorkIdsById = volWorkMap;
+    state.workVolumeMap = workVolMap;
 
     const edMap = Object.create(null);
     for (const ed of bundle.editions) {
@@ -320,6 +423,10 @@
   }
 
   function renderReadingProse(work, scopeKey) {
+    if (!isWorkHydrated(work)) {
+      ensureWorkHydrated(work.id);
+      return `<div class="prose-loading">正在展卷《${esc(work.title)}》正文与注译…</div>`;
+    }
     return work.paragraphs
       .map((para, pIdx) => {
         const segHtml = para.segments
@@ -438,7 +545,7 @@
     return (
       `<article class="place-card${isHighlighted ? ' is-highlighted' : ''}" data-place-card="${esc(place.id)}">` +
       `<div class="place-media-frame">` +
-      `<img src="${esc(imgSrc)}" alt="${esc(place.media.caption)}" loading="lazy">` +
+      `<img src="${esc(imgSrc)}" alt="${esc(place.media.caption)}" loading="lazy" decoding="async">` +
       `<span class="place-kind-pill">${esc(mediaKind ? mediaKind.label : place.media.kind)}</span>` +
       `</div>` +
       `<div class="place-card-body">` +
@@ -592,15 +699,34 @@
     const topics = work.topicIds.map((id) => tax.topics[id]).filter(Boolean);
     const anth = state.anthologyByWorkId[work.id];
 
-    const skeletonHtml = work.skeleton
-      .map(
-        (step, idx) =>
-          `<li class="skeleton-step">` +
-          `<span class="skeleton-num">${esc(CN_NUMERALS[idx] || String(idx + 1))}</span>` +
-          `<span class="skeleton-text">${esc(step)}</span>` +
-          `</li>`
-      )
-      .join('');
+    const hydrated = isWorkHydrated(work) && Array.isArray(work.skeleton);
+    if (!hydrated) {
+      ensureWorkHydrated(work.id);
+    }
+
+    const skeletonSectionHtml = hydrated
+      ? `<div class="info-card-block">` +
+        `<h3 class="info-card-heading">章法骨架（${esc(work.skeleton.length)} 层推进）</h3>` +
+        `<ol class="skeleton-list">` +
+        work.skeleton
+          .map(
+            (step, idx) =>
+              `<li class="skeleton-step">` +
+              `<span class="skeleton-num">${esc(CN_NUMERALS[idx] || String(idx + 1))}</span>` +
+              `<span class="skeleton-text">${esc(step)}</span>` +
+              `</li>`
+          )
+          .join('') +
+        `</ol>` +
+        `</div>` +
+        `<div class="info-card-block">` +
+        `<h3 class="info-card-heading">编者按</h3>` +
+        `<p class="editor-note-text is-flush">${esc(work.editorNote)}</p>` +
+        `</div>`
+      : `<div class="info-card-block">` +
+        `<h3 class="info-card-heading">章法骨架与编者按</h3>` +
+        `<div class="prose-loading">正在展卷《${esc(work.title)}》正文与注译…</div>` +
+        `</div>`;
 
     const taxPills = [
       { k: '朝代', v: dynasty ? `${dynasty.label}（${dynasty.span}）` : work.dynastyId },
@@ -633,14 +759,7 @@
 
     return (
       `<div class="studio-panel scroll-pane">` +
-      `<div class="info-card-block">` +
-      `<h3 class="info-card-heading">章法骨架（${esc(work.skeleton.length)} 层推进）</h3>` +
-      `<ol class="skeleton-list">${skeletonHtml}</ol>` +
-      `</div>` +
-      `<div class="info-card-block">` +
-      `<h3 class="info-card-heading">编者按</h3>` +
-      `<p class="editor-note-text is-flush">${esc(work.editorNote)}</p>` +
-      `</div>` +
+      skeletonSectionHtml +
       `<div class="info-card-block">` +
       `<h3 class="info-card-heading">多维类目</h3>` +
       `<div class="tax-pill-group">${taxPills}</div>` +
@@ -695,13 +814,19 @@
     const prevWork = curIdx > 0 ? filtered[curIdx - 1] : null;
     const nextWork = curIdx >= 0 && curIdx < filtered.length - 1 ? filtered[curIdx + 1] : null;
 
+    if (state.showEditorialRead && !isWorkHydrated(activeWork)) {
+      ensureWorkHydrated(activeWork.id);
+    }
+
     const editorialDrawerHtml = state.showEditorialRead
       ? `<section class="editorial-drawer" aria-label="编者按与名句">` +
         `<div class="editorial-section-label">编者按</div>` +
-        `<p class="editor-note-text">${esc(activeWork.editorNote)}</p>` +
+        (activeWork.editorNote
+          ? `<p class="editor-note-text">${esc(activeWork.editorNote)}</p>`
+          : `<div class="prose-loading">正在展卷《${esc(activeWork.title)}》正文与注译…</div>`) +
         `<div class="editorial-section-label">名句锚点（点击定位原文段落）</div>` +
         `<div class="quotes-chip-row">` +
-        activeWork.famousQuotes
+        (activeWork.famousQuotes || [])
           .map(
             (q) =>
               `<button type="button" class="quote-chip" data-action="jump-quote" data-para-index="${esc(q.paragraphIndex)}">` +
@@ -1018,7 +1143,7 @@
         return (
           `<button type="button" class="landmark-thumb-card${isWorkLinked ? ' is-linked-work' : ''}${isEdLinked ? ' is-linked-edition' : ''}" data-action="open-place-modal" data-place-id="${esc(pl.id)}">` +
           `<div class="landmark-thumb-img-wrap">` +
-          `<img src="${esc(imgSrc)}" alt="${esc(pl.media.caption)}" loading="lazy">` +
+          `<img src="${esc(imgSrc)}" alt="${esc(pl.media.caption)}" loading="lazy" decoding="async">` +
           (isWorkLinked ? `<span class="thumb-active-dot">本篇</span>` : '') +
           `</div>` +
           `<div class="landmark-thumb-meta">` +
@@ -1030,21 +1155,27 @@
       })
       .join('');
 
+    if (state.showSkeletonAtlas && (!isWorkHydrated(activeWork) || !Array.isArray(activeWork.skeleton))) {
+      ensureWorkHydrated(activeWork.id);
+    }
+
     const skeletonDrawer = state.showSkeletonAtlas
       ? `<section class="editorial-drawer">` +
         `<div class="editorial-section-label">章法骨架与编者按</div>` +
-        `<p class="editor-note-text">${esc(activeWork.editorNote)}</p>` +
-        `<ol class="skeleton-list">` +
-        activeWork.skeleton
-          .map(
-            (step, idx) =>
-              `<li class="skeleton-step">` +
-              `<span class="skeleton-num">${esc(CN_NUMERALS[idx] || String(idx + 1))}</span>` +
-              `<span class="skeleton-text">${esc(step)}</span>` +
-              `</li>`
-          )
-          .join('') +
-        `</ol>` +
+        (isWorkHydrated(activeWork) && Array.isArray(activeWork.skeleton)
+          ? `<p class="editor-note-text">${esc(activeWork.editorNote)}</p>` +
+            `<ol class="skeleton-list">` +
+            activeWork.skeleton
+              .map(
+                (step, idx) =>
+                  `<li class="skeleton-step">` +
+                  `<span class="skeleton-num">${esc(CN_NUMERALS[idx] || String(idx + 1))}</span>` +
+                  `<span class="skeleton-text">${esc(step)}</span>` +
+                  `</li>`
+              )
+              .join('') +
+            `</ol>`
+          : `<div class="prose-loading">正在展卷《${esc(activeWork.title)}》正文与注译…</div>`) +
         `</section>`
       : '';
 
@@ -1052,7 +1183,7 @@
       ? `<section class="editorial-drawer">` +
         `<div class="editorial-section-label">名句锚点（点击定位段落）</div>` +
         `<div class="quotes-chip-row">` +
-        activeWork.famousQuotes
+        (activeWork.famousQuotes || [])
           .map(
             (q) =>
               `<button type="button" class="quote-chip" data-action="jump-quote" data-para-index="${esc(q.paragraphIndex)}">` +
@@ -1188,7 +1319,7 @@
       `</div>` +
       `<div class="landmark-modal-body">` +
       `<div class="landmark-modal-media">` +
-      `<img src="${esc(imgSrc)}" alt="${esc(place.media.caption)}">` +
+      `<img src="${esc(imgSrc)}" alt="${esc(place.media.caption)}" loading="lazy" decoding="async">` +
       `</div>` +
       `<div class="landmark-modal-grid">` +
       `<div class="place-modern-line">${esc(place.region || '')}${place.modernName ? ` · ${esc(place.modernName)}` : ''}</div>` +
@@ -1273,6 +1404,7 @@
     }
 
     ensureActiveWorkValid();
+    ensureWorkHydrated(state.activeWorkId);
 
     app.innerHTML =
       renderHeader() +
@@ -1615,6 +1747,9 @@
     document.addEventListener('input', (evt) => {
       if (evt.target.getAttribute('data-role') !== 'search-input') return;
       state.filters.query = evt.target.value;
+      if (state.filters.query && state.filters.query.trim()) {
+        ensureFullCorpusHydrated();
+      }
       const filtered = state.view === 'atlas'
         ? getFilteredWorks(state.atlasEditionId)
         : getFilteredWorks();
@@ -1671,8 +1806,24 @@
       `</div>`;
   }
 
+  function isValidBootBundle(bundle) {
+    return Boolean(
+      bundle &&
+      typeof bundle === 'object' &&
+      bundle.taxonomy &&
+      typeof bundle.taxonomy === 'object' &&
+      Array.isArray(bundle.taxonomy.relationKinds) &&
+      Array.isArray(bundle.anthologies) &&
+      Array.isArray(bundle.editions) &&
+      Array.isArray(bundle.places) &&
+      Array.isArray(bundle.works) &&
+      bundle.works.length > 0 &&
+      Array.isArray(bundle.relations)
+    );
+  }
+
   async function fetchJson(url) {
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await fetch(url, { credentials: 'same-origin' });
     if (!res.ok) {
       throw new Error(`加载失败 ${url} (HTTP ${res.status})`);
     }
@@ -1686,28 +1837,56 @@
     }
 
     try {
-      const [taxonomy, anthologies, editions, places, works, relations] = await Promise.all([
-        fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.taxonomy, 'taxonomy')),
-        fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.anthologies, 'anthologies')),
-        fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.editions, 'editions')),
-        fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.places, 'places')),
-        fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.works, 'works')),
-        fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.relations, 'relations'))
-      ]);
+      let bundle = null;
+      let loadedFromFullFallback = false;
 
-      const bundle = { taxonomy, anthologies, editions, places, works, relations };
-      const validation = Schema.validateCorpus(bundle);
-      if (!validation.ok) {
-        renderFatalError('语料边界校验未通过', validation.errors);
+      try {
+        const bootData = await fetchJson(resolveAssetUrl(BOOT_BUNDLE_PATH, 'boot'));
+        if (isValidBootBundle(bootData)) {
+          bundle = bootData;
+        }
+      } catch (_err) {
+        // Fallback to legacy 6-file bundle when boot_bundle.json is absent
+      }
+
+      if (!bundle) {
+        const [taxonomy, anthologies, editions, places, works, relations] = await Promise.all([
+          fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.taxonomy, 'taxonomy')),
+          fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.anthologies, 'anthologies')),
+          fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.editions, 'editions')),
+          fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.places, 'places')),
+          fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.works, 'works')),
+          fetchJson(resolveAssetUrl(DEFAULT_DATA_PATHS.relations, 'relations'))
+        ]);
+        bundle = { taxonomy, anthologies, editions, places, works, relations };
+        loadedFromFullFallback = true;
+      }
+
+      if (!isValidBootBundle(bundle)) {
+        renderFatalError('语料边界校验未通过', '语料缺少必要的分类、篇目、地标、选辑或互文数据。');
         return;
       }
 
       state.bundle = bundle;
-      state.stats = validation.stats;
+      state.stats = {
+        works: bundle.works.length,
+        places: bundle.places.length,
+        anthologies: bundle.anthologies.length,
+        editions: bundle.editions.length,
+        relations: bundle.relations.length
+      };
       state.index = Schema.buildCorpusIndex(bundle);
       buildAuxiliaryLookups(bundle);
 
-      for (const rk of taxonomy.relationKinds) {
+      state.hydratedWorkIds.clear();
+      for (const w of bundle.works) {
+        if (isWorkHydrated(w)) {
+          state.hydratedWorkIds.add(w.id);
+        }
+      }
+      state.fullSearchHydrated = loadedFromFullFallback || state.hydratedWorkIds.size >= bundle.works.length;
+
+      for (const rk of bundle.taxonomy.relationKinds) {
         state.activeRelationKinds.add(rk.id);
       }
 
@@ -1715,6 +1894,7 @@
       if (state.view === 'atlas') {
         ensureEditionContainsWork(state.activeWorkId);
       }
+      ensureWorkHydrated(state.activeWorkId);
 
       bindGlobalEvents();
       renderApp();
@@ -1726,5 +1906,9 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', boot);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();

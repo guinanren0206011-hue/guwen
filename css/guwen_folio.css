@@ -960,6 +960,18 @@ button {
   gap: 18px;
 }
 
+.prose-loading {
+  padding: 20px 16px;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 .prose-para-block {
   position: relative;
   padding: 6px 10px 6px 12px;

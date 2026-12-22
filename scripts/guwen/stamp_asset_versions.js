@@ -26,13 +26,15 @@ const MANIFEST_PATH = path.join(ROOT, MANIFEST_REL);
 
 const DIRECT_INDEX_ASSETS = [
   'css/guwen_folio.css',
+  'data/boot_bundle.json',
   'js/guwen/schema.js',
   'js/guwen/graph.js',
   'js/guwen/app.js',
   'assets/guwen_favicon.svg',
 ];
 
-const DATA_ASSETS = [
+const CORE_DATA_ASSETS = [
+  'data/boot_bundle.json',
   'data/taxonomy.json',
   'data/anthologies.json',
   'data/editions.json',
@@ -40,6 +42,16 @@ const DATA_ASSETS = [
   'data/works_sample.json',
   'data/relations_sample.json',
 ];
+
+function discoverVolumeAssets() {
+  const volDir = path.join(ROOT, 'data', 'volumes');
+  if (!fs.existsSync(volDir)) return [];
+  return fs
+    .readdirSync(volDir)
+    .filter((name) => /^vol_\d+\.json$/.test(name))
+    .sort()
+    .map((name) => `data/volumes/${name}`);
+}
 
 const TEXT_EXTS = new Set(['.js', '.css', '.json', '.svg', '.webmanifest', '.html', '.txt', '.md']);
 
@@ -96,9 +108,10 @@ function buildManifestSource(dataVersions) {
 function main() {
   const checkOnly = process.argv.includes('--check');
 
-  // 1. Compute LF-normalized hashes for all data JSON files and synthesize asset_manifest.js
+  // 1. Compute LF-normalized hashes for all data JSON files (including boot bundle & volumes) and synthesize asset_manifest.js
+  const dataAssets = [...CORE_DATA_ASSETS, ...discoverVolumeAssets()];
   const dataVersions = {};
-  for (const rel of DATA_ASSETS) {
+  for (const rel of dataAssets) {
     dataVersions[rel] = shortHash(rel);
   }
 
