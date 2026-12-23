@@ -1,0 +1,58 @@
+MIT Non-Commercial License (MITNC)
+
+Copyright (c) 2026 guwenatlas (guinanren0206011-hue)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated original documentation, editorial annotations,
+modern Chinese translations, critiques, and structured data files (the
+"Software"), to deal in the Software strictly for personal, academic,
+educational, research, and other non-commercial purposes, including without
+limitation the rights to use, copy, modify, merge, publish, and distribute
+copies of the Software, and to permit persons to whom the Software is furnished
+to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+2. Non-Commercial Restriction: You may NOT use, copy, modify, merge, publish,
+   distribute, sublicense, or sell copies of the Software, or any derivative
+   work thereof, for commercial purposes without prior written permission from
+   the copyright holder. Prohibited commercial uses include, without limitation,
+   selling the Software or access to it, incorporating the Software into
+   monetized products, SaaS offerings, or ad-supported commercial services,
+   paid courseware or commercial textbook/publication resale, and any
+   redistribution primarily intended for or directed toward commercial advantage
+   or monetary compensation.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Content & Third-Party Attribution Scope
+
+1. Original Source Code & Editorial Works (Licensed under MITNC above):
+   - Application source code (`index.html`, `css/`, `js/`, `scripts/`,
+     `edgeone.json`) and project documentation (`docs/`, `README.md`).
+   - Original editorial scholarship, including modern Chinese translations,
+     inline glosses, editor notes, four-layer structural critiques, thematic
+     edition curation (`data/editions.json`), and the structured intertextual
+     relation graph (`data/relations_sample.json`).
+
+2. Public-Domain Classical Texts & Qing-Dynasty Commentaries:
+   - The 222 classical Chinese primary texts of 《古文观止》 and the original
+     Qing-dynasty commentaries by Wu Chucai (吴楚材) and Wu Diaohou (吴调侯)
+     are sourced from public-domain Wikisource editions. Their public-domain
+     status is unaffected by this license.
+
+3. Cultural Landmark Media (`assets/places/*.webp`):
+   - All 7 local landmark paintings and scenic photographs are sourced from
+     Wikimedia Commons under their respective Public Domain, CC0, or Creative
+     Commons (CC BY-SA 4.0) licenses. Individual titles, authors/institutions,
+     source URLs, and license identifiers are recorded per asset in
+     `data/places_sample.json`.
