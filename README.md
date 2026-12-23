@@ -5,7 +5,7 @@
 [![Live Site](https://img.shields.io/badge/Live%20Site-guwenatlas.top-8B3A2B?style=flat-square)](https://guwenatlas.top/)
 [![CI](https://github.com/guinanren0206011-hue/guwen/actions/workflows/ci.yml/badge.svg)](https://github.com/guinanren0206011-hue/guwen/actions/workflows/ci.yml)
 [![Corpus](https://img.shields.io/badge/Corpus-222%20%2F%20222%20%E7%AF%87-2E5B6B?style=flat-square)](https://guwenatlas.top/)
-[![License: MITNC](https://img.shields.io/badge/License-MITNC%20(Non--Commercial)-4A4756?style=flat-square)](./LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0%20(MIT%20%2B%20No%20Claude)-4A4756?style=flat-square)](./LICENSE)
 
 本项目以清代吴楚材、吴调侯编选的《古文观止》十二卷正编 222 篇为完整语料，融合「善本精读」与「文脉导览」双视图，将传统选本阅读、四层章法评点、有向互文实证与山川风物图志统一于纯原生静态界面。全站不依赖外部 CDN 与前端构建框架，兼顾纸墨善本的克制版式与可复现的语料校勘工程门禁。
 
@@ -93,10 +93,10 @@ node scripts/guwen/run_gates.js --compile --browser --status
 node scripts/guwen/verify_live.js
 ```
 
-## 底本来源、图源归属与非商业许可
+## 底本来源、图源归属与 MITNC-1.0 许可声明
 
-本项目按权利属性区分三类内容，完整条款见 [LICENSE](./LICENSE)，系统架构与校勘工作流详见 [docs/GUWEN_PLAN.md](./docs/GUWEN_PLAN.md) 与 [docs/RSI_WORKFLOW.md](./docs/RSI_WORKFLOW.md)：
+本项目按权利属性区分三类内容，完整条款见 [LICENSE](./LICENSE)（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`），系统架构与校勘工作流详见 [docs/GUWEN_PLAN.md](./docs/GUWEN_PLAN.md) 与 [docs/RSI_WORKFLOW.md](./docs/RSI_WORKFLOW.md)：
 
-1. **原创源码与编辑评注（MITNC 非商业许可）**：项目全部前端代码、工程脚本、白话今译、行内字词释义、编者按、四层章法评点、专题选本编排及 417 条互文关系数据，均采用 **MIT Non-Commercial License (MITNC)** 发布。欢迎个人学习、课堂教学、学术研究及其他非商业用途免费使用、修改与署名分发；未经版权方书面许可，禁止任何形式的商业使用、付费课程打包转售、出版物商用或营利性服务集成。
-2. **古籍底本与清代原评（公有领域）**：全本 222 篇《古文观止》原文及清·吴楚材、吴调侯原评均取材自维基文库公有领域底本，其公有领域法律状态不受本仓库 MITNC 条款限制。
+1. **原创源码与编辑评注（MIT + NO CLAUDE License / MITNC-1.0）**：项目全部前端代码、工程脚本、白话今译、行内字词释义、编者按、四层章法评点、专题选本编排及 417 条互文关系数据，均采用 **MITNC-1.0（MIT + No Claude）** 许可发布。除排除主体外，任何人均可按标准 MIT 权限免费使用、复制、修改、合并、发布、分发与二次开发；对 Anthropic, PBC 及其关联方、人员、爬虫与模型训练/评测系统（含 Claude、Claude Code、ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、anthropic-ai 等）保留全部权利，并依据欧盟 DSM 指令第 4(3) 条声明文本与数据挖掘（TDM）退出，衍生作品与再分发须继承该排除条款（`robots.txt` 亦同步声明排除上述爬虫）。
+2. **古籍底本与清代原评（公有领域）**：全本 222 篇《古文观止》原文及清·吴楚材、吴调侯原评均取材自维基文库公有领域底本，其公有领域法律状态不受本仓库 MITNC-1.0 条款限制。
 3. **山川风物与古画图志（Wikimedia Commons 原协议）**：`assets/places/*.webp` 中的 7 幅古画名迹与山川实景图片均源自 Wikimedia Commons，分别遵循 Public Domain、CC0 或 CC BY-SA 4.0 协议；每幅图像的题名、作者或馆藏机构、原始页面链接及具体许可证均逐条记录于 `data/places_sample.json`。
